@@ -1,0 +1,146 @@
+# A first look at R and Quarto {#sec-appb}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+In @sec-ch09 the assistant writes the code and you check it. This appendix helps you to install the software, and to read enough
+code to ask good questions about it. You do not need to learn to program.
+
+## What you are installing
+
+| Program | What it is | Cost |
+|---|---|---|
+| **R** | The language that does the calculations | Free |
+| **RStudio** | A window that makes R easier to use | Free |
+| **Quarto** | Turns text and code into a finished document. It comes with RStudio | Free |
+
+: The software used in this book {#tbl-appb-software}
+
+## Installing
+
+Do this in order, and allow about 20 minutes.
+
+1. Go to [cran.r-project.org](https://cran.r-project.org), choose your operating system and install R.
+2. Go to [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/) and install RStudio Desktop.
+3. Open RStudio. Find the panel called **Console**, type the line below and press Enter:
+
+```r
+1 + 1
+```
+
+You should see `[1] 2`. R is working.
+
+4. Install the **packages** used in this book. A package is a set of extra functions. Paste this into the Console:
+
+```r
+install.packages(c("tidyverse", "gtsummary", "broom", "broom.helpers", "cardx",
+                   "performance", "survival", "pROC", "rmarkdown"))
+```
+
+Much text will scroll past. Wait until the `>` sign returns. This may take several minutes.
+
+## Reading a few lines of R
+
+Here is a real piece of code that uses the synthetic cohort.
+
+```{r}
+#| label: appb-first-look
+#| code-fold: false
+library(dplyr)
+
+cohort <- read.csv("../data/cohort_synthetic.csv")
+
+cohort |>
+  filter(age >= 18, age <= 90) |>
+  group_by(treatment) |>
+  summarise(people = n(), average_age = mean(age))
+```
+
+Read it aloud, from top to bottom:
+
+| Code | In words |
+|---|---|
+| `library(dplyr)` | Use the package called dplyr |
+| `cohort <- read.csv(...)` | Read the file, and call it *cohort* |
+| <code>&#124;></code> | *and then* |
+| `filter(age >= 18, age <= 90)` | keep only people aged 18 to 90 |
+| `group_by(treatment)` | separate them by pathway |
+| `summarise(...)` | count the people, and calculate the average age |
+
+: The code, line by line {#tbl-appb-read}
+
+You have just read a program. You may also have noticed a problem: `filter` has silently removed everybody outside the range, including
+the real people aged 93 and 97. The code ran perfectly. **Reading code is not about grammar. It is about asking whether this is what we decided.**
+
+### Words worth recognising
+
+| If you see | Ask |
+|---|---|
+| `filter(...)`, `drop_na()`, `na.omit()` | Who has just been removed, and how many? |
+| `na.rm = TRUE` | How many missing values are being ignored? |
+| `if_else(...)`, `case_when(...)` | Which values are being changed, and into what? |
+| `left_join(...)` | Did the number of rows change? |
+| `factor(...)` | Which group is the comparison group? |
+| `glm(...)`, `lm(...)`, `coxph(...)` | Are these the variables in our plan? |
+| `suppressWarnings(...)` | What was the warning? |
+| `write.csv(...)` | Which file is being written, and is it the original? |
+
+: Parts of R that deserve a question {#tbl-appb-watch tbl-colwidths="[42,58]"}
+
+If you do not understand a line, ask:
+
+> Explain this code line by line to a clinician who does not program. After each line, say how many rows go in and how many come out.
+
+## What a Quarto document is
+
+A Quarto document is a text file whose name ends in `.qmd`. It contains ordinary writing, and **chunks** of code. When you select **Render**, Quarto
+runs the code and puts the results into a finished page [@quarto2026].
+
+````
+---
+title: "Clinic cohort analysis"
+format: html
+---
+
+## Read
+
+The file contains the following number of rows.
+
+```{{r}}
+cohort <- read.csv("data/cohort_synthetic.csv")
+nrow(cohort)
+```
+````
+
+Three parts: a **header** between dashes, **text**, and a **chunk** that begins with three backticks and `{r}`.
+
+The benefit is that results cannot drift away from the code. If the data change, render again, and every table, figure and number follows.
+
+## When something will not run
+
+| Message contains | Usually means | Try |
+|---|---|---|
+| `there is no package called` | A package is not installed | `install.packages("name")` |
+| `could not find function` | The package is installed but not loaded, or a word is misspelled | Add `library(name)` |
+| `cannot open file` | R is looking in the wrong folder | Check the file path |
+| `object 'x' not found` | An earlier line was not run | Run everything from the top |
+| `unexpected symbol` | A missing comma, bracket or quotation mark | Look at the line before |
+
+: Common messages in R {#tbl-appb-errors tbl-colwidths="[30,40,30]"}
+
+Copy the **whole** message to the assistant, with the code that produced it. Before you accept a repair, ask "What caused this, and does your change alter the results?" The
+quickest way to make an error disappear is often to delete the data that caused it.
+
+A **warning** is different from an error. The code ran, and R is uneasy about something. Read every warning.
+
+## Going further
+
+If you would like to learn R properly, the free online book *R for Data Science*, at [r4ds.hadley.nz](https://r4ds.hadley.nz), is a good start. The
+[Quarto guide](https://quarto.org/docs/guide/) explains how to make reports, slides and books.
+
+## References {.unnumbered}

@@ -1,0 +1,350 @@
+# Agents, sub-agents and workflows {#sec-ch06}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- explain what makes an assistant an agent
+- describe the loop an agent follows, and where it can go wrong
+- say when a sub-agent helps and when it does not
+- divide a research task into steps with checkpoints
+- recognise four ways in which multi-step work fails quietly
+:::
+
+## From answering to doing
+
+Ask an assistant "how would I check this dataset for errors?" and it answers. Ask it to "check this dataset for
+errors and write a report", and something different happens. It opens the file, notices a strange age, writes a
+short program to look at all the ages, reads the result, decides to look at blood pressure too, and ends with a
+document in your folder.
+
+Nobody told it to look at blood pressure. It chose that step after seeing the last result. This is what people
+mean by an **agent**.
+
+OpenAI describes agents as systems that "independently accomplish tasks on your behalf" [@openai2026agents]. In
+this book, an agent is a language model working in a loop, with tools and a goal. You have been using one since
+@sec-ch02.
+
+## The loop
+
+An agent repeats three things:
+
+1. **Act.** Use a tool: read a file, search, run code, write a document.
+2. **Look.** Read the result.
+3. **Adjust.** Decide what to do next, or decide that the work is finished.
+
+You work in the same way. A clinician orders a test, reads the result and changes the plan. The difference is in
+the judgement behind each step, and in who notices when something is odd.
+
+The loop explains why agents are useful. They can recover from a small error, because they see it. It also
+explains their main weakness. A wrong conclusion in step 2 becomes the starting point of step 3, and every later
+step may be perfectly reasonable and still wrong.
+
+Suppose each step in a task is right 95% of the time. If the steps were independent, a task with ten steps would
+be right from beginning to end only about 60% of the time, because 0.95 multiplied by itself ten times is 0.60.
+Real errors are not independent, and some get corrected. The arithmetic still shows why long tasks need
+checking along the way.
+
+## Agents and workflows
+
+Anthropic separates two designs [@anthropic2024agents]:
+
+- In a **workflow**, a person decides the steps in advance.
+- In an **agent**, the model decides the steps as it goes.
+
+| | Workflow | Agent |
+|---|---|---|
+| **Who chooses the steps?** | You | The assistant |
+| **Good when** | The steps are known, and must be the same each time | You cannot predict the steps |
+| **Research example** | Extracting the same ten items from 30 papers | Finding out why an analysis will not run |
+| **Easy to describe in a methods section?** | Yes | Not easily |
+| **Main risk** | A bad step is repeated 30 times | It goes somewhere you did not expect |
+
+: Workflows and agents compared {#tbl-ch06-compare tbl-colwidths="[27,36,37]"}
+
+Most research tasks should be workflows. Research has to be repeatable, and a reader needs to know what was done.
+Anthropic's own advice is to look for the simplest solution possible, and to add complexity only when it is
+needed [@anthropic2024agents].
+
+A good compromise is a workflow with an agent inside each step. You fix the order and the checks. The assistant
+decides how to complete each step.
+
+## Checkpoints
+
+A **checkpoint** is a place where the work stops until a person has looked and decided. It turns "a human will
+check it" into something that happens.
+
+A useful checkpoint has four properties.
+
+**It is planned before the work starts.** If you decide afterwards what to check, you will check what looks
+easy.
+
+**It has a clear question.** "Does this look all right?" is not one. "Are there 600 people after duplicates are
+removed?" is.
+
+**It looks at a sample completely, rather than everything quickly.** Ten extractions checked against the original
+papers will tell you more than 200 skimmed.
+
+**It leads to a decision.** Write in advance what result would make you stop. For example: "If more than one in
+ten is wrong, we rewrite the instructions and begin again."
+
+Put checkpoints where mistakes are expensive: after the data are read and cleaned, before anything that cannot be
+undone, and before anything leaves your hands.
+
+> Work in three steps. After each step, stop, show me what you did and wait for me to say "continue". Do not start
+> the next step without my answer.
+
+## Sub-agents
+
+A **sub-agent** is a helper that the main assistant sends to do one part of a job. It has its own instructions and
+its own context. When it has finished, it returns a report [@anthropic2027ccsubagents].
+
+Think of sending a research assistant to the library. You do not want to hear about every shelf they looked at.
+You want one page with the answer.
+
+Sub-agents help in three situations:
+
+- **There is a lot to read.** The helper reads 20 files and returns a page, so the main conversation stays clear.
+- **You want fresh eyes.** A helper that did not write the draft can review it without the history of how it was
+  made.
+- **The work divides into separate parts.** Three helpers can look at three independent questions at once.
+
+They cost more of your usage allowance, because each one reads and writes on its own
+[@anthropic2027ccsubagents]. There is also a hidden cost. You see the report and not the work behind it. If the
+helper skipped three files, its one page may not mention it. Always ask a sub-agent to report what it did **not**
+do.
+
+### More agents are not always better
+
+It is easy to assume that five agents will do better than one. The evidence in medicine is less exciting. A 2026
+study tested two agent systems on clinical decision tasks. They gained only modest accuracy over the plain
+language models, used more than ten times as many tokens and took more than twice as long. Built-in safeguards
+filtered 89.9% of invented statements, and invented statements still remained common [@liu2026benchmarking].
+
+Some results are better. On a Spanish medical licensing examination, the best multi-agent method scored 89.97%,
+and the best method using a single agent scored 87.67% [@altermatt2025single]. That is a real but small gain, for
+a lot more computing.
+
+OpenAI's guide gives practical advice: get as much as you can from a single agent first [@openai2026agents].
+
+## How multi-step work fails
+
+Agent failures are seldom dramatic. The report arrives, it is well written, and something is missing. Four
+patterns are worth knowing by name.
+
+### Silent truncation
+
+You ask for 40 abstracts to be screened. The report describes the results in a confident tone. It covers 31. Nobody
+mentions the other nine.
+
+**The check:** count. Ask for the number received, processed, and set aside with reasons. Then count the rows
+yourself.
+
+### Drifting criteria
+
+The first ten papers were judged strictly. By the thirtieth, "adults with hypertension" has become "adults". The
+rules are the same, but their interpretation has moved.
+
+**The check:** at the end, repeat the first five items in a new session and compare.
+
+### Confident partial success
+
+"All tests passed and the analysis is complete." In fact one step failed, the assistant found a way around it, and
+the way around changed the analysis.
+
+**The check:** ask, "What did not work, and what did you do about it?" Then open the files.
+
+### Plausible filling
+
+A paper did not report the average age. The table has a number in that cell anyway, and it is a sensible number.
+
+**The check:** require a quotation for every extracted value, and allow "not reported" as an answer. Choose some
+"not reported" cells and some filled ones, and look at the paper.
+
+::: {.callout-warning}
+## Speed multiplies both good and bad
+
+An agent does not improve your judgement. It applies your instructions many times, quickly. If the instructions
+contain a mistake, you will have that mistake 200 times by lunchtime. Test on five before you run 200.
+:::
+
+Reviews of agentic AI in health care describe the same need for human oversight, and raise further questions about
+safety, responsibility and bias that remain open [@khosravi2026agentic; @xie2026ethical].
+
+## Describing a task for an agent
+
+A task for an agent needs a little more than a prompt for a chat. Add these to the six parts in @sec-ch04:
+
+- **The finish line.** How will it know that it has finished? "A file with 40 rows, one for each abstract."
+- **The boundaries.** What must it not touch? Which folders, which files?
+- **The stops.** Where should it wait for you?
+- **The account.** What should it report? Always include what was skipped, what failed and what was assumed.
+
+::: {.callout-note}
+## Google Antigravity
+
+Antigravity is also built around agents, and it can use sub-agents [@google2026antigravitysubagents]. It shows the
+agent's plan and results as documents that you can comment on. Ask it to wait for your approval of the plan
+before it starts. The checkpoints in this chapter work in the same way.
+:::
+
+## Practical: three steps with two checkpoints
+
+You will run a small workflow on the synthetic cohort: look, decide, report. The assistant will do the work, and it
+will stop twice for you.
+
+**Time:** about 60 minutes. **Cost:** a paid Claude plan, or free with Antigravity.
+
+### Before you start
+
+You need the `clinic-cohort` folder with the `CLAUDE.md` file from @sec-ch05, and **Manual** permission mode. You do
+not need R. If Claude asks to use a programming tool that is already on your computer, such as Python or R, you may
+allow it. If neither is present, Claude can still read the file, and your spreadsheet program can confirm the
+counts.
+
+### Step 1: Write your checks first
+
+**Do this.** Before you ask anything, write in your notes:
+
+1. How many people should there be?
+2. What ages would be impossible in a clinic for adults?
+3. What will make me stop and start again?
+
+**Check yourself.** You are writing this before you see any result. That is the point.
+
+### Step 2: Start the workflow
+
+**Do this.** Open the folder in Claude Code and send:
+
+```
+Check the quality of data/cohort_synthetic.csv in three steps. Use data/data_dictionary.csv as the
+standard. Never change anything in data/.
+
+Step 1, LOOK. Report: number of rows and of different people; for each variable, the number missing and
+the number outside the expected range; and every different spelling used for sex, state and smoking.
+Show the evidence for each finding. Then STOP and wait for me.
+
+Step 2, PROPOSE. For each problem, suggest what to do and why, with at least one alternative. Do not
+apply anything. Then STOP and wait for me.
+
+Step 3, REPORT. Write analysis/data-quality.md, in under 400 words, with the problems, my decisions and
+anything you could not check.
+
+Do not begin a step until I write "continue". In every step, tell me what you skipped or assumed.
+```
+
+**You should see** the results of Step 1 only, followed by a pause.
+
+### Step 3: First checkpoint
+
+**Do this.** Compare the report with your spreadsheet program. Use `=COUNTIF` as you did in @sec-ch01. Check the
+number of rows, the ages outside the range and the number of `-99` values.
+
+::: {.callout-tip collapse="true"}
+## What is really in the file
+
+```{r}
+#| label: ch06-data-quality
+d <- read.csv("../data/cohort_synthetic.csv", na.strings = c("NA", ""))
+
+c(
+  rows              = nrow(d),
+  people            = length(unique(d$id)),
+  missing_outcome   = sum(is.na(d$outcome)),
+  age_outside_18_90 = sum(d$age < 18 | d$age > 90, na.rm = TRUE),
+  sbp_outside       = sum(d$sbp < 60 | d$sbp > 250, na.rm = TRUE),
+  bmi_outside       = sum(d$bmi < 12 | d$bmi > 60, na.rm = TRUE),
+  followup_minus99  = sum(d$followup_days == -99, na.rm = TRUE),
+  followup_over2000 = sum(d$followup_days > 2000, na.rm = TRUE)
+)
+
+lapply(d[c("sex", "state", "smoking")], function(x) sort(unique(x)))
+```
+
+The file also contains one person twice (`P0007`), and the same state is spelled in more than one way. Look
+closely at the lists for extra spaces.
+:::
+
+**Check yourself.** Did the assistant find the follow-up times above 2,000 days? They are outside the range in the
+dictionary, and they are easy to miss because nothing else about them looks wrong.
+
+If the numbers agree, write "continue". If they do not, say which one is different and ask why.
+
+### Step 4: Second checkpoint
+
+**Do this.** Read the proposals. For each one, write **agree**, **disagree** or **need to know more**. Then reply with
+your decisions in your own words.
+
+**You should see** that some proposals are easy, such as removing the repeated person. Others need judgement. Should
+a person aged 97 be removed? Should a follow-up time of 2,108 days?
+
+**Check yourself.** Find one proposal where the assistant recommended something you would not do. If there is none, ask
+yourself whether you read them properly.
+
+### Step 5: Read the report against your decisions
+
+**Do this.** Write "continue", then open `analysis/data-quality.md`.
+
+**Check yourself.** Is every one of **your** decisions there, correctly described? Did it mention anything it could not
+check? Is the original data file unchanged? Compare it with your backup copy.
+
+### Step 6: Ask for fresh eyes
+
+**Do this.** Start a new session and send:
+
+```
+Use a sub-agent to review analysis/data-quality.md against data/cohort_synthetic.csv. It should look only
+for statements in the report that the data do not support, and for problems in the data that the report
+does not mention. It must say what it did not check.
+```
+
+**You should see** a short review. It may find something, or it may complain about something unimportant.
+
+**Check yourself.** Decide which comments deserve action. A reviewer that always finds something is not always right.
+
+### If something goes wrong
+
+- **It does not stop after Step 1.** Press the stop button. Say, "You continued without my answer. Go back to the end
+  of Step 1." Planning mode also prevents changes.
+- **It wants to install something.** Ask what it is for, and whether there is another way. You may say no.
+- **Its counts change when you ask again.** Ask it to calculate with code and show the result, not to estimate by
+  reading.
+- **The file in `data` has changed.** Restore it from your backup copy. Then find out which request you approved.
+
+## Exercises
+
+1. **Workflow or agent?** Decide for each: translating 12 consent forms; finding out why a figure is blank; extracting
+   sample sizes from 50 trials; planning a conference visit.
+2. **Design the checkpoints.** For the task "extract ten items from 30 papers", write two checkpoints, each with a
+   question, a sample and a rule for stopping.
+3. **Catch a truncation.** Give an assistant a list of 30 items to sort, and do not mention the number. Count the
+   results.
+4. **Write the account.** Take the report from the practical and write two sentences for a methods section that
+   describe what the assistant did and what you checked.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] I can explain the loop of act, look and adjust.
+- [ ] I can choose between a workflow and an agent for a research task.
+- [ ] I have run a task with at least two checkpoints.
+- [ ] I can name four quiet failures and a check for each.
+- [ ] I always ask what was skipped.
+
+## Key points
+
+- An agent is a model in a loop, with tools and a goal.
+- Research usually needs a workflow, because the steps must be known and repeatable.
+- A checkpoint is planned, specific, based on a sample and tied to a decision.
+- More agents cost more and help only sometimes. Start with one.
+- Ask for counts, quotations, failures and omissions every time.
+
+## References {.unnumbered}

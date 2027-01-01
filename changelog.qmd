@@ -1,0 +1,10 @@
+# Change log {.unnumbered}
+
+AI tools change quickly, so this book is reviewed every three months. Each chapter shows the
+date its facts were last checked. Changes that affect what you read or do are listed here,
+newest first.
+
+| Date | Version | What changed |
+|---|---|---|
+| 1 January 2027 | Draft 0.2 | Chapters 2 to 11 and the three appendices drafted in full, awaiting the author's review. Declaration on the use of AI added. Draft published online. |
+| 1 January 2027 | Draft 0.1 | Book framework created. Chapter 1 drafted in full. All other chapters are outlines. |

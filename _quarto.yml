@@ -1,0 +1,87 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - data/cohort_synthetic.csv
+    - data/data_dictionary.csv
+
+book:
+  title: "AI Assistants in Health and Medicine"
+  subtitle: "A Practical Guide to Research, Data Analysis and Writing"
+  author:
+    - name: "Kamarul Imran Musa"
+      affiliation: "Universiti Sains Malaysia"
+  date: "2027-01-01"
+  date-format: "D MMMM YYYY"
+  search: true
+  site-url: https://drkamarul.github.io/ai-assistants-health-medicine/
+  repo-url: https://github.com/drkamarul/ai-assistants-health-medicine
+  page-navigation: true
+  reader-mode: true
+  sidebar:
+    style: docked
+    background: light
+    collapse-level: 1
+  page-footer:
+    left: "© 2027 Kamarul Imran Musa. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)"
+    right: "Draft 0.2, 1 January 2027. [Change log](/changelog.qmd) · [Use of AI](/declaration.qmd)"
+  chapters:
+    - index.qmd
+    - declaration.qmd
+    - part: "Foundations"
+      chapters:
+        - chapters/ai-llms-assistants.qmd
+        - chapters/workspace.qmd
+        - chapters/safety.qmd
+    - part: "Working with an assistant"
+      chapters:
+        - chapters/prompts-context.qmd
+        - chapters/projects-skills.qmd
+        - chapters/agents-workflows.qmd
+    - part: "Research"
+      chapters:
+        - chapters/literature.qmd
+        - chapters/proposal.qmd
+        - chapters/data-analysis.qmd
+        - chapters/writing-paper.qmd
+        - chapters/submitting.qmd
+    - changelog.qmd
+  appendices:
+    - appendices/apis-mcp.qmd
+    - appendices/r-quarto.qmd
+    - appendices/glossary.qmd
+
+bibliography: references.bib
+csl: vancouver.csl
+lang: en-GB
+language:
+  title-block-published: "This version"
+license: "CC BY-NC"
+number-depth: 2
+
+# embed-resources is deliberately NOT set here. In a multi-page book each page then
+# embeds its neighbouring pages as well, so files grow with every chapter
+# (three near-empty test pages came out at 2.2, 5.0 and 8.4 MB).
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    code-fold: true
+    code-summary: "Show the R code"
+    syntax-highlighting: github
+    fig-align: center
+    tbl-cap-location: top
+    link-external-newwindow: true
+    citations-hover: true
+    footnotes-hover: true
+    smooth-scroll: true
+
+execute:
+  freeze: auto
+  warning: false
+  message: false

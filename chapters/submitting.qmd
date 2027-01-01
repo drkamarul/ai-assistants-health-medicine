@@ -1,0 +1,280 @@
+# Submitting, revising and disclosing AI use {#sec-ch11}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- find out what a journal requires about AI, and follow it
+- write a disclosure statement that is accurate and specific
+- explain why an assistant cannot be an author
+- carry out the final checks before you submit
+- use an assistant to respond to reviewers, and to behave well when you are one
+:::
+
+## The question on the submission form
+
+You have finished the paper. On the submission website, between the word count and the funding statement, is a question: *Did you use artificial intelligence in the preparation of this work?*
+
+Some authors answer "no", because they used it "only for language". Some answer "yes" and cannot remember for what. The International Committee of Medical Journal Editors (ICMJE) says that not disclosing may
+require corrective action, and that in some circumstances it may be considered misconduct [@icmje2027authors].
+
+If you have kept a log since @sec-ch05, the question takes five minutes to answer. This chapter shows how.
+
+## What journals ask for
+
+Four messages appear again and again, and they agree with each other.
+
+| Requirement | ICMJE | COPE | Elsevier |
+|---|---|---|---|
+| An AI tool cannot be an author | Yes | Yes | Yes |
+| Authors are responsible for everything | Yes | Yes | Yes |
+| Use must be disclosed | In the cover letter **and** in the work | In the methods or a similar section: how, and which tool | In a separate statement in the manuscript |
+| Basic grammar and spelling checks | See the journal | Not stated | No disclosure needed |
+
+: Common requirements on AI use [@icmje2027authors; @cope2024ai; @elsevier2026ai] {#tbl-ch11-policies tbl-colwidths="[31,21,24,24]"}
+
+Policies differ in detail and change often. Always read the instructions of **your** journal on the day you submit. Look for a page on editorial policies as well as the author guidelines, because the rules on AI are often there.
+
+::: {.callout-tip}
+## Let the assistant read the instructions
+
+Author instructions can be 20 pages long. Save the page, give it to an assistant, and ask for a checklist with the exact sentence behind each requirement. Then confirm the rules on AI, word limits and references
+yourself on the journal's website.
+:::
+
+Publishers also expect you to protect your own unpublished work. Elsevier asks authors to check a tool's terms, and to
+confirm that it has no right to train on the material that they give it [@elsevier2026ai]. On a personal account, this is the privacy setting from @sec-ch03.
+
+### Images
+
+Most journals separate two things. A **chart** made by code from your data is part of your analysis, and it can be repeated. A **picture** produced or changed by a general AI image tool is not evidence of anything. Elsevier, for example,
+does not allow AI to create or alter primary research images. It permits data visualisations only when they are derived reproducibly from the data, and it allows some explanatory diagrams, with disclosure [@elsevier2026ai]. Never use AI to change a blot, a scan or a photograph of a patient.
+
+## Why an assistant cannot be an author
+
+Authorship is not a prize for the amount of text produced. An author must be able to answer for the work. COPE explains that AI tools cannot take responsibility for a submission, cannot declare conflicts of interest, and cannot manage copyright
+and licence agreements [@cope2024ai].
+
+Three consequences are less obvious:
+
+- **Do not cite an assistant as a source.** ICMJE does not accept AI-generated material as a primary source [@icmje2027authors]. If it told you a fact, find the fact and cite that.
+- **Copied text is still plagiarism.** You are responsible even if you did not know that a passage was close to somebody else's.
+- **Your co-authors must know.** They are responsible too, and must agree to what will be disclosed.
+
+## Where to disclose, and what to say
+
+The place depends on what the assistant did.
+
+| What it did | Where to report it |
+|---|---|
+| Improved the language or structure of your text | AI statement, before the references |
+| Helped with the analysis, screening or extraction | **Methods**, in enough detail to repeat |
+| Was the subject of the study | Methods, using a guideline such as TRIPOD-LLM |
+
+: Where to report each kind of use {#tbl-ch11-where}
+
+A good statement answers six questions: **which** tool, with its version; **who** made it; **when** it was used; **what** it was used for; **what** it was *not* used for, or not given; and **how** the output was checked.
+
+### A statement for the manuscript
+
+Elsevier gives a standard form of words [@elsevier2026ai]. It names the tool and the reason, and then says that the authors reviewed and edited the content as needed and take full responsibility for it. Many journals accept something similar. Here is an original example for the running study:
+
+> **Declaration of AI use.** The authors used Claude Opus 5.6 (Anthropic) in Claude Code, version 2.1.358, between 1 and 31 January 2027 to draft parts of the analysis code and to improve the clarity of the text. It was not given identifiable data, and it was not
+> used to generate data or images. The authors checked all code and results, edited the text, and are responsible for the whole article.
+
+### A sentence for the methods
+
+> Analysis code was drafted with an AI assistant (Claude Opus 5.6 in Claude Code 2.1.358, Anthropic) from an analysis plan written by the authors, and was run in R 4.6.0. The authors chose the variables and methods, reviewed the code, and confirmed the main
+> result by hand calculation. The code is available at [address].
+
+### Statements that do not work
+
+| Statement | Problem |
+|---|---|
+| "AI was used in this study." | Which tool, for what? |
+| "AI was used only for language editing." | Not true, if it also wrote the discussion |
+| "The AI checked all references." | Checking is the authors' duty |
+| "AI tools were used in accordance with guidelines." | Says nothing |
+
+: Weak disclosure statements {#tbl-ch11-weak}
+
+Some authors fear that an honest statement will count against them. It may, with some readers. A false statement discovered later will do far more harm.
+
+This book follows its own advice. See its [declaration on the use of AI](../declaration.qmd).
+
+## Final checks
+
+Do these on the finished version, in this order, and allow a full day between the last edit and the submission.
+
+1. **Numbers.** Every number in the abstract and text matches a table, and every table matches the output.
+2. **References.** Each exists, has correct details, and supports its sentence (@sec-ch07).
+3. **Claims.** No verb is stronger than the design allows (@sec-ch10).
+4. **Leftovers.** Search for `[MISSING]`, `[LINK MISSING]` and phrases such as "Here is the revised paragraph". Assistants leave them, and authors have published them.
+5. **Privacy.** No small cells, no dates or places that identify a person, and no hidden names in the properties of a file.
+6. **Journal rules.** Word count, headings, reference style, and statements on ethics, funding, data and AI.
+7. **People.** Every author has read and approved this exact version.
+
+An assistant can help with checks 1, 4 and 6. Ask for the evidence each time. Checks 2, 3, 5 and 7 need a person.
+
+## The cover letter
+
+Keep it to half a page: what you found, why this journal's readers need it, the required statements and your disclosure of AI use. An assistant will offer to call the work *novel* and *groundbreaking*. Say what it is, and trust the editor to judge.
+
+## Responding to reviewers
+
+Reviews arrive at a bad moment and always feel worse on the first reading. An assistant is helpful here, partly because it is not hurt.
+
+Check one thing first. Decision letters and reviews are usually confidential correspondence. Look at the journal's policy before you paste them into an assistant. If you are not sure, describe each comment in your own words.
+
+Then work in this order:
+
+1. **Separate the comments.** One paragraph from a reviewer may contain three requests. Number each.
+2. **Sort them.** Mark each: agree, partly agree, disagree, or need more analysis.
+3. **Decide what to do.** This is your work and your co-authors', without the assistant.
+4. **Change the paper first.** Then write the reply, so that it describes something that exists.
+5. **Write each reply in the same form.** Thank briefly, answer directly, quote the changed text and say where it is.
+
+Here is an example for the running study.
+
+> **Comment 2.** *The authors should state that the Enhanced pathway reduces cardiovascular events, as this is the key message.*
+>
+> **Reply.** Thank you. We have not made this change. Patients were not randomly assigned, and the confidence interval in the planned sensitivity analysis includes no difference (hazard ratio 0.62, 95% CI 0.35 to 1.09). We have made the first sentence of the discussion clearer. It
+> now reads: "The Enhanced pathway was associated with fewer first cardiovascular events, but the evidence was not conclusive."
+
+You are allowed to disagree. Do it politely, once, with a reason and evidence.
+
+Be careful with the assistant's good manners. Asked to draft replies, it tends to agree with everything, and to promise analyses that you have not done. Never write "we have now performed" before you have.
+
+## When you are the reviewer
+
+One day the manuscript will be somebody else's. The rules are stricter, because the work is not yours.
+
+- **Ask first.** ICMJE tells reviewers to follow the journal's policy or ask permission before using AI, and warns that confidentiality may prohibit uploading the manuscript [@icmje2027reviewers]. Elsevier tells reviewers not to upload manuscripts to generative AI tools [@elsevier2026ai].
+- **Disclose** any use that is permitted.
+- **Do the judging yourself.** The editor asked for *your* opinion. An editor who wanted an assistant's opinion could have asked for one.
+
+What can you do? You can ask general questions that reveal nothing about the paper. "What should I look for when a cohort study has unequal follow-up?" is a good use of an assistant, and no confidence is broken.
+
+## If you find a mistake after submission
+
+Tell the editor. If the paper is not yet published, it can be corrected. If it is published, journals have procedures for corrections. This is true for every mistake, whoever or whatever made it. The name on the paper is yours.
+
+::: {.callout-note}
+## Google Antigravity
+
+If you used Antigravity, disclose it in the same way. Give the name of the product, its version, and the model that you selected in it. Antigravity offers more than one model, so record which one you used.
+:::
+
+## Practical: a disclosure statement and two replies
+
+You will write an honest statement for your paper, and answer two reviewers.
+
+**Time:** about 50 minutes. **Cost:** free, on Claude web.
+
+### Before you start
+
+You need your paper from @sec-ch10 and your AI log from @sec-ch05. If the log is incomplete, complete it now as well as you can, and mark anything that you are not sure of.
+
+### Step 1: Find a real policy
+
+**Do this.** Choose a journal to which you might submit. Find its policy on authors' use of AI. Write down the address, today's date and the answers to three questions: Where must I disclose? What must I name? What is forbidden?
+
+**Check yourself.** Did you read the journal's own page, and not a summary of it?
+
+### Step 2: Draft your statement
+
+**Do this.** Write it yourself, from your log, by answering the six questions in this chapter. Aim for 50 to 90 words.
+
+### Step 3: Have it tested
+
+**Do this.** In a new chat, send:
+
+```
+Below are an author's log of AI use and a disclosure statement. Compare them.
+
+1. Is anything in the log missing from the statement?
+2. Does the statement claim anything that the log does not support?
+3. Could a reader tell which tool, which version, what it did and how the output was checked?
+
+Quote the words behind each answer. Do not rewrite the statement.
+
+<log> (paste) </log>
+<statement> (paste) </statement>
+```
+
+**Check yourself.** Correct the statement. If the log does not say how something was checked, do not write that it was.
+
+### Step 4: Answer two reviewers
+
+**Do this.** Here are two comments on your paper. They are invented, so you may use an assistant freely.
+
+> **Reviewer 1.** The follow-up time was clearly different between the groups, yet the authors used logistic regression as their main analysis. This is a fatal flaw. They should use Cox regression and delete the logistic model.
+
+> **Reviewer 2.** The sample is large and the p-value is significant, so the limitations section is unnecessarily negative. Please shorten it and recommend that the Ministry of Health adopt the pathway.
+
+For each, decide first: agree, partly agree or disagree. Then write two or three bullet points with your reasons. Only then, send:
+
+```
+Draft a reply to each reviewer from my bullet points only. Be polite and brief. Answer directly in the first
+sentence. Do not promise any work that is not in my bullets. Show where I should quote the changed text, as
+[QUOTE, page].
+```
+
+**Check yourself.** Compare your replies with the box.
+
+::: {.callout-tip collapse="true"}
+## Points you might have made
+
+**Reviewer 1: partly agree.** The concern about follow-up is fair, and it is why the Cox model was planned. Both results are in the paper. Changing the main analysis after seeing the results would go against the dated plan. You could offer to give the sensitivity analysis more space, and to
+mention it in the abstract.
+
+**Reviewer 2: disagree.** There were only 52 events. The interval is wide, the sensitivity analysis includes no difference, and patients were not randomised. A recommendation to adopt the pathway would go further than the evidence. It would be reasonable to recommend a trial.
+
+A reply that simply accepts Reviewer 2 pleases one person and misleads everybody else.
+:::
+
+### Step 5: The last look
+
+**Do this.** Go through the seven final checks with your paper. Write the date beside each one as you finish it.
+
+### If something goes wrong
+
+- **You cannot find the journal's policy.** Look at the publisher's website. If there is none, follow ICMJE, and disclose.
+- **You do not know which version you used.** Say so: "the version available in January 2027". Record it next time.
+- **The assistant rewrites your statement as an advertisement.** Use your own version. Statements should be dull.
+- **The replies are too apologetic.** Ask for the same content with no more than one "thank you" for each comment.
+
+## Exercises
+
+1. **Compare two policies.** Find the AI policies of two journals in your field. Where do they differ? Write a statement that would satisfy both.
+2. **Mark a statement.** Find a disclosure statement in a recent paper. Which of the six questions does it answer?
+3. **Review the rules.** Write five sentences on AI use for your department's students, covering what is allowed, what must be disclosed and whom to ask.
+4. **Look back.** Return to the first prompt that you wrote in @sec-ch01. Rewrite it now. What changed?
+
+## Checklist
+
+You have reached the end of the main chapters. Make sure you can say yes to each of these:
+
+- [ ] I can find and follow a journal's AI policy.
+- [ ] My disclosure names the tool, version, maker, dates, purpose and checks.
+- [ ] No assistant is listed as an author or cited as a source.
+- [ ] I changed the paper before I told the reviewer that I had.
+- [ ] I will not upload somebody else's manuscript.
+- [ ] I am ready to answer for every sentence.
+
+## Key points
+
+- Disclose what you used, for what, and how you checked it.
+- Put help with language in a statement, and help with the analysis in the methods.
+- Only people can be authors, because only people can be responsible.
+- You may disagree with a reviewer. Give a reason, and never promise what you have not done.
+- As a reviewer, protect the confidentiality of other people's work.
+
+## References {.unnumbered}

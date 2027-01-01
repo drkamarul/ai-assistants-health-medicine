@@ -1,0 +1,73 @@
+# Declaration on the use of AI {.unnumbered}
+
+[Last updated: 1 January 2027]{.last-checked}
+
+A book that tells you to disclose your use of AI should disclose its own.
+
+## Author's declaration {.unnumbered}
+
+I am the sole author of this book and I am responsible for all of its contents. I used a
+generative AI assistant to draft the text, write the R code and search for and check sources. I
+set the purpose, the readers, the structure, the rules for evidence and the style.
+
+I have reviewed the contents of every part marked "Reviewed" in @tbl-declaration-parts. A part
+marked "Draft" was generated with AI and I have not yet reviewed it. Please do not rely on it or
+cite it until its status changes.
+
+The AI assistant is not an author. It cannot take responsibility for what is written here. I can,
+and I do.
+
+**Kamarul Imran Musa**, Universiti Sains Malaysia
+
+## Tools used {.unnumbered}
+
+| Item | Details |
+|---|---|
+| Model | Claude Opus 5.6 (`claude-opus-5-6`) |
+| Developer of the model | Anthropic |
+| Harness | Claude Code, version 2.1.358, in the Claude desktop app for Windows |
+| Date the text was generated | 1 January 2027 |
+| Other tools the assistant used | PubMed search, web pages, R 4.6.0 and Quarto 1.9.37 |
+
+: The model and harness used for this book {#tbl-declaration-tools tbl-colwidths="[35,65]"}
+
+The **model** is the system that produces the text. The **harness** is the software around it that
+lets it read files, search and run code. [Chapter 1](chapters/ai-llms-assistants.qmd) explains both.
+
+## What was generated, when, and what has been reviewed {.unnumbered}
+
+| Part | Text generated | Author's review |
+|---|---|---|
+| Chapter 1 | 1 January 2027 | Reviewed, 1 January 2027 |
+| Preface and this declaration | 1 January 2027 | Draft |
+| Chapters 2 to 11 | 1 January 2027 | Draft |
+| Appendices A to C | 1 January 2027 | Draft |
+
+: Date of generation and review status of each part {#tbl-declaration-parts}
+
+All parts used the model and harness in @tbl-declaration-tools. This table is updated whenever a
+part is reviewed, or is generated again with a different model or harness.
+
+## What the assistant did {.unnumbered}
+
+- **Drafted the text** of the chapters, practicals and exercises, from my instructions and my
+  course materials.
+- **Wrote and ran the R code.** Results in [Chapter 9](chapters/data-analysis.qmd) are calculated from
+  the invented cohort each time that chapter is run.
+- **Searched for and opened sources**, and compared the claims in the text with them.
+- **Invented the story of the running study.** The clinics, the care pathways and the 600 people do not
+  exist.
+
+No patient data, and no data about any real person, were given to the assistant for this book.
+
+## What is not known {.unnumbered}
+
+The book builds on materials for my postgraduate course, prepared in August and September 2026.
+The course files do not record which AI tools, if any, helped to write them, or which versions.
+The details in @tbl-declaration-tools therefore describe this book only, not the earlier course
+materials.
+
+## If you find an error {.unnumbered}
+
+Checking reduces errors and does not remove them. Corrections are recorded in the
+[change log](changelog.qmd).

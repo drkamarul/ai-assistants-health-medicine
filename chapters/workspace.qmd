@@ -1,0 +1,319 @@
+# Setting up your workspace {#sec-ch02}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- choose between web, desktop and terminal for a given task
+- install the Claude desktop app and open the Code tab
+- connect one folder, and explain what the assistant can and cannot reach
+- keep permissions on manual, and read a request before you approve it
+- set up the project folder used in the rest of this book
+:::
+
+## Why the workspace matters
+
+A research assistant starts work with you on Monday. Before giving them any task, you decide some
+practical things. Which office will they use? Which cabinets can they open? Must they ask before
+changing a document, or only tell you afterwards?
+
+An AI assistant needs the same decisions. In the last chapter you used one through a web page, and
+it could see only what you gave it. In this chapter you will give it a folder on your own computer.
+That makes it far more useful, because it can read your files, write new ones and run an analysis.
+It also means that a mistake can change something you care about.
+
+The aim of this chapter is a workspace where the assistant can do real work and where nothing
+important can be lost.
+
+## Three places to meet an assistant
+
+The place where you use an assistant is called a **surface**. The model behind it may be the same
+in all three. What changes is how much it can reach.
+
+| | Web | Desktop app | Terminal |
+|---|---|---|---|
+| **Where** | A page in your browser | A program you install | A window where you type commands |
+| **Sees** | What you type, upload or connect | A folder you choose | A folder you choose |
+| **Can change your files** | No, it gives you files to download | Yes, with your permission | Yes, with your permission |
+| **Good for** | Questions, short drafts, reading a paper | Projects with many files | People who already use a terminal |
+| **Effort to start** | None | About 15 minutes | More |
+
+: Three surfaces compared {#tbl-ch02-surfaces}
+
+This book uses the **web** for questions and short tasks, and the **desktop app** for the running
+study. The terminal is optional, and nothing in the book depends on it.
+
+### Claude Code inside the desktop app
+
+**Claude Code** is Anthropic's assistant for working with files and running code
+[@anthropic2026claudecode]. Its name suggests it is for programmers. It is equally good at reading a
+folder of papers, editing a manuscript or cleaning a spreadsheet, and it writes any code it needs
+on your behalf.
+
+It appears as the **Code** tab in the Claude desktop app, which runs on Windows and macOS, with a
+Linux version in testing [@anthropic2027desktop].
+
+## What it costs
+
+| Route | Cost on 1 January 2027 | What you can do in this book |
+|---|---|---|
+| Claude on the web, free account | Free, with usage limits | Chapters 1, 3, 4 and 7, and the planning and writing parts of 8, 10 and 11 |
+| Google Antigravity, individual plan | Free, with a weekly allowance | Most practicals, with small changes |
+| Claude Pro | US$20 a month, or US$200 a year | Every practical |
+
+: Routes through this book, and their cost [@anthropic2027pricing; @google2027antigravitypricing] {#tbl-ch02-cost tbl-colwidths="[32,30,38]"}
+
+Prices and limits change often, so check the provider's page before you pay. A sensible plan is to
+work through the free chapters first. Pay for one month when you reach a practical that needs it,
+and decide after that whether it is worth keeping.
+
+::: {.callout-note}
+## Google Antigravity
+
+Antigravity also works on a folder on your computer, and its individual plan is free
+[@google2026antigravity; @google2027antigravitypricing]. Install it from
+[antigravity.google](https://antigravity.google), sign in with a Google account and open your
+project folder. You can send it the same prompts. Buttons and menus differ, so follow the purpose of
+each step and not its exact wording.
+:::
+
+## What the assistant can reach
+
+When you choose a folder, you draw a line. Three facts tell you where that line really is.
+
+**It can read everything inside the folder.** This includes files you forgot were there. If a
+subfolder holds a spreadsheet of patient names, you have given the assistant access to it.
+
+**What it reads leaves your computer.** The app runs on your machine, but the model does not. To
+answer a question about a file, the app sends the relevant contents to the provider. A file being
+"on my own laptop" does not make it private from the assistant.
+
+**The line is not a wall.** In manual mode, Claude asks before it reads or writes outside the folder.
+However, a command that you approve can write anywhere that your own user account can
+[@anthropic2027permissions]. Your approval is the real protection, so read before you click.
+
+::: {.callout-warning}
+## One folder, one project, no patient data
+
+Make a new folder for each project and put only the files it needs inside. Never connect your whole
+Documents folder, your desktop, or a shared drive. Keep identifiable patient data out of any folder
+that you connect.
+:::
+
+## Permission modes
+
+A **permission mode** decides what the assistant may do without asking. You will find the selector
+in the row beneath the box where you type.
+
+| Mode | What happens | When to use it |
+|---|---|---|
+| **Manual** | Asks before editing a file or running a command, and shows you the change | Always, while you are learning |
+| **Plan** | Reads and proposes a plan, and changes nothing until you agree | Before any large or unfamiliar task |
+| **Accept edits** | Edits files without asking, but still asks before most commands | When you have a backup and will review at the end |
+| **Auto** | A second model checks actions so that you are asked less often | Not recommended for this book |
+
+: Permission modes in Claude Code [@anthropic2027permissions] {#tbl-ch02-modes tbl-colwidths="[18,46,36]"}
+
+The app remembers your choice for each folder. Look at the selector before your first message in any
+new folder, because the starting mode may not be the one you expect.
+
+### How to read a request
+
+When Claude wants to act, it shows you what it plans to do. You do not need to understand every word
+of a command. Ask yourself three questions:
+
+1. **Is it something I asked for?** If you asked for a count, why is it editing a file?
+2. **Is it inside my project folder?** Look at the file path.
+3. **Can it be undone?** Words such as *delete*, *remove*, *overwrite* and *move* deserve a pause.
+
+If you are unsure, say no and ask. This is a perfectly good message:
+
+> Explain in plain words what that command does, which files it touches, and whether I can undo it.
+
+## When something goes wrong
+
+Three things protect you, and each covers a gap in the others.
+
+- **The change view.** After an edit, the app shows how many lines were added and removed. Click it
+  to see exactly what changed.
+- **Rewind.** Typing `/rewind` lets you return files and the conversation to an earlier point. It
+  restores changes made by Claude's own editing tools. It does not reliably reverse what a command
+  did, and it does not replace a backup [@anthropic2027checkpoints].
+- **Your own copy.** Keep the original data in a second place that the assistant cannot reach. This is
+  the only one of the three that always works.
+
+## The study we will use
+
+From here on, the book follows one study. It is invented, and so are its data.
+
+| | |
+|---|---|
+| **Setting** | Blood pressure clinics in six Malaysian states |
+| **People** | 600 adults attending the clinics |
+| **Comparison** | An *Enhanced* pathway, in which nurses and pharmacists share the care with doctors, against *Standard* care |
+| **Outcome** | A first major cardiovascular event during follow-up |
+| **Design** | Retrospective cohort, using records that already exist |
+| **Important weakness** | Nobody was randomly assigned to a pathway |
+
+: The running study {#tbl-ch02-study tbl-colwidths="[25,75]"}
+
+You will ask whether people on the Enhanced pathway had fewer events. In @sec-ch07 you will look for
+earlier studies, in @sec-ch08 plan your own, in @sec-ch09 analyse the data, and in @sec-ch10 and
+@sec-ch11 write and submit the paper.
+
+## Optional: the terminal {#sec-ch02-terminal}
+
+A **terminal** is a window where you type commands in place of clicking. Claude Code also runs there,
+with the same abilities. Some people prefer it, and it is the usual choice on a server without a
+screen. If you have never used one, skip it. If you are curious, follow the official instructions
+[@anthropic2026claudecode], open your project folder in the terminal and type `claude`.
+
+## Practical: your project folder and a first task
+
+You will install the app, build the folder for the running study, and give the assistant one small
+task that you can check.
+
+**Time:** about 60 minutes. **Cost:** a paid Claude plan, or free with Google Antigravity.
+
+### Before you start
+
+You need:
+
+- a computer on which you are allowed to install programs
+- a Claude account with a paid plan, or a Google account for Antigravity
+- the two data files: [data_dictionary.csv](../data/data_dictionary.csv) and
+  [cohort_synthetic.csv](../data/cohort_synthetic.csv)
+
+### Step 1: Build the folder
+
+**Do this.** Create a folder called `clinic-cohort` somewhere easy to find. Inside it, create four
+more folders, and put the two files in `data`:
+
+```
+clinic-cohort/
+  data/         cohort_synthetic.csv, data_dictionary.csv
+  literature/   papers and search results
+  analysis/     code, tables and figures
+  writing/      proposal and paper
+```
+
+Then copy the two data files to a second place outside this folder, such as a USB drive.
+
+**Check yourself.** Open each folder. Is there anything you would not want to send to a company
+abroad? There should not be.
+
+### Step 2: Install the app and open the folder
+
+**Do this.**
+
+1. Download the Claude desktop app from [claude.com/download](https://claude.com/download), install it
+   and sign in.
+2. Open the **Code** tab.
+3. Choose to work on your own computer. This option is called **Local**.
+4. Choose the project folder control, then **Open folder**, and select `clinic-cohort`.
+5. If the app asks whether you trust the folder, say yes only if you made the folder yourself.
+
+**You should see** the name of your folder near the box where you type.
+
+### Step 3: Set the permission mode
+
+**Do this.** Find the permission mode selector beneath the box and choose **Manual**.
+
+**Check yourself.** Say aloud what will now happen when the assistant wants to change a file. If you are
+not sure, look again at @tbl-ch02-modes.
+
+### Step 4: Ask a question that changes nothing
+
+**Do this.** Send:
+
+```
+List the files in this folder and its subfolders. Then read data/data_dictionary.csv and explain
+each variable in one short sentence for a clinician. Do not create or change any file.
+```
+
+**You should see** a list of two files and eleven short explanations. It may ask permission to run a
+command. Read the request with the three questions above, then decide.
+
+**Check yourself.** Open the dictionary in your spreadsheet program. Are all eleven variables there, and is
+`-99` explained correctly?
+
+### Step 5: Ask for a file, and say no once
+
+**Do this.** Send:
+
+```
+Create a file called README.md in the main folder. In plain English and under 150 words, describe
+what this project is, what each folder is for, and the rule that the files in the data folder must
+never be changed. This is an invented cohort from six Malaysian states comparing Standard and
+Enhanced care pathways. Say clearly that the data are synthetic.
+```
+
+When Claude asks for permission, read the proposed text. **Reject it the first time**, and tell it one
+thing you want changed. Accept the second version.
+
+**You should see** a new file called `README.md`. The ending `.md` means Markdown, which is plain text
+with simple symbols for headings and lists.
+
+**Check yourself.** Open the file. Does it claim anything you did not tell it, such as a hospital name or a
+date? If so, ask for it to be removed.
+
+### Step 6: Undo something
+
+**Do this.** Ask Claude to add a joke to the end of `README.md`, and accept the change. Look at the
+change view. Then type `/rewind`, and choose the point before the joke.
+
+**You should see** the joke disappear from the file.
+
+**Check yourself.** What would `/rewind` not have protected you from? Your answer should include at least a
+file deleted by a command, and a lost laptop.
+
+### If something goes wrong
+
+- **You cannot install programs.** Your institution may control the computer. Ask its IT unit, or use your
+  own computer with the synthetic data.
+- **There is no Code tab, or it asks you to upgrade.** Check that you are signed in to the account with
+  the paid plan, and update the app.
+- **The assistant cannot find the files.** You probably opened the wrong folder. Check the name near the
+  message box.
+- **It changed a file without asking.** Look at the permission mode. It is probably not on Manual.
+- **Antigravity looks different from these steps.** Follow the purpose of the step. Open the folder, ask it
+  to request your approval before changes, and send the same prompts.
+
+## Exercises
+
+1. **Choose a surface.** For each task, decide between web and desktop, and say why: explaining a
+   statistical term; renaming 80 files; summarising one published paper; checking that every table in
+   a thesis matches its source data.
+2. **Look at your own folders.** Choose a real project folder. List what you would have to remove before
+   connecting it to an assistant.
+3. **Use Plan mode.** Switch to Plan, and ask for a plan to check the cohort file for errors. What did it
+   propose that you would not have thought of? What did it miss?
+4. **Write your own rule.** In one sentence, write a rule about which files an assistant may change in your
+   research group.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] I have a `clinic-cohort` folder with a copy of the data somewhere else.
+- [ ] I can say what the assistant can read, and where that information goes.
+- [ ] My permission mode is Manual.
+- [ ] I have rejected a change at least once.
+- [ ] I have used `/rewind`, and I know its limits.
+
+## Key points
+
+- The surface decides what the assistant can reach. The model may be the same.
+- Connect one clean folder for each project, never a folder with patient data.
+- Files on your own computer are still sent to the provider when the assistant reads them.
+- Manual permission works only if you read each request.
+- A separate copy of your data is the one protection that always works.
+
+## References {.unnumbered}

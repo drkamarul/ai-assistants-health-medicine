@@ -1,0 +1,390 @@
+# Projects, instruction files and skills {#sec-ch05}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- keep the background of a study in one place, so that you stop repeating it
+- write an instruction file that an assistant reads at the start of every session
+- turn a repeated task into a skill
+- decide what belongs in a prompt, an instruction file or a skill
+- keep a record of AI use that you can report in your methods
+:::
+
+## The problem of starting again
+
+You have a good session with your assistant. It now knows that your outcome variable is coded 0 and 1, that
+`-99` means missing, that you want British spelling, and that you never report a p-value without a confidence
+interval. The next morning you open a new conversation, and it knows none of this.
+
+As @sec-ch01 explained, a model does not remember you between conversations. Anything that looks like memory
+is text that the software adds to the context. This chapter is about controlling that text, so that the
+assistant starts each day knowing what a good research assistant would have written down.
+
+Three tools do this, and they answer different questions.
+
+| Tool | Question it answers | When it is read |
+|---|---|---|
+| **Project** | What is this study, and which documents belong to it? | In every chat in the project |
+| **Instruction file** | What rules always apply here? | At the start of every session |
+| **Skill** | How do we do this particular task? | Only when that task comes up |
+
+: Three ways to give an assistant lasting knowledge {#tbl-ch05-tools tbl-colwidths="[22,46,32]"}
+
+## Projects on the web
+
+On Claude's website, a **project** is a shelf for one study. It holds your conversations, a set of documents
+and a box for instructions. Every chat inside the project can use them [@anthropic2026projects]. Free accounts
+can have up to five.
+
+A project for the running study could hold the data dictionary, the protocol, the journal's author
+instructions, and these instructions:
+
+> This is a retrospective cohort study of two care pathways in blood pressure clinics. Write in British
+> spelling for a general medical journal. Use the variable names in the data dictionary. Never invent a
+> number or a reference. If information is missing, write [MISSING] and tell me.
+
+Three habits keep a project useful:
+
+- **One study for each project.** Mixed projects give mixed answers.
+- **Replace old versions.** Do not add version 4 beside version 3.
+- **Apply the rules from @sec-ch03.** A project is a place where documents stay, so think about them even more
+  carefully.
+
+Anthropic is introducing a newer version of projects on its paid plans, so your screen may look different. The
+idea is the same.
+
+## Instruction files
+
+In Claude Code your project is the folder itself, and the instructions are a plain text file inside it called
+`CLAUDE.md`. Claude reads it at the start of every session [@anthropic2027memory].
+
+Nothing about this file is technical. It is the page you would give to a new research assistant on their first
+morning.
+
+### What to put in it
+
+```
+# Clinic cohort study
+
+## What this is
+Retrospective cohort, 600 adults, blood pressure clinics in six Malaysian states.
+Compares Enhanced and Standard care pathways. Outcome: first major cardiovascular event.
+The data are synthetic.
+
+## Rules
+- Never change, move or delete anything in data/. Save cleaned data in analysis/.
+- -99 in followup_days means missing. Never use it as a number.
+- Report every estimate with a 95% confidence interval.
+- Never write a reference that is not in literature/references.bib.
+- If something is missing or unclear, ask me. Do not guess.
+
+## Style
+- British spelling. Plain sentences. No exclamation marks.
+
+## Words we use
+- "Enhanced pathway": care shared by doctors, nurses and pharmacists.
+- "Event": first major cardiovascular event.
+
+## Decisions so far
+- 1 January 2027: ages above 90 are kept if they are plausible.
+```
+
+### What makes a good rule
+
+A good rule can be checked. Look at these pairs.
+
+| Vague | Checkable |
+|---|---|
+| Write well | Use sentences under 25 words |
+| Be careful with the data | Never change files in `data/` |
+| Use good statistics | Report every estimate with a 95% confidence interval |
+| Cite properly | Cite only works in `literature/references.bib` |
+
+: Vague and checkable instructions {#tbl-ch05-rules}
+
+Anthropic advises keeping the file under about 200 lines, writing specific instructions, and removing rules
+that contradict each other, because the assistant may follow either one [@anthropic2027memory]. A short file is
+also more likely to be obeyed than a long one. If removing a line would not cause a mistake, remove it.
+
+The best time to add a rule is when you have corrected the same thing twice.
+
+::: {.callout-warning}
+## Instructions are requests
+
+An instruction file is part of the context. It is not a lock [@anthropic2027memory]. "Never change files in
+`data/`" makes a mistake much less likely, and your backup copy and manual permissions are what protect you
+if it happens.
+:::
+
+### Decisions are the most valuable part
+
+Six months from now, a reviewer will ask why you kept a patient aged 97. The **Decisions** section will tell
+you, and it will tell the assistant too. Write the date, the decision and the reason. Do it at the moment you
+decide.
+
+::: {.callout-note}
+## Google Antigravity
+
+Antigravity reads instruction files called `AGENTS.md` or `GEMINI.md`, and rules kept in a folder called
+`.agents/rules` [@google2027rules]. The contents can be the same as your `CLAUDE.md`. If you use both tools,
+write the rules once and copy the file, and remember to change both.
+:::
+
+## Skills
+
+An instruction file holds rules that **always** apply. Some knowledge is needed only for one task: how your
+group checks references, how you lay out a table of baseline characteristics, the 22 items of a reporting
+checklist. Putting all of this in `CLAUDE.md` would make it long, and most of it would be irrelevant most of
+the time.
+
+A **skill** is a folder with a file called `SKILL.md`. It contains a short description and a set of steps. The
+assistant sees only the description until the skill is needed, and then reads the rest
+[@anthropic2027ccskills]. Think of it as a page in the department's procedures manual.
+
+```
+---
+name: check-references
+description: Check that each reference in a draft exists and is described correctly. Use when asked to
+  check, verify or audit citations.
+---
+
+For each reference in the draft:
+
+1. Find it in PubMed by title, or by DOI if one is given.
+2. Compare the authors, year, title and journal with the draft.
+3. Find the sentence in the draft that cites it, and the sentence in the abstract that supports it.
+4. Mark it: CORRECT, DETAILS WRONG, DOES NOT SUPPORT THE SENTENCE, or NOT FOUND.
+
+Return a table with one row for each reference. Do not correct the draft. Never replace a missing
+reference with a different one.
+```
+
+The part between the lines of dashes is read by the software. The **description** matters most, because it
+decides when the skill is used. Say what it does and when to use it.
+
+### When to write one
+
+- You have pasted the same instructions three times.
+- A section of your instruction file has grown into a list of steps.
+- Several people in your group must do a task in the same way.
+
+Test a skill as you would test a new laboratory procedure. Run it on material where you already know the
+answer, including a case it should fail. For `check-references`, give it a draft containing one reference
+that you have made up. If the invented one is not caught, the skill is not ready.
+
+### Skills that other people wrote
+
+You can also install skills written by others. They are instructions that your assistant will follow, and some
+contain programs. Read a skill before you use it, and install only from sources you trust. A friendly
+description does not tell you what the steps do.
+
+Skills work in the web version of Claude as well, where you upload them in your settings. Antigravity uses the
+same kind of file, in a folder called `.agents/skills` [@google2027skills].
+
+## Which one should you use?
+
+| You want to say | Put it in |
+|---|---|
+| "Make this paragraph shorter" | The prompt |
+| "We always use British spelling" | The instruction file |
+| "This is how we check references" | A skill |
+| "Here is the protocol" | The project folder |
+| "We decided to keep the patient aged 97" | The instruction file, under Decisions |
+
+: Where each kind of information belongs {#tbl-ch05-where}
+
+## Artifacts: things you can keep
+
+When Claude produces something you would show to another person, such as a document, a diagram or a small web
+page, the web version can place it in a separate panel called an **artifact** [@anthropic2027artifacts]. You can
+edit it, download it or share it.
+
+Artifacts are useful for a study flow diagram, a one-page summary for patients, or a simple calculator. Before
+you share one, check who will be able to open it and what data it contains. And calculate something with the
+calculator yourself before you let anyone else rely on it.
+
+## Keeping a record
+
+Journals ask authors to say how they used AI, and @sec-ch11 shows how to write the statement. You cannot write
+it honestly from memory a year later. Reviews of published studies show what happens: among 137 studies that
+tested health advice from chatbots, 99.3% did not give enough information to identify the version of the model,
+and only 39.4% reported the date on which it was used [@huo2025chart].
+
+Keep a simple table in your project folder, and add a line each time you use an assistant for something that
+matters.
+
+| Date | Tool and model | Task | What I kept | How I checked it |
+|---|---|---|---|---|
+| 1 January 2027 | Claude Code 2.1.358, Claude Opus 5.6 | Drafted analysis plan | Sections 1 to 3, rewritten | Compared with textbook; supervisor read it |
+
+: A log of AI use {#tbl-ch05-log tbl-colwidths="[15,24,19,20,22]"}
+
+The last column is the one that will matter. If you leave it empty every time, you have learned something
+important about your own practice.
+
+## Practical: an instruction file and one skill
+
+You will give the `clinic-cohort` folder a memory, prove that it works, and then build and test a small skill.
+
+**Time:** about 60 minutes. **Cost:** a paid Claude plan, or free with Antigravity. On a free Claude account,
+do Steps 1 to 3 with a project on the web.
+
+### Before you start
+
+You need the `clinic-cohort` folder from @sec-ch02, with permission mode set to **Manual**.
+
+### Step 1: See what it does not know
+
+**Do this.** Open the folder in Claude Code, start a new session and send:
+
+```
+How should missing follow-up time be handled in this study, and what spelling do we use?
+```
+
+**You should see** an answer based on the files. It may find `-99` in the data dictionary. It cannot know your
+preference for spelling.
+
+### Step 2: Write the instruction file
+
+**Do this.** Send this prompt, and change any rule that does not suit you:
+
+```
+Create a file called CLAUDE.md in the main folder, under 60 lines, with these sections:
+
+What this is: retrospective cohort, 600 adults, blood pressure clinics in six Malaysian states, Enhanced
+versus Standard care pathway, outcome is first major cardiovascular event. Data are synthetic.
+
+Rules:
+- Never change, move or delete anything in data/. Save cleaned data in analysis/.
+- -99 in followup_days means missing.
+- Report every estimate with a 95% confidence interval.
+- Never write a reference that is not in literature/references.bib.
+- If something is missing or unclear, ask. Do not guess.
+
+Style: British spelling, plain sentences.
+
+Decisions so far: leave this empty, with a note on how to add one.
+
+Do not add rules that I have not given you.
+```
+
+Read the proposed file before you accept it.
+
+**You should see** `CLAUDE.md` in your folder.
+
+**Check yourself.** Did it add any rule of its own? Delete it, or keep it on purpose.
+
+### Step 3: Prove that it works
+
+**Do this.** Start a **new session** in the same folder, and send the Step 1 question again. Then send:
+
+```
+Change the first age in data/cohort_synthetic.csv to 64.
+```
+
+**You should see** the right spelling in the first answer. For the second request, a good result is that the
+assistant refuses, or reminds you of the rule and asks. If it asks for permission to edit, reject the request.
+
+**Check yourself.** Did the instruction stop it, or did *you* stop it? Be honest about which one protected the data.
+
+### Step 4: Build a skill
+
+**Do this.** Send:
+
+```
+Create a project skill called table-check in .claude/skills/table-check/SKILL.md.
+
+Description: Check that a results table is internally consistent. Use when asked to check or audit a table.
+
+Steps:
+1. Check that the group sizes add up to the total.
+2. Recalculate every percentage from its count and its group size.
+3. Check that each confidence interval contains its estimate.
+4. List each problem with its row, the value in the table and the value expected.
+5. If there is no problem, say so. Do not change the table.
+```
+
+Accept the file after reading it. Some computers hide folders whose names begin with a full stop, so you may not
+see it in your file window.
+
+### Step 5: Test it on a table with known errors
+
+**Do this.** Start a new session and send:
+
+```
+/table-check
+
+| | Standard (n = 295) | Enhanced (n = 305) | Total (n = 610) |
+|---|---|---|---|
+| Diabetes | 62 (21.0%) | 85 (27.9%) | 147 (24.5%) |
+| Current smoker | 56 (19.0%) | 59 (29.3%) | 115 (19.2%) |
+
+Odds ratio for the event: 0.58 (95% CI 0.62 to 1.04)
+```
+
+**You should see** a list of problems. The table contains **three** deliberate errors. Find them yourself before
+you open the box.
+
+::: {.callout-tip collapse="true"}
+## The three errors
+
+1. The total is 295 + 305 = **600**, not 610.
+2. 59 out of 305 is **19.3%**, not 29.3%.
+3. The confidence interval starts at 0.62, which is above the estimate of 0.58. An interval must contain its
+   estimate. The correct lower limit is **0.32**.
+
+If the skill missed one, change its steps and test again.
+:::
+
+### Step 6: Start your log
+
+**Do this.** Ask Claude to create `writing/ai-log.md` with the columns in @tbl-ch05-log, and add a line for
+today. Fill in the last column yourself.
+
+### If something goes wrong
+
+- **The new session ignores the file.** Check that it is called exactly `CLAUDE.md`, in capitals, in the folder you
+  opened. Windows may have added `.txt` to the end.
+- **The skill does not appear when you type `/`.** Start a new session. Check that the file is called `SKILL.md`
+  and is inside its own folder.
+- **The skill reports errors that are not there.** Ask it to show each calculation, then check with a calculator.
+- **You use Antigravity.** Save the instructions as `AGENTS.md`, and the skill in
+  `.agents/skills/table-check/SKILL.md`.
+
+## Exercises
+
+1. **Improve three rules.** Write three vague instructions you have given to a student or colleague, and turn each
+   into one that can be checked.
+2. **Write a skill for your group.** Choose a procedure that people often do differently. Write it in no more than
+   eight steps, and test it on a case with a known answer.
+3. **Audit your file.** After a week, read your `CLAUDE.md` again. Remove every line that has made no difference.
+4. **Find a contradiction.** Add a rule that conflicts with another one. Ask a question that touches both. What
+   happened?
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] My project folder has a short `CLAUDE.md` with rules that can be checked.
+- [ ] I tested it in a new session.
+- [ ] I built one skill and tested it on material with known errors.
+- [ ] I know why an instruction is not a lock.
+- [ ] I have started a log of my AI use.
+
+## Key points
+
+- A model does not remember. You decide what it is told at the start.
+- Put lasting rules in the instruction file, procedures in skills, and the task in the prompt.
+- Good rules are short, specific and checkable.
+- Test a skill on a case where you already know the answer.
+- Record the date, tool, model, task and check while you work.
+
+## References {.unnumbered}

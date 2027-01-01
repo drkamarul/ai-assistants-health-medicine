@@ -1,0 +1,88 @@
+# APIs, MCP and connectors {#sec-appa}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+You can use this book without reading this appendix. It explains three terms that you will meet in menus, articles and
+methods sections, and it helps you to decide whether to connect an assistant to something.
+
+## What an API is
+
+An **API**, or application programming interface, is a way for one program to ask another for something.
+
+Think of a hospital laboratory. You do not walk in and use the machines. You send a request form with set fields, and
+a result comes back in a set layout. An API is the request form and the rules for filling it in.
+
+When you use Claude on the web, you type into a page made for people. Developers can send the same kind of request from a
+program, through Anthropic's API, and pay for what they use [@anthropic2026apioverview]. PubMed has an API too, and that is how other
+software can search it.
+
+**Do you need one?** Probably not. You would need an API to send the same prompt 5,000 times from a script, or to build your own
+tool. Nothing in this book requires it.
+
+### Keys are passwords
+
+To use an API you receive a **key**, a long string of letters and numbers. Anybody who has it can spend your money and act as
+you. If a colleague gives you a script that needs a key:
+
+- never paste the key into a chat with an assistant
+- never write it in a document or script that you will share
+- delete and replace it at once if it has been seen by anyone else
+
+## What MCP is
+
+An assistant that can search PubMed, read your calendar and open your files needs a way to talk to each of them. Building every
+connection separately would be slow.
+
+The **Model Context Protocol**, or **MCP**, is an open standard for these connections. Its authors compare it to a USB-C port: one
+shape of plug that fits many devices [@mcp2026intro].
+
+A **connector** is a ready-made connection that uses this idea. You turn it on in a menu, sign in if necessary, and the assistant gains
+a new ability. You do not see the protocol.
+
+| Word | In one line |
+|---|---|
+| API | How one program asks another for something |
+| MCP | A shared standard for connecting assistants to tools and data |
+| Connector | A connection that you can turn on |
+| Tool | One action that the assistant can take, such as "search PubMed" |
+
+: Four terms that are often confused {#tbl-appa-terms}
+
+## Connectors in health research
+
+**PubMed.** Anthropic publishes a PubMed connector that lets Claude search the database and read article records
+[@anthropic2027pubmed]. It is the most useful one for readers of this book. @sec-ch07 explains how to check what it finds.
+
+**Files and reference managers.** Some connectors reach cloud storage or reference libraries. Use them only for folders that
+contain nothing confidential.
+
+**Hospital systems and research databases.** Do not connect an assistant to a system that holds patient data by yourself. This is a decision for your institution.
+
+## Before you turn one on
+
+Ask five questions:
+
+1. **Who made it?** The company whose service it is, the maker of the assistant, or somebody you do not know?
+2. **What can it read?** Everything in the account, or only part?
+3. **Can it change or send anything?** Choose read-only if you can.
+4. **What else is connected?** An assistant that can read unknown documents *and* send email can be tricked into sending something. See
+   the section on hidden instructions in @sec-ch03.
+5. **How do I turn it off?** Find the switch before you need it, and remove connectors that you no longer use.
+
+::: {.callout-warning}
+## A connection widens what you share
+
+When an assistant uses a connector, information moves in both directions. Your question goes to the service, and its answer goes to the model. The rules in @sec-ch03 apply to both.
+:::
+
+## Reporting it
+
+If you used a connector in your research, the methods section should name it, and give the exact search or request, the date and the number of results. "We searched PubMed with an AI assistant" is not a search strategy.
+
+## References {.unnumbered}

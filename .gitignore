@@ -1,0 +1,11 @@
+/.quarto/
+/_book/
+/CLAUDE.md
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+.env
+*.bak
+*~
+**/*.quarto_ipynb

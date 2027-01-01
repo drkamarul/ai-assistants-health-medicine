@@ -1,0 +1,602 @@
+# Data analysis with REAAAPP {#sec-ch09}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- follow an analysis through the seven stages of REAAAPP
+- direct an assistant to do each stage, and check its work before the next
+- find errors in data that do not produce a warning
+- explain an adjusted odds ratio, its confidence interval and its limits
+- confirm an important number by a second route
+:::
+
+```{r}
+#| label: ch09-setup
+#| include: false
+library(dplyr)
+library(stringr)
+library(ggplot2)
+library(broom)
+library(gtsummary)
+library(survival)
+theme_gtsummary_language("en", big.mark = ",")
+```
+
+## The analysis that ran without an error
+
+A postgraduate gives an assistant a data file and asks for a logistic regression. A minute later there is a table,
+a figure and a paragraph. Everything looks finished.
+
+In the file, one patient appears twice. Another is 199 years old. One has a blood pressure of zero, and three have been
+followed for minus 99 days. *Male* is spelled in more than one way, and the software has treated each spelling as a
+different sex.
+
+Software does what it is told. An assistant often does slightly more, and may notice some of this. You cannot rely on it
+to notice all of it, or to tell you. In this chapter you will use a fixed order of work that gives each problem a place to
+be caught.
+
+You do not need to write code. The assistant writes it, in a free language for statistics called **R**. The code for
+every result in this chapter is in closed boxes, for readers who are curious. @sec-appb explains how to read a little of it.
+
+## The seven stages
+
+**REAAAPP** stands for **R**ead, **E**xplore, **A**ssume, **A**pply, **A**ssess, **P**resent and **P**ublish
+[@musa2026reaaapp].
+
+| Stage | Question | What you must check |
+|---|---|---|
+| **Read** | Is this the file I think it is? | Rows, people, variables, missing codes |
+| **Explore** | What is in it, and what is wrong? | Ranges, categories, missing values |
+| **Assume** | What do I believe before I model? | Causes, method, assumptions |
+| **Apply** | What does the model say? | That it ran on the right people, as planned |
+| **Assess** | Should I believe the model? | Assumptions, sensitivity to choices |
+| **Present** | How do I show it honestly? | Numbers match, limits are visible |
+| **Publish** | Could somebody else repeat it? | Code, data, versions, record |
+
+: The seven stages of REAAAPP {#tbl-ch09-stages tbl-colwidths="[15,42,43]"}
+
+An assistant can work at all seven. At one of them, **Assume**, the work is yours, because the beliefs that support a model
+come from knowledge of the disease and the clinics.
+
+Do one stage at a time, and check before you go on. "Analyse this dataset" gives the assistant permission to make forty
+decisions without telling you.
+
+## Read
+
+Start with a request that only looks:
+
+> Read `data/cohort_synthetic.csv`. Report the number of rows, the number of different people, the type of each variable, and
+> how missing values are written. Compare each variable with the data dictionary. Change nothing.
+
+```{r}
+#| label: ch09-read
+raw <- read.csv("../data/cohort_synthetic.csv", na.strings = "NA")
+
+c(rows = nrow(raw), people = n_distinct(raw$id), variables = ncol(raw))
+```
+
+There are 601 rows and 600 people. **If the count is wrong, stop.** Everything after this depends on it. Here one person,
+`P0007`, was entered twice with identical values, so one copy can go.
+
+Then look at how the file says "missing". Ours does it in several ways: `NA`, an empty cell, the word *Unknown*, and the
+number `-99`. The last is the dangerous one, because the computer will treat it as a real number and include it in the
+average.
+
+## Explore
+
+Exploring means looking at every variable before you analyse any of them. Ask for three things: the range of every number,
+every category exactly as it is spelled, and the amount missing.
+
+```{r}
+#| label: ch09-explore
+raw |>
+  summarise(across(c(age, sbp, bmi, followup_days),
+                   list(min = ~ min(.x, na.rm = TRUE), max = ~ max(.x, na.rm = TRUE)))) |>
+  tidyr::pivot_longer(everything(), names_to = c("variable", ".value"),
+                      names_pattern = "(.*)_(min|max)") |>
+  knitr::kable(caption = "Smallest and largest value of each measurement, before cleaning")
+```
+
+Every one of these four rows contains something impossible. Nobody is -3 or 199 years old, nobody attending a clinic has a
+blood pressure of 0, and nobody has a body mass index above 300.
+
+Now the spelling:
+
+```{r}
+#| label: ch09-categories
+lapply(raw[c("sex", "state", "smoking")], function(x) sort(unique(x)))
+```
+
+Look for the spaces. To a computer, `" Male"` and `"Male"` are two different things. You would not see this in a spreadsheet.
+
+### Errors, and unusual values
+
+An impossible value must be dealt with. An unusual value must be **investigated**. These are different, and an assistant
+tends to treat them alike.
+
+| Value found | Possible? | Our decision, and the reason |
+|---|---|---|
+| Ages -3, 0 and 199 | No, in a clinic for adults | Treat as missing |
+| Ages 93 and 97 | Yes | **Keep.** Outside the dictionary's range, but real people reach this age |
+| Blood pressure 0, 12 and 999 | No | Treat as missing |
+| Body mass index 266, 274 and 301 | No. Probably a lost decimal point | Treat as missing. Do not guess 26.6 |
+| Follow-up of -99 | It is a code | Treat as missing |
+| Follow-up between 2,007 and 2,588 days | Yes | **Keep**, and ask the data manager |
+
+: Decisions about unusual values in the cohort {#tbl-ch09-decisions tbl-colwidths="[30,30,40]"}
+
+If you tell an assistant "remove the outliers", it will probably remove the people aged 93 and 97. It will also remove the six
+with the longest follow-up. A rule that removes real people can change your answer.
+
+In a real study, return to the original records before you set anything to missing. And write the decisions in your instruction
+file, as in @sec-ch05.
+
+```{r}
+#| label: ch09-clean
+cohort <- raw |>
+  distinct() |>
+  mutate(
+    sex     = if_else(str_to_lower(str_trim(sex)) %in% c("m", "male"), "Male", "Female"),
+    state   = str_to_title(str_trim(state)),
+    state   = if_else(state == "P. Pinang", "Pulau Pinang", state),
+    smoking = factor(str_to_title(str_trim(smoking)), c("Never", "Former", "Current")),
+    age     = if_else(between(age, 18, 110), age, NA),
+    sbp     = if_else(between(sbp, 60, 250), sbp, NA),
+    bmi     = if_else(between(bmi, 12, 60), bmi, NA),
+    followup_days = if_else(followup_days == -99, NA, followup_days),
+    treatment = factor(treatment, c("Standard", "Enhanced"))
+  )
+```
+
+```{r}
+#| label: ch09-guard
+#| include: false
+# The text quotes these numbers. If the data or code change, the chapter stops here.
+stopifnot(
+  nrow(cohort) == 600,
+  sum(cohort$sex == "Female") == 320, sum(cohort$sex == "Male") == 280,
+  n_distinct(cohort$state) == 6, sum(is.na(cohort$smoking)) == 4,
+  sum(is.na(cohort$age)) == 3, sum(is.na(cohort$sbp)) == 3, sum(is.na(cohort$outcome)) == 3,
+  sum(raw$followup_days > 2000, na.rm = TRUE) == 6,
+  setequal(raw$age[raw$age < 18 | raw$age > 90], c(-3, 0, 93, 97, 199)),
+  all(cohort$sex[1:5] %in% c("Male", "Female")), !anyNA(raw$sex)
+)
+```
+
+After cleaning, ask for the counts again: 600 people, 320 women and 280 men, six states, and a few missing values that you can
+list. Save the clean data as a **new** file. The original is never changed.
+
+### Describe the groups
+
+@tbl-ch09-baseline compares the two pathways at the start of the study. Read it as an epidemiologist. Are the groups alike?
+
+```{r}
+#| label: tbl-ch09-baseline
+#| tbl-cap: "Characteristics of the cohort at recruitment, by care pathway"
+cohort |>
+  mutate(diabetes = factor(diabetes, 0:1, c("No", "Yes"))) |>
+  select(treatment, age, sex, smoking, diabetes, sbp, bmi, followup_days) |>
+  tbl_summary(
+    by = treatment,
+    statistic = list(c(age, sbp, bmi) ~ "{mean} ({sd})", followup_days ~ "{median} ({p25}, {p75})"),
+    digits = list(all_categorical() ~ c(0, 1), c(age, sbp, bmi) ~ 1),
+    value = list(diabetes ~ "Yes"),
+    label = list(age = "Age, years", sex = "Sex", smoking = "Smoking", diabetes = "Diabetes",
+                 sbp = "Systolic blood pressure, mmHg", bmi = "Body mass index, kg/m²",
+                 followup_days = "Follow-up, days"),
+    missing_text = "Missing"
+  ) |>
+  modify_header(label = "**Characteristic**")
+```
+
+They are similar in most ways and differ in two. Diabetes was more common on the Enhanced pathway (27.9% against 21.0%), and
+follow-up was longer (a median of 312 days against 276). Both would be expected to produce **more** events in the Enhanced group,
+if the pathway did nothing. Remember this.
+
+Notice that the table has no p-values. The question is not whether the groups differ by chance, but whether the difference matters
+for the comparison.
+
+## Assume
+
+This is the stage that people skip. Before you run a model, write down what you believe and what the model will take for granted.
+We did most of this in @sec-ch08, before seeing any results.
+
+| Decision | Our choice | Reason |
+|---|---|---|
+| Outcome | Event, yes or no | As defined in the plan |
+| Model | Logistic regression | The outcome has two values |
+| Exposure | Enhanced, compared with Standard | The question |
+| Adjust for | Age, sex, smoking, diabetes, systolic blood pressure at the start | Causal diagram, @fig-ch08-dag |
+| Do not adjust for | Anything that happened after the pathway began | It may be part of the effect |
+| Missing values | Leave out people with a missing value (complete cases) | Few are missing; we will say so |
+| Main weakness | People were followed for different lengths of time | Checked with a second method |
+
+: Assumptions written before the model was run {#tbl-ch09-assume tbl-colwidths="[22,42,36]"}
+
+**Logistic regression** is a method for outcomes with two values. It gives an **odds ratio**, which compares the odds of the event in
+two groups. An odds ratio of 1 means no difference. Below 1 means lower odds in the first group.
+
+The assistant should not fill in this table. It can question it:
+
+> Here are my assumptions. Do not change them. For each, tell me what would make it wrong and how I could check it with these data. If it
+> cannot be checked with these data, say so.
+
+## Apply
+
+Now the request can be precise, because the decisions have been made.
+
+> Using the cleaned data, fit the logistic regression in the plan. Report the number of people and events included, and the number left out
+> with the reason. Give the crude and the adjusted odds ratio for the pathway, with 95% confidence intervals. Do not try any other model.
+
+The last sentence matters. An assistant can fit twenty models in a minute and show you the most interesting.
+
+```{r}
+#| label: tbl-ch09-model
+#| tbl-cap: "Crude and adjusted odds ratios for a first major cardiovascular event, Enhanced compared with Standard pathway"
+crude    <- glm(outcome ~ treatment, data = cohort, family = binomial)
+adjusted <- glm(outcome ~ treatment + age + sex + smoking + diabetes + sbp,
+                data = cohort, family = binomial)
+
+show_or <- function(model, name) {
+  tidy(model, exponentiate = TRUE, conf.int = TRUE) |>
+    filter(term == "treatmentEnhanced") |>
+    transmute(
+      Model = name,
+      People = nobs(model),
+      Events = sum(model$y),
+      `Odds ratio` = sprintf("%.2f", estimate),
+      `95% CI` = sprintf("%.2f to %.2f", conf.low, conf.high),
+      `p-value` = sprintf("%.3f", p.value)
+    )
+}
+
+bind_rows(show_or(crude, "Crude"), show_or(adjusted, "Adjusted")) |> knitr::kable()
+```
+
+```{r}
+#| label: ch09-guard-model
+#| include: false
+or <- tidy(adjusted, exponentiate = TRUE, conf.int = TRUE) |> filter(term == "treatmentEnhanced")
+stopifnot(
+  round(or$estimate, 2) == 0.54, round(or$conf.low, 2) == 0.29, round(or$conf.high, 3) == 0.975,
+  round(or$p.value, 3) == 0.044, nobs(adjusted) == 587, sum(adjusted$y) == 52,
+  nobs(crude) == 597
+)
+```
+
+What does this say? Among people alike in age, sex, smoking, diabetes and starting blood pressure, those on the Enhanced pathway had lower odds
+of an event. The best estimate is an odds ratio of 0.54. The data are also compatible with values from 0.29, a large benefit, to 0.98,
+which is almost none.
+
+It does **not** say that the pathway caused the difference, and it does not say that the result is important because the p-value is below 0.05. The
+American Statistical Association has warned against basing conclusions only on whether a p-value passes a threshold [@wasserstein2016asa]. The crude
+result, with a p-value of 0.070, and the adjusted one, with 0.044, tell nearly the same story.
+
+### Check who was included
+
+The adjusted model used 587 people, and the cohort has 600. Thirteen were left out because a value was missing. An assistant may not mention it.
+Always ask for the number.
+
+There is something else. All three people with a missing outcome were on the Enhanced pathway. Three is a small number. With only 20 events in that
+group, though, the result would be weaker if all three had had one. Say so in the paper.
+
+### Confirm a number by a second route
+
+Choose the most important number and calculate it again in a different way. The crude odds ratio needs only four counts.
+
+| | Event | No event |
+|---|---:|---:|
+| **Enhanced** | 20 | 282 |
+| **Standard** | 32 | 263 |
+
+: Events by pathway, for the hand calculation {#tbl-ch09-2x2}
+
+Multiply one diagonal and divide by the other: (20 × 263) ÷ (32 × 282) = 5,260 ÷ 9,024 = **0.58**. The model said 0.58. Two routes agree, and you have
+checked the coding of the outcome, the direction of the comparison and the cleaning, with a pocket calculator.
+
+```{r}
+#| label: ch09-guard-counts
+#| include: false
+tt <- table(cohort$treatment, cohort$outcome)
+stopifnot(tt["Enhanced", "1"] == 20, tt["Enhanced", "0"] == 282,
+          tt["Standard", "1"] == 32, tt["Standard", "0"] == 263,
+          all(cohort$treatment[is.na(cohort$outcome)] == "Enhanced"))
+```
+
+::: {.callout-warning}
+## "It ran" is not a result
+
+If you fit the same model to the uncleaned file, it runs. The odds ratio for the pathway even looks reasonable, although it now compares Standard with
+Enhanced, which is the opposite of what we planned. The different spellings of sex and
+smoking have become separate categories, and some of their odds ratios are in the millions. You would see that only if you looked at the whole output
+and not just the line you wanted.
+:::
+
+## Assess
+
+A model is a set of assumptions with numbers attached. Ask whether it deserves to be believed. In a test of statistical requests, assistants often left
+out the checking of assumptions unless they were told to do it [@vilakati2025prompt], so tell them.
+
+**Are there enough events?** There are 52 events and seven terms in the model, or about seven events for each term. That is thin. Adding more variables would
+make the estimate less reliable.
+
+**Are the variables too alike?** When two variables carry the same information, a model cannot separate them. Here they do not overlap.
+
+**Is a straight line good enough?** The model assumes that risk changes steadily with age and blood pressure. A more flexible version did not fit better, and the
+pathway's odds ratio stayed at 0.54.
+
+```{r}
+#| label: ch09-assess
+#| results: hold
+flexible <- glm(outcome ~ treatment + splines::ns(age, 3) + sex + smoking + diabetes +
+                  splines::ns(sbp, 3), data = cohort, family = binomial)
+
+c(
+  highest_vif        = max(performance::check_collinearity(adjusted)$VIF),
+  p_flexible_better  = anova(adjusted, flexible, test = "Chisq")[["Pr(>Chi)"]][2],
+  or_flexible_model  = exp(coef(flexible)[["treatmentEnhanced"]]),
+  area_under_curve   = as.numeric(pROC::auc(pROC::roc(adjusted$y, fitted(adjusted), quiet = TRUE)))
+) |> round(2)
+```
+
+### Does the answer survive another reasonable method?
+
+Our plan named one sensitivity analysis. Follow-up differed between people, and logistic regression ignores that. **Cox regression** uses the time as well,
+and gives a **hazard ratio**, which is read in a similar way.
+
+```{r}
+#| label: tbl-ch09-sensitivity
+#| tbl-cap: "The main result and the planned sensitivity analysis"
+cox <- coxph(Surv(followup_days, outcome) ~ treatment + age + sex + smoking + diabetes + sbp,
+             data = cohort)
+hr <- tidy(cox, exponentiate = TRUE, conf.int = TRUE) |> filter(term == "treatmentEnhanced")
+
+results <- bind_rows(or, hr) |>
+  mutate(Analysis = c("Logistic regression (main)", "Cox regression (sensitivity)"),
+         Measure = c("Odds ratio", "Hazard ratio"), People = c(nobs(adjusted), cox$n))
+
+results |>
+  transmute(Analysis, Measure, People, Estimate = sprintf("%.2f", estimate),
+            `95% CI` = sprintf("%.2f to %.2f", conf.low, conf.high),
+            `p-value` = sprintf("%.3f", p.value)) |>
+  knitr::kable()
+```
+
+```{r}
+#| label: ch09-guard-cox
+#| include: false
+stopifnot(round(hr$estimate, 2) == 0.62, round(hr$conf.low, 2) == 0.35,
+          round(hr$conf.high, 2) == 1.09, cox$n == 584,
+          cox.zph(cox)$table["GLOBAL", "p"] > 0.05)
+```
+
+The direction is the same. The interval now runs from 0.35 to 1.09, so it includes 1.
+
+Which one is right? Both are honest answers to slightly different questions. Together they say: **the Enhanced pathway may be associated with fewer events, and
+this study is too small to be sure.** That sentence is the true result of the study. Here is the temptation:
+
+> Logistic regression gave p = 0.044. Report that one, and leave out the Cox model.
+
+An assistant will write that paper for you if you ask. The plan you dated in @sec-ch08 is your protection against asking.
+
+## Present
+
+@fig-ch09-forest shows both results with their uncertainty. The reader can see at once how wide the intervals are and how close they come to 1.
+
+```{r}
+#| label: fig-ch09-forest
+#| fig-cap: "Association between the Enhanced pathway and a first major cardiovascular event. Points are estimates and lines are 95% confidence intervals. Values below 1 favour the Enhanced pathway."
+#| fig-alt: "Two horizontal lines with points. Logistic regression: odds ratio 0.54, from 0.29 to 0.98. Cox regression: hazard ratio 0.62, from 0.35 to 1.09, which crosses the line of no difference at 1."
+#| fig-width: 7
+#| fig-height: 2.6
+ggplot(results, aes(x = estimate, y = reorder(Analysis, -estimate))) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_linerange(aes(xmin = conf.low, xmax = conf.high), linewidth = 0.9, colour = "#2b6cb0") +
+  geom_point(size = 3.2, colour = "#2b6cb0") +
+  geom_text(aes(label = sprintf("%.2f (%.2f to %.2f)", estimate, conf.low, conf.high)),
+            vjust = -1.1, size = 3.6) +
+  scale_x_log10(breaks = c(0.25, 0.5, 1, 1.5), limits = c(0.25, 1.5)) +
+  labs(x = "Odds ratio or hazard ratio (log scale)", y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank())
+```
+
+Odds ratios are hard for most readers, so add something more direct. Using the adjusted model, the average risk would be about 11.3% if everybody had Standard care and
+6.6% if everybody had the Enhanced pathway. That is a difference of about five events in every 100 people, **if** the association were causal and the model correct.
+
+```{r}
+#| label: ch09-risks
+risk <- function(pathway) {
+  everyone <- mutate(model.frame(adjusted), treatment = factor(pathway, levels(cohort$treatment)))
+  mean(predict(adjusted, everyone, type = "response"))
+}
+round(100 * c(Standard = risk("Standard"), Enhanced = risk("Enhanced")), 1)
+```
+
+```{r}
+#| label: ch09-guard-risk
+#| include: false
+stopifnot(round(100 * risk("Standard"), 1) == 11.3, round(100 * risk("Enhanced"), 1) == 6.6)
+```
+
+Three rules for tables and figures:
+
+- **Do not present the adjusting variables as findings.** The same model gives an odds ratio for smoking and for age. They were included to make the pathway comparison fair.
+  Reading them as results is a known mistake called the *Table 2 fallacy* [@westreich2013table2].
+- **Show uncertainty wherever you show an estimate.**
+- **Never ask an image generator for a data figure.** Ask for code that draws the figure from the data, so that it can be repeated.
+
+## Publish
+
+To **publish** here means to leave the work in a state where another person could repeat it. That person is most likely to be you, in eight months, answering a reviewer.
+
+Code alone is not enough. A study of computational notebooks linked to biomedical papers found 1,203 that ran without an error. In 324 of these, or 27%, the results differed from
+those originally reported [@samuel2024gigascience].
+
+Ask the assistant to gather the following, and then test it:
+
+- one script or document that goes from the original file to every table and figure
+- the original data, unchanged, or a clear statement of where they are kept and who may see them
+- the versions of the software
+- the plan, with its date, and a note of anything you changed and why
+- your AI log from @sec-ch05
+
+**The test:** close everything, start again and run it from the beginning. If a number changes, you are not finished.
+
+**Quarto** helps here. It keeps text, code and results in one document, so that the numbers in the text come from the analysis and not from typing. This book is made with it,
+and @sec-appb introduces it.
+
+## Where assistants go wrong in analysis
+
+- **Results depend on how you ask.** In one study, correct answers to inferential tests rose from 32.5% with basic prompts to 92.5% with advanced ones [@ruta2025jmir].
+- **Cleaning is not reliable for difficult variables.** In another, accuracy was above 92% for three variables. For a fourth, urine glucose, it was 70.0% and changed from one attempt
+  to the next [@ilhanli2025clean].
+- **The same request can give different code.** In a test on 32 examples, all three assistants chose the right statistical test every time, while the commands they wrote were not always right
+  or the same [@sebo2026stata].
+- **They explain anything.** Give an assistant a wrong number and ask why it is high, and it will give you three good reasons.
+
+Reading is not calculating, either. Ask for numbers that come from code, and never for numbers "estimated by looking at the file".
+
+::: {.callout-note}
+## Google Antigravity
+
+The same stages and prompts work in Antigravity, which can also write and run R if R is installed on your computer. Ask it to wait for your approval after each stage.
+:::
+
+## Practical: take the cohort through all seven stages
+
+You will direct the whole analysis, with a check after every stage.
+
+**Time:** about 75 minutes, in one or two sittings. **Cost:** a paid Claude plan, or free with Antigravity.
+
+### Before you start
+
+- Install R and RStudio, both free, using @sec-appb. Allow 20 minutes, which is not counted above.
+- Open the `clinic-cohort` folder in Claude Code, in **Manual** mode, with your `CLAUDE.md`.
+- Have your proposal from @sec-ch08 beside you, and a calculator.
+
+### Step 1: Read
+
+**Do this.** Send:
+
+```
+We will analyse data/cohort_synthetic.csv in the seven stages of REAAAPP: Read, Explore, Assume, Apply,
+Assess, Present, Publish. Write all code in R, in one file called analysis/analysis.qmd, adding one
+section for each stage. Use the tidyverse. Stop after every stage and wait for me.
+
+Stage 1, Read. Import the file without changing it. Report the number of rows, the number of different
+people, and how missing values are recorded. Compare the variables with data/data_dictionary.csv.
+```
+
+**Check yourself.** You need 601 rows and 600 people.
+
+### Step 2: Explore
+
+**Do this.** Send:
+
+```
+Stage 2, Explore. Show the range of each numeric variable, every spelling of each category and the number
+missing. List each problem and propose a solution. Separate impossible values from unusual but possible
+ones. Do not change anything until I have decided.
+```
+
+Reply with your decisions. You may use those in @tbl-ch09-decisions. Then ask for the cleaned data to be saved as `analysis/cohort_clean.csv`, and for the counts to be repeated.
+
+**Check yourself.** You need 600 people, 320 women, 280 men and six states. Are the people aged 93 and 97 still there?
+
+### Step 3: Assume
+
+**Do this.** Write your own version of @tbl-ch09-assume, and paste it in with:
+
+```
+Stage 3, Assume. These are my assumptions. Record them word for word in analysis.qmd. Then tell me which
+ones can be checked with these data, and how. Do not change them.
+```
+
+### Step 4: Apply
+
+**Do this.** Send:
+
+```
+Stage 4, Apply. Fit only the models in my assumptions. Report the people and events included, the people
+left out and why, and the crude and adjusted odds ratios with 95% confidence intervals. Then show the
+two-by-two table of pathway by event.
+```
+
+**Check yourself.** Calculate the crude odds ratio with your calculator from the two-by-two table. Compare your results with @tbl-ch09-model.
+
+### Step 5: Assess
+
+**Do this.** Send:
+
+```
+Stage 5, Assess. Check the number of events for each term, collinearity, and whether age and blood
+pressure need a curve. Run the Cox regression in my plan, and check its main assumption. Describe what
+you find even if it weakens the result. Do not recommend which result to report.
+```
+
+**Check yourself.** Does the sensitivity analysis change your conclusion? Write one sentence that is true for both.
+
+### Step 6: Present
+
+**Do this.** Send:
+
+```
+Stage 6, Present. Make a table of characteristics by pathway without p-values, a table of the crude,
+adjusted and sensitivity results, and a figure of the estimates with their intervals. Then write a results
+paragraph of at most 120 words. Take every number from the code. Do not say that the pathway caused anything.
+```
+
+**Check yourself.** Compare every number in the paragraph with the tables.
+
+### Step 7: Publish
+
+**Do this.** Ask Claude to add the software versions to the end of the document. Then close everything, open `analysis/analysis.qmd` in RStudio and select **Render**.
+
+**You should see** the same document, with the same numbers, made from the beginning.
+
+**Check yourself.** Is the original file in `data` still the same as your backup? Add a line to your AI log.
+
+### If something goes wrong
+
+- **A package is missing.** Ask Claude which packages the document needs, and allow it to install them from the official source, CRAN.
+- **Your numbers differ slightly from the book.** Compare the decisions. Dropping the people aged 93 and 97 is the most common cause.
+- **Your numbers are very different.** Check the number of people in the model. It should be 587. Then check that Standard is the reference group. If it is not, you will see about 1.85 in place of 0.54.
+- **The document will not render.** Copy the whole error message to Claude. Ask what caused it before you ask for a repair.
+- **The assistant runs ahead.** Stop it, and remind it to wait after each stage.
+
+## Exercises
+
+1. **Remove the "outliers".** Ask for the analysis again without anyone outside the dictionary's ranges. How much does the odds ratio change? Which version would you defend, and how?
+2. **Use the dirty file.** Fit the model to the original data. Find every sign in the output that something is wrong.
+3. **Explain it.** Explain the main result to a patient in two sentences, without the words *odds*, *ratio* or *significant*.
+4. **Test the critic.** In a new chat, give an assistant the results paragraph and ask what it claims that the analysis cannot support.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] I can name the seven stages of REAAAPP in order.
+- [ ] I checked the number of rows and people before anything else.
+- [ ] I made and recorded the decisions about unusual values myself.
+- [ ] I confirmed one important result by a second route.
+- [ ] I report the sensitivity analysis, including where it weakens the result.
+- [ ] My analysis runs from beginning to end and gives the same numbers.
+
+## Key points
+
+- Work one stage at a time, and check before you continue.
+- Most serious errors give no warning. Count, look at ranges, and read the spellings.
+- Your assumptions come first, in writing, and they are yours.
+- Show the estimate, the interval, the people left out and the sensitivity analysis.
+- If it cannot be repeated from the beginning, it is not finished.
+
+## References {.unnumbered}

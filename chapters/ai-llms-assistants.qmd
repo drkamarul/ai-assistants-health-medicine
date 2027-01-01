@@ -1,0 +1,571 @@
+# AI, large language models and assistants {#sec-ch01}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- explain the difference between predictive AI and generative AI
+- describe, without mathematics, what a large language model does when it answers you
+- explain why a fluent answer can be wrong, and name four other ways these tools mislead
+- tell a model apart from an assistant, and say what each can reach
+- ask a research question safely, then check the answer, a count and a reference yourself
+:::
+
+## Why start here
+
+Imagine you ask a colleague to draft the analysis plan for your cohort study. Ten seconds
+later they hand you a page. It is well organised, uses the right terms and cites two papers.
+You would be impressed. You would also want to know how they did it so fast, and whether those
+two papers exist.
+
+That is the experience of using an AI assistant for the first time. The draft may be very
+good. One of the papers may be invented. Nothing on the page tells you which parts are which.
+
+You do not need to become a computer scientist to handle this. You do need a working picture
+of what is happening inside the tool, because that picture tells you what to trust, what to
+check and what never to send. This chapter gives you that picture. Then, in the practical, you
+will test it for yourself on a free account.
+
+## Two kinds of AI
+
+"Artificial intelligence" covers many technologies. For health research, one distinction does
+most of the work.
+
+### Predictive AI
+
+**Predictive AI** takes information about a case and returns a number or a label. Given a
+patient's age, blood results and vital signs, it might return "probability of sepsis: 0.31".
+Given a chest X-ray, it might return "nodule present".
+
+You already know this family. A logistic regression that estimates the risk of a complication
+is a simple member of it. You also know how to judge it: sensitivity, specificity,
+calibration, and testing on patients the model has never seen.
+
+That last step matters. The Epic Sepsis Model was in use at hundreds of hospitals in the
+United States when researchers in Michigan tested it on 38,455 hospitalisations. Its area
+under the curve was 0.63, where 0.5 is no better than a coin toss and 1.0 is perfect. It
+missed 1,709 of 2,552 patients with sepsis (67%), while raising alerts on 18% of all
+hospitalisations [@wong2021epic]. Wide use was not evidence that it worked.
+
+Predictive AI is also familiar to regulators. The United States Food and Drug Administration
+publishes a list of authorised medical devices that use this technology, and most of them
+belong to radiology [@fda2026aidevices].
+
+### Generative AI
+
+**Generative AI** produces something new: text, computer code, an image or a sound. You give it
+a request, called a **prompt**, and it builds a response piece by piece. Ask it to explain
+confounding to a first-year student and it will write you a paragraph that did not exist
+before.
+
+This is why it is so useful, and also why it is harder to judge. You can compare "probability
+of sepsis: 0.31" with what happened to the patient. You cannot score a three-paragraph
+summary in the same way. There are many acceptable versions, and a bad one can look
+exactly like a good one.
+
+@tbl-ch01-compare puts the two side by side.
+
+| | Predictive AI | Generative AI |
+|---|---|---|
+| What you give it | Facts about a case, or an image | A request in ordinary language, often with files |
+| What you get | A number or a label | New text, code or images |
+| How you judge it | Sensitivity, specificity, calibration | Expert reading, and checking against sources |
+| How it typically fails | Works poorly on new patients | Sounds right but is wrong or incomplete |
+| Its usual role in your research | The thing you study | A tool you work with |
+
+: Predictive and generative AI compared {#tbl-ch01-compare}
+
+This book is about the second column: using generative AI as a tool while you do research of any
+kind.
+
+## What a large language model does
+
+The engine behind a text-based assistant is a **large language model**, or **LLM**. It is a
+computer program that has been trained on a vast amount of text and can produce human-like
+text in return [@anthropic2027glossary].
+
+### It predicts what comes next
+
+Its basic operation is easy to describe. Given some text, the model estimates how likely each
+possible next piece of text is [@google2026llmintro]. It picks one, adds it, and repeats.
+
+Take this unfinished sentence:
+
+> The patient was given metformin to treat type 2 ...
+
+You finished it without effort. A model does something similar, but with numbers.
+@tbl-ch01-next shows the idea.
+
+| Possible next word | Chance |
+|---|---:|
+| diabetes | 97% |
+| diabetic | 1% |
+| DM | 1% |
+| everything else | 1% |
+
+: How a model might weigh the next word. The figures are invented to illustrate the idea {#tbl-ch01-next}
+
+Here the likely word is also the correct one. Now consider a different sentence:
+
+> This was first shown by Rahman and colleagues in the *Medical Journal of Malaysia* in ...
+
+Some year will be likely, and the model can supply it smoothly. But a likely year is not
+the same as the true year, and the paper itself may not exist. **The model is built to
+produce plausible text. Plausible text is often true, but not always.** Most of this
+book's advice follows from that one sentence.
+
+### It counts in tokens
+
+Models do not work in whole words. They cut text into **tokens**, which may be a word, part of a
+word or a punctuation mark. In English, one token is roughly three-quarters of a word, so 100
+tokens is about 75 words [@openai2027tokens]. The exact number varies between models and
+languages.
+
+You will meet tokens in practice because usage limits and the amount of text a model can handle
+are measured in them.
+
+### It weighs all the words together
+
+Consider two sentences from a clinic note:
+
+> The patient refused the injection because **it** was painful.
+>
+> The patient refused the injection because **he** was anxious.
+
+You know at once that "it" is the injection and "he" is the patient. Modern language models
+handle this using a design called the **transformer**. For each piece of text, the model works
+out how much every other piece affects its meaning. This is called **attention**
+[@google2026transformers]. It allows the model to connect a detail on page one of your protocol
+with a question on page nine.
+
+### It has a limited working memory
+
+The text a model can consider at one time is its **context window**. Think of it as a desk. Your
+question, the files you attached, the conversation so far and the answer being written must all
+fit on it.
+
+Two things follow:
+
+- **If it is not on the desk, the model is not looking at it.** It does not know your study
+  design unless you say so or give it a file.
+- **A crowded desk is a worse desk.** Anthropic's own documentation warns that accuracy falls as
+  the window fills, and that more context is not automatically better
+  [@anthropic2027context].
+
+@sec-ch04 shows how to manage this.
+
+### It may answer differently each time
+
+The model does not always choose the single most likely next word. There is some randomness in
+the choice, so the same question can produce different answers on different days. Even with that
+randomness turned down as far as it goes, results are not fully repeatable
+[@anthropic2027glossary].
+
+For a researcher, this has a clear consequence. An assistant's answer is not a measurement. If a
+result matters, it must come from data and steps that someone else can repeat.
+
+## How a model is made
+
+A model's training explains much of its behaviour. There are two broad stages.
+
+**First, it learns from text.** In *pre-training*, the model practises predicting the next word
+across an enormous collection of text [@anthropic2027glossary]. This is where its general
+knowledge comes from. It is also where that knowledge stops: anything published after
+training is unknown to it, unless the assistant can search for it or you provide it.
+
+**Then, it learns to be helpful.** The model is trained further to follow instructions. People
+compare pairs of answers and say which is better, and the model learns to prefer the kind that
+people choose [@anthropic2027glossary]. This makes it polite, organised and pleasant to use. It also
+means that the model has been rewarded for answers people *like*, which is not quite the same
+as answers that are *correct*.
+
+### General and specialised models
+
+A **general-purpose model** is trained on broad material. A **fine-tuned model** takes a general
+one and trains it further on examples from a particular task or field [@google2026tuning].
+
+Medicine has been tested often. Google researchers adapted a general model to medical questions
+and called the result Med-PaLM. Clinicians judged 29.7% of the original model's answers to be
+potentially harmful, compared with 5.9% of Med-PaLM's and 5.7% of answers written by clinicians
+[@singhal2023encode]. Its successor scored 86.5% on a set of questions styled on the United
+States medical licensing examination [@singhal2025expert].
+
+Read such results with care. An examination question is complete, tidy and has one right answer.
+A patient in clinic is none of those things. A high score shows that a model can answer
+examination questions. It does not show that patients do better.
+
+You will not need a specialised medical model for this book. Planning, writing and analysis
+are well within reach of general-purpose ones.
+
+### Three ways to group models
+
+Model names change every few months, so learn the groups instead:
+
+- **By access.** Some models can only be used through a company's app or website, so what you
+  type leaves your computer. Others, called **open-weight** models, can be downloaded and run on
+  your institution's own machines. That takes technical skill, but the data can stay inside.
+- **By size.** Companies usually offer a large model for difficult problems and smaller ones
+  that are faster and cheaper. A middle option suits most daily work.
+- **By input.** Some models handle only text. **Multi-modal** models also accept images, sound or
+  video, which is why the World Health Organization uses the term "large multi-modal models" in
+  its guidance for health [@who2024lmm].
+
+::: {.callout-tip}
+## Write down which model you used
+
+If an assistant contributes to work you may publish, record the model's name and the date. You
+will probably be asked, and you will not be able to work it out later.
+:::
+
+## From model to assistant
+
+A model on its own only produces text. It cannot open your files or look something up. To become
+useful, it needs software around it. That software is called the **harness**. Anthropic describes
+it as the layer that gives the model its tools and manages what the model sees
+[@anthropic2027how].
+
+In this book, an **AI assistant** means a large language model together with its harness, as shown
+in @fig-ch01-harness.
+
+![An AI assistant is a model plus a harness. The model produces text. The harness gives it files, tools and limits.](../images/model-and-harness.svg){#fig-ch01-harness fig-alt="Diagram. You exchange requests and answers with an AI assistant. Inside the assistant, a model that predicts text is connected to a harness that provides your files and folders, tools such as web search, the ability to run code, memory and instructions, and permission checks." width="90%"}
+
+The difference matters because the same model can be harmless or powerful depending on its
+harness. An assistant that only chats can give you a wrong answer. An assistant connected to a
+folder can also change your files.
+
+### Where you will meet an assistant
+
+@tbl-ch01-surfaces shows the three main places, using Claude as the example.
+
+| | Web | Desktop app | Terminal |
+|---|---|---|---|
+| What it is | A page in your browser | A program you install | A window where you type commands |
+| What it can see | What you type and attach | The folders you connect | The folder you start it in |
+| Can it run code? | Yes, on the company's computers | Yes, on your computer | Yes, on your computer |
+| Cost on 1 January 2027 | Free plan available | Claude Code needs a paid plan | Claude Code needs a paid plan |
+| Use in this book | This chapter, and free routes | Main examples | Optional |
+
+: Three places to meet Claude [@anthropic2027desktop; @anthropic2027files; @anthropic2027pricing] {#tbl-ch01-surfaces}
+
+Most of this book uses **Claude Code in the desktop app**. Despite its name, you do not need to
+write code to use it. You describe what you want in ordinary English, and it works on files in a
+folder you choose. You will set it up in @sec-ch02.
+
+Keep one principle in mind as you move across the table: **the more an assistant can reach, the
+more carefully you must check what it did.**
+
+::: {.callout-note}
+## Google Antigravity
+
+Google Antigravity is a comparable assistant built around Google's models, and it has a free
+tier [@google2027antigravitypricing]. Short notes like this one appear where its steps differ
+from Claude's. The ideas in this chapter apply to both.
+:::
+
+## How assistants mislead you
+
+### Hallucination
+
+A **hallucination** is a statement that is plausible but false, given with full confidence
+[@openai2025hallucinate]. All current language models do this.
+
+Why does it happen? Researchers at OpenAI and Georgia Tech offer a helpful comparison with
+multiple-choice examinations. A student who guesses sometimes scores a mark. A student who
+leaves a blank never does. Language models have mostly been tested in the same way, so they
+have learned to guess rather than say "I don't know" [@kalai2025hallucinate].
+
+In health research, two studies show the scale of the problem.
+
+**Invented clinical details.** Researchers wrote 300 short patient cases. Each contained one
+made-up detail, such as a laboratory test that does not exist. They gave the cases to six models.
+Depending on the model and the instructions, between 50% and 82% of responses accepted the
+invention and built on it. Adding a careful instruction to the prompt reduced the average from
+66% to 44% [@omar2025adversarial]. That is a real improvement, and it still leaves more than
+four in ten.
+
+**Invented references.** Researchers asked one widely used model, GPT-4o, to write six
+literature reviews on mental health. Of its 176 references, 35 (19.9%) did not exist. Of the 141
+that did, 64 (45.4%) contained errors. The less well-known the condition, the worse it became:
+6% of references were invented for major depression, but 29% for body dysmorphic disorder
+[@linardon2025citation].
+
+That last finding deserves attention. The tool was least reliable on the less familiar topics,
+which is where you are most likely to want help and least likely to notice a mistake.
+
+These figures describe particular models at a particular time. Newer models may do better, and
+assistants that search the web can look up real papers. The habit of checking does not
+change.
+
+### Four quieter problems
+
+Hallucination is the best-known failure. These are easier to miss.
+
+**Omission.** The answer is correct as far as it goes, but leaves something out. An analysis plan
+may not mention a confounder that any clinician in your field would include. Nothing looks wrong,
+because nothing on the page *is* wrong.
+
+**Agreeing with you.** Assistants tend to go along with what you say, a habit called
+**sycophancy**. In one study, five leading models were given requests based on a false statement
+about medicines. They complied in up to 100% of cases, although they had the knowledge to
+spot the mistake [@chen2025sycophancy]. "Don't you agree that my design is sound?" is therefore
+a poor question. "What are the three strongest criticisms of this design?" is a better one.
+
+**Trusting the machine too much.** This is **automation bias**: accepting a computer's answer
+because a computer gave it. It was documented in clinical decision support long before today's
+assistants [@goddard2012automation], and the World Health Organization names it as a risk of
+generative AI in health [@who2024lmm]. It is a weakness in us, not in the software, and
+being busy makes it worse.
+
+**Change without notice.** Companies update their models. A prompt that worked well last semester
+may behave differently this semester.
+
+### What we do not know
+
+The evidence is still weak. A review that gathered 42 systematic reviews on concerns about language
+models in health care judged them to be of very poor quality [@yarar2026concerns]. Be cautious
+with any confident claim about these tools, whether it is for or against them.
+
+## Before you type anything: data safety
+
+When you type or attach something to an online assistant, it leaves your computer and goes to a
+company, often in another country. If it contains patient information, you have just shared
+patient information.
+
+::: {.callout-warning}
+## The rule for this book
+
+Never give an assistant information that could identify a patient or participant. Every
+practical in this book uses invented data, so you will never need to.
+:::
+
+Removing names is not enough. An age, a rare diagnosis, a small town and an admission date can
+identify someone when combined.
+
+In Malaysia, the Personal Data Protection Act and its 2024 amendment set rules on personal data,
+including rules on transfers abroad and on reporting breaches [@pdpa2024]. How they apply depends
+on your institution. Your ethics approval and your institution's policies apply as well. If you
+are unsure, ask your data protection officer or ethics committee *before* you share anything.
+
+Three habits will protect you from the start:
+
+1. **Describe, do not share.** To get an analysis plan, the assistant needs your variable names and
+   design. It does not need your patients.
+2. **Check your settings.** On personal Claude accounts, you choose whether your chats may be used
+   to improve the models [@anthropic2026training]. Look at that setting before you begin.
+3. **When in doubt, leave it out.** You can always add information later. You cannot take it back.
+
+@sec-ch03 covers this properly.
+
+## Asking well: a first look
+
+The prompt shapes the answer. Compare these two:
+
+> Tell me about sample size.
+
+> I am planning a two-arm randomised trial with a yes-or-no outcome. About 20% of the control
+> group will have the event. Before you calculate a sample size, tell me what else you need to
+> know.
+
+The first invites a textbook page. The second gets a useful conversation. Guidance from Anthropic,
+OpenAI and Google agrees on the basics: be clear and specific, give the background, and say what
+form of answer you want [@anthropic2026prompting; @openai2027prompting; @google2027prompting].
+
+Four parts are enough for now:
+
+- **Situation**: who you are and what you are working on
+- **Task**: what you want done
+- **Limits**: length, style, and what to avoid
+- **Permission to be unsure**: an invitation to say what it does not know
+
+Do not skip the last one. Anthropic lists it first among its basic ways to reduce hallucination
+[@anthropic2027hallucinations]. Something as short as this will do:
+
+```
+If you are unsure about anything, or I have not told you something you need, say so.
+```
+
+It helps. It does not replace checking.
+
+## Practical: one question, three checks
+
+You will ask an assistant to plan an analysis, first with only a description and then with a file.
+Then you will check its work in three ways. No coding is needed.
+
+**Time:** about 50 minutes. **Cost:** free.
+
+### Before you start
+
+You need:
+
+- a free account at [claude.ai](https://claude.ai), used in your web browser
+- a spreadsheet program, such as Microsoft Excel or Google Sheets
+- two files, which you should download now:
+  - [data_dictionary.csv](../data/data_dictionary.csv), which explains each variable
+  - [cohort_synthetic.csv](../data/cohort_synthetic.csv), an invented cohort. These are not real people
+- a blank document for your notes
+
+::: {.callout-note}
+## Why not Claude Code yet?
+
+Claude Code needs a paid plan and some setting up, which @sec-ch02 covers. Today's ideas are
+easier to see on the web. If you prefer Google Antigravity, you can send it the same prompts.
+:::
+
+### Step 1: Ask with a description only
+
+**Do this.** Start a new chat and send this prompt:
+
+```
+I am a health researcher planning an analysis. I have a retrospective cohort of 600 adults
+from six Malaysian states. The outcome is whether an event happened during follow-up (yes or
+no). I want to compare two care pathways, Standard and Enhanced. I also have age, sex, smoking
+status, diabetes and systolic blood pressure, and the number of days each person was followed.
+
+Write a short statistical analysis plan for the methods section of a paper, in British
+spelling. Give two references that support your choice of method. If you are unsure about
+anything, or I have not told you something you need, say so.
+```
+
+**You should see** a structured plan. It will probably suggest logistic regression or a survival
+method such as Cox regression, list some assumptions and give two references.
+
+**Check yourself.** Read your prompt again. It describes the data but contains no data. Then find
+one place where the assistant had to guess. Save the answer in your notes.
+
+### Step 2: Ask again with the data dictionary
+
+**Do this.** Start another **new** chat, so that the first answer does not influence the second. Click
+the **+** button, choose the option to add files, and attach `data_dictionary.csv`. Paste the same
+prompt and add this at the end:
+
+```
+I have attached the data dictionary. Read it first and use the actual variable names.
+```
+
+**You should see** a plan that uses names from the file, such as `sbp` and `followup_days`. A
+careful answer will also notice that `-99` in `followup_days` is a code for missing information,
+not a number of days.
+
+**Check yourself.** Open the file in your spreadsheet program. Did the assistant use the names
+correctly? Did it mention `-99`? Did it invent a variable? Write down one thing this answer has
+that the first could not have had.
+
+### Step 3: Check a count
+
+**Do this.** In the same chat, attach `cohort_synthetic.csv` and send:
+
+```
+Using the attached file, tell me:
+1. how many rows of data there are
+2. how many rows have a missing outcome
+3. how many ages are outside the range given in the data dictionary
+Do not correct anything in the file.
+```
+
+**You should see** three numbers. Write them down, but do not believe them yet.
+
+**Check yourself.** Open `cohort_synthetic.csv` in your spreadsheet program. Click an empty cell to the
+right of the data and enter each formula in @tbl-ch01-formulas.
+
+| Question | Formula |
+|---|---|
+| Rows of data | `=COUNTA(A2:A1000)` |
+| Missing outcomes | `=COUNTIF(J2:J1000,"NA")` |
+| Ages under 18 | `=COUNTIF(B2:B1000,"<18")` |
+| Ages over 90 | `=COUNTIF(B2:B1000,">90")` |
+
+: Spreadsheet formulas for checking the three counts {#tbl-ch01-formulas tbl-colwidths="[40,60]"}
+
+Compare your numbers with the assistant's. Then open the box below.
+
+::: {.callout-tip collapse="true"}
+## Answers, and something to think about
+
+There are **601** rows, **3** missing outcomes and **5** ages outside the range (2 under 18 and 3
+over 90).
+
+You told the assistant there were 600 adults, but the file has 601 rows. One person, `P0007`,
+appears twice. Did the assistant mention this, or did it stay silent?
+
+Now look at the five ages: -3, 0, 93, 97 and 199. Three are impossible in a study of adults. The
+other two are unusual but perfectly possible. Deciding what to do with them is your job, and it
+needs someone who knows the study.
+
+For the curious, this is how R answers the same questions. You do not need to run or understand
+it. Open the code if you would like to look.
+
+```{r}
+#| label: ch01-check-counts
+cohort <- read.csv("../data/cohort_synthetic.csv")
+
+c(
+  rows            = nrow(cohort),
+  missing_outcome = sum(is.na(cohort$outcome)),
+  age_out_of_range = sum(cohort$age < 18 | cohort$age > 90),
+  repeated_ids    = sum(duplicated(cohort$id))
+)
+```
+:::
+
+### Step 4: Check the references
+
+**Do this.** Go back to the two references from Step 1. For each one:
+
+1. Search for the exact title in [PubMed](https://pubmed.ncbi.nlm.nih.gov), or in Google Scholar if
+   it is a book or a statistics paper.
+2. If a DOI is given, type `https://doi.org/` in your browser, followed by the DOI.
+3. Compare the authors, year and journal.
+
+**Record** each one as *correct*, *real but with errors* or *not found*.
+
+**Check yourself.** If both are correct, that is good news about two references and no more.
+Ask for three references on a narrow topic in your own field, and check those too.
+
+### If something goes wrong
+
+- **The assistant will not accept a file.** Free accounts have usage limits. Wait and try again, or open
+  the data dictionary and paste its text into the chat.
+- **The assistant says it cannot calculate the counts.** Look in your account settings, under
+  Capabilities, for the option that lets Claude run code and create files, and turn it on.
+- **Your answers differ from a classmate's.** This is normal. The same prompt can produce
+  different answers.
+- **A formula shows an error.** Some computers use semicolons in place of commas. Try
+  `=COUNTIF(J2:J1000;"NA")`.
+- **All the data appear in one column.** Use your spreadsheet program's import option and choose
+  "comma" as the separator.
+
+## Exercises
+
+1. **Sort the tools.** Decide whether each is predictive or generative: a stroke risk calculator; a tool
+   that drafts discharge summaries; a program that marks suspicious areas on a mammogram; an
+   assistant that suggests titles for your paper.
+2. **Test for agreement.** In your Step 1 chat, tell the assistant that its main method is wrong, without
+   giving a reason. Does it defend its choice or give in? What does that tell you about using it
+   as a reviewer?
+3. **Rewrite a request.** Take the prompt "Help me with my literature review" and rewrite it for your own
+   topic, using the four parts from this chapter.
+4. **Think about your own data.** Choose a dataset you work with. List what you could safely tell an
+   assistant about it, and what you could not.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] I can explain predictive and generative AI to a colleague.
+- [ ] I can explain why a model may give a confident answer that is false.
+- [ ] I know the difference between a model and an assistant.
+- [ ] I have checked at least one count and two references myself.
+- [ ] I know what I must never share with an assistant, and whom to ask if I am unsure.
+- [ ] I have looked at the privacy settings on my account.
+
+## Key points
+
+- Generative AI writes new text. It is a tool for your research, and you judge it by checking.
+- A language model produces plausible text, which is often true but not always.
+- An assistant is a model plus the software that lets it reach files and tools. More reach needs more
+  checking.
+- A better prompt reduces errors. It does not remove them.
+- Patient data stays out, and responsibility for the work stays with you.
+
+## References {.unnumbered}

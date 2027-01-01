@@ -1,0 +1,393 @@
+# Prompts and context {#sec-ch04}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- turn a vague request into a clear prompt with six parts
+- use examples and a set format to get consistent answers
+- ask an assistant to show its uncertainty and its sources
+- choose which documents to include, and which to leave out
+- decide when to start a new conversation
+:::
+
+## The new colleague
+
+Anthropic suggests thinking of its assistant as a brilliant but new employee who knows nothing about your
+workplace [@anthropic2026prompting]. The picture is useful. The person is quick, well read and willing. They
+have also never met you, do not know your study, and will not always tell you when your instructions are
+unclear. They will guess, and carry on.
+
+If you said to such a person, "help me with my discussion section", what would they need to ask? The journal,
+the main finding, the readers, the length, what you have written so far, and what you are worried about.
+With a human colleague these questions come up in conversation. With an assistant, you answer them first.
+
+There is a simple test. Show your prompt to a colleague who knows nothing about the task. If they would be
+confused, the assistant will be too [@anthropic2026prompting].
+
+## Two things you control
+
+A **prompt** is the request you write. **Context** is everything the model can see when it answers: your
+prompt, the earlier conversation, attached files, instruction files and the results of any searches.
+
+Beginners work on the prompt. People with experience work on the context. Both matter, and they fail in
+different ways.
+
+- A poor **prompt** with good context gives an answer to the wrong question.
+- A good **prompt** with poor context gives a well-organised guess.
+
+## The six parts of a good prompt
+
+Chapter 1 introduced a request with four parts. For research work, six are worth remembering. You will not
+need all of them every time.
+
+| Part | Question it answers | Example |
+|---|---|---|
+| **Task** | What exactly should be done? | Write the eligibility criteria |
+| **Background** | What does it need to know? | Retrospective cohort, blood pressure clinics, adults |
+| **Material** | What should it work from? | The attached protocol, and nothing else |
+| **Limits** | What must it avoid or respect? | Do not add criteria that are not in the protocol |
+| **Format** | What should the answer look like? | Two bulleted lists, under 120 words |
+| **Doubt** | What should it do when unsure? | Mark anything missing as [NOT STATED] |
+
+: Six parts of a research prompt {#tbl-ch04-parts tbl-colwidths="[16,40,44]"}
+
+Here they are together:
+
+> Write the eligibility criteria for the methods section of a retrospective cohort study in blood pressure
+> clinics. Use only the attached protocol. Give two bulleted lists, inclusion and exclusion, under 120 words
+> in total, in British spelling. Do not add criteria that are not in the protocol. Where the protocol does
+> not say something a reader would expect, write [NOT STATED].
+
+Notice what is not there. It does not flatter, threaten or beg. It does not say "act as a world-class
+epidemiologist". A role can help to set the tone and the level of detail, but the role does not supply
+knowledge. Clear content does most of the work.
+
+### Say why
+
+A reason helps the assistant to handle cases you did not think of. Compare:
+
+> Do not use abbreviations.
+
+> Do not use abbreviations, because this leaflet will be read aloud to patients with poor eyesight.
+
+With the second, the assistant may also shorten the sentences and avoid tables. The reason carried
+information that the rule did not.
+
+### Say what to do, and not only what to avoid
+
+"Do not be too technical" leaves many possibilities open. "Write for a nurse who has not studied statistics"
+leaves few.
+
+## Show an example
+
+When the format or the judgement is hard to describe, show it. Anthropic recommends three to five examples
+that are relevant to the task and different from each other [@anthropic2026prompting]. Google's guidance also
+recommends including examples [@google2027prompting].
+
+Suppose you are sorting free-text smoking records:
+
+```
+Sort each entry into Never, Former, Current or Unclear.
+
+Examples:
+"stopped 2015" -> Former
+"10 sticks/day" -> Current
+"non smoker" -> Never
+"social" -> Unclear
+
+Entries:
+"ex-smoker since op"
+"vape only"
+"nil"
+```
+
+The fourth example does the most work. It teaches the assistant that *Unclear* is allowed. Without it, many
+entries would be forced into a category. Include a difficult case among your examples, and show how you want
+it handled.
+
+Examples also mislead. If all your examples are short, the answers will be short. If all of them are
+*Former*, expect too many *Former*.
+
+## Separate your instructions from your material
+
+When a prompt contains both instructions and a long text, mark where each begins. Simple labels are enough.
+Anthropic recommends tags, which are labels in angle brackets [@anthropic2026prompting].
+
+```
+Summarise the abstract below in three sentences for a hospital newsletter.
+Keep every number exactly as written.
+
+<abstract>
+(paste the abstract here)
+</abstract>
+```
+
+This reduces confusion about what is an order and what is content. It also helps you when you reuse the
+prompt, because you can see which part to replace.
+
+## Ask for doubt
+
+An assistant will usually answer, even when it should not. Two habits help, and Anthropic recommends both for
+reducing invented statements [@anthropic2027hallucinations].
+
+**Give permission not to know.**
+
+> If the document does not answer the question, say "not found in the document". Do not use general knowledge
+> to fill the gap.
+
+**Ask for the evidence with the claim.**
+
+> For each statement, quote the exact sentence from the paper that supports it, with the page number. If you
+> cannot find a supporting sentence, remove the statement.
+
+Quotations can be checked in seconds with your document's search function. That is their real value. They turn
+"trust me" into something you can test.
+
+Be careful with one popular request. Asking "how confident are you, from 0 to 100?" gives you a number, but
+the number is also generated text. Use it to decide where to look first, and never as evidence.
+
+## Let the assistant interview you
+
+Often the hard part is knowing what to include. Turn the work around:
+
+```
+I want to write a one-page summary of my study for the hospital director. Before you write anything,
+ask me the questions you need answered, one at a time. Stop after six questions and then show me your plan.
+```
+
+This works well for protocols, cover letters and teaching plans. It also reveals gaps in your own thinking,
+which may be worth more than the draft.
+
+## Break a large task into steps
+
+"Write my literature review" will produce something smooth and shallow. A better plan has steps, with a look
+at each result before the next:
+
+1. List the themes in these eight papers, with the papers that support each.
+2. *(You check the list against the papers.)*
+3. Draft one paragraph on theme 2, using only those papers.
+4. *(You check every citation.)*
+
+The steps in brackets are yours. They stop an early mistake from being built into everything that follows.
+@sec-ch06 develops this idea.
+
+## Choosing the context
+
+It is tempting to attach everything. Models can now accept very long inputs, so why not? There are three
+reasons.
+
+**Attention is limited.** As the amount of text grows, a model becomes less reliable at recalling particular
+details in it. Anthropic calls this *context rot*, and advises finding the smallest set of high-value
+information that will do the job [@anthropic2025context].
+
+**Position matters.** An experiment with several language models found that they used information at the
+beginning and end of a long input better than information in the middle [@liu2024lost]. Newer models have
+improved, but it is still wise not to bury the key sentence on page 40.
+
+**Old versions mislead.** If you attach versions 2, 3 and 5 of a protocol, the answer may mix them. Nothing
+will tell you.
+
+| Attach | Leave out |
+|---|---|
+| The current version | Earlier versions |
+| The data dictionary | The data, unless they are safe and needed |
+| The two pages that matter | The 200-page report they came from |
+| The journal's author instructions | The journal's home page |
+| Your own notes on decisions made | The email thread in which you made them |
+
+: What to include in the context {#tbl-ch04-context}
+
+Before sending, ask: if I were a new colleague, would I want all of this, or would I ask which page to read?
+
+## When to start again
+
+Everything in a conversation stays in the context, including your abandoned ideas and the assistant's
+mistakes. Start a new conversation when:
+
+- you move to a different task
+- you have corrected the same mistake twice
+- answers are getting longer, vaguer or inconsistent
+- you want an independent opinion on work done in this conversation
+
+The last point deserves attention. If you ask, in the same chat, "is this analysis plan any good?", you are
+asking the author to review their own work in front of you. Open a new chat, attach the plan, and do not say
+who wrote it.
+
+Before you leave a long conversation, ask for a handover note:
+
+```
+Write a handover note for a colleague who will continue this work without seeing our conversation.
+Include: the aim, decisions made and the reason for each, what is finished, what is not finished, and
+open questions. Under 250 words.
+```
+
+Read it, correct it, save it, and use it to begin the next one. @sec-ch05 shows how to make this permanent.
+
+## What a better prompt cannot do
+
+Good prompts make a real difference. One study tested an assistant on standard statistical tests using
+three levels of detail. Basic prompts gave correct results 32.5% of the time, intermediate prompts 81.3%,
+and advanced prompts 92.5% [@ruta2025jmir]. Another found that simple prompts were enough for descriptive
+statistics, but failed on inferential tasks because the assistant did not check assumptions unless it was
+guided to do so [@vilakati2025prompt].
+
+Read the first result again. The **best** prompts were still wrong about once in every 13 attempts. And to
+write the best prompt, a person had to know which test was right.
+
+::: {.callout-warning}
+## A better prompt is not a check
+
+A good prompt makes errors rarer. It also makes the remaining errors harder to see, because the answer around
+them is better. Keep checking.
+:::
+
+The size of the gain also depends on the model and the task, and the studies above used particular models that
+have since been replaced. What lasts is the direction: say what you want, and the answer improves.
+
+::: {.callout-note}
+## Google Antigravity
+
+Everything in this chapter applies to other assistants. Google's prompting guide gives similar advice: be
+specific, include examples, and break complex tasks into parts [@google2027prompting]. OpenAI's guide also
+recommends clear instructions, examples and relevant context [@openai2027prompting].
+:::
+
+## Practical: improve one weak prompt in four steps
+
+You will start with a poor prompt and improve one thing at a time, so that you can see what each change
+does.
+
+**Time:** about 50 minutes. **Cost:** free, on Claude web.
+
+### Before you start
+
+You need a Claude account on the web, [data_dictionary.csv](../data/data_dictionary.csv), and a blank
+document. Copy each answer into it. Use a **new chat for every step**, so that one answer does not affect
+the next.
+
+### Step 1: Send the weak prompt
+
+**Do this.** Send exactly this:
+
+```
+Write about the limitations of my study.
+```
+
+**You should see** either questions, or a general text about small samples and bias that would fit any study.
+
+**Check yourself.** Underline every sentence that is specific to your study. There should be none, because you
+said nothing about it.
+
+### Step 2: Add the task, background and format
+
+**Do this.** In a new chat, send:
+
+```
+Write the limitations paragraph for the discussion section of a research paper.
+
+Study: retrospective cohort of 600 adults attending blood pressure clinics in six Malaysian states. We
+compared an Enhanced care pathway, shared with nurses and pharmacists, with Standard care. Outcome:
+first major cardiovascular event during follow-up. Patients were not randomly assigned. Follow-up time
+differed between patients.
+
+Format: one paragraph, 120 to 150 words, British spelling.
+```
+
+**You should see** a paragraph that mentions confounding and unequal follow-up.
+
+**Check yourself.** Did it state anything as fact that you did not tell it? Common additions are "single-centre",
+"self-reported" and "loss to follow-up". Mark them.
+
+### Step 3: Add limits and doubt
+
+**Do this.** In a new chat, send the Step 2 prompt again with this at the end:
+
+```
+Limits: mention only limitations that follow from the facts above. For each limitation, say in which
+direction it might push the result, or write [DIRECTION UNCLEAR].
+
+After the paragraph, list any facts about the study that you would need in order to improve it. Do not
+guess them.
+```
+
+**You should see** a more careful paragraph, and a list of questions.
+
+**Check yourself.** Compare it with Step 2. Which invented details have gone? Is each stated direction reasonable?
+You may disagree with one. That is the point at which your knowledge is needed.
+
+### Step 4: Add material
+
+**Do this.** In a new chat, attach `data_dictionary.csv` and send the Step 3 prompt with this line added at the
+top:
+
+```
+Read the attached data dictionary first. Use it to identify limitations in what was measured.
+```
+
+**You should see** new points about what the study did *not* record. For example, the dictionary has no variable
+for medication, income or earlier heart disease.
+
+**Check yourself.** Open the dictionary and confirm that each "missing" variable really is missing.
+
+### Step 5: Look back
+
+**Do this.** Put the four answers side by side and complete this table.
+
+| Step | What I added | What improved | What was still wrong |
+|---|---|---|---|
+| 1 | Nothing | | |
+| 2 | Task, background, format | | |
+| 3 | Limits and doubt | | |
+| 4 | Material | | |
+
+**Check yourself.** Which change helped most? For many people it is Step 4. The best improvement was not in the
+wording but in what the assistant could see.
+
+### If something goes wrong
+
+- **The first answer is already quite good.** The assistant may have asked you questions, or remembered earlier
+  chats. Look for a memory or personalisation setting and turn it off for this exercise.
+- **It ignores the word limit.** This is common. Models do not count words as they write. Ask it to shorten the
+  text, and count the words yourself.
+- **You reach a usage limit.** Save your work and continue later. Steps 1 and 3 are the most important.
+- **Your answers look very different from a colleague's.** That is normal. Compare the pattern of improvement,
+  not the wording.
+
+## Exercises
+
+1. **Build your own.** Take a task you do every month. Write a prompt for it using the six parts in
+   @tbl-ch04-parts, and test it twice in separate chats.
+2. **Find the hard example.** For the smoking task in this chapter, add two more difficult entries from your
+   own experience, and decide the right answer for each before you ask.
+3. **Cut the context.** Take a long document and a question about it. Ask once with the whole document, and once
+   with only the relevant pages. Which answer was better, and which was easier to check?
+4. **Get a second opinion.** Ask an assistant to criticise a paragraph in the chat where it wrote it. Then ask in
+   a new chat. Compare the criticism.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] I can name the six parts of a prompt and use at least four.
+- [ ] I have told an assistant what to do when it does not know.
+- [ ] I choose what to attach, and leave out old versions.
+- [ ] I start a new conversation for a new task or an independent opinion.
+- [ ] I can explain why a good prompt does not replace checking.
+
+## Key points
+
+- Write for a clever new colleague who knows nothing about your study.
+- Give the task, background, material, limits, format, and what to do when in doubt.
+- Examples teach better than descriptions, especially examples of difficult cases.
+- Less context, well chosen, often beats more.
+- The best prompt in a study was still wrong about once in 13 attempts.
+
+## References {.unnumbered}

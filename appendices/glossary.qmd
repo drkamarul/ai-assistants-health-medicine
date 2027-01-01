@@ -1,0 +1,60 @@
+# Glossary {#sec-appc}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+Short meanings for the terms used in this book, with the place where each is explained.
+
+| Term | Meaning | See |
+|---|---|---|
+| **Adjust** | To take other variables into account in an analysis, so that groups are compared more fairly. | @sec-ch08 |
+| **Agent** | A language model working in a loop, with tools and a goal. | @sec-ch06 |
+| **AI assistant** | A language model together with the software around it, such as Claude Code. | @sec-ch01 |
+| **API** | Application programming interface. A way for one program to ask another for something. | @sec-appa |
+| **Artifact** | In Claude, a document, diagram or small page shown in its own panel. | @sec-ch05 |
+| **Automation bias** | The tendency to accept what a computer suggests without looking for yourself. | @sec-ch03 |
+| **Checkpoint** | A planned place where work stops until a person has looked and decided. | @sec-ch06 |
+| **`CLAUDE.md`** | A plain text file of instructions that Claude Code reads at the start of every session. | @sec-ch05 |
+| **Confounder** | Something that affects both the exposure and the outcome, and so creates a misleading connection. | @sec-ch08 |
+| **Connector** | A ready-made connection between an assistant and a service such as PubMed. | @sec-appa |
+| **Context** | Everything the model can see when it answers. | @sec-ch04 |
+| **Context window** | The maximum amount of text a model can take into account at once. | @sec-ch01 |
+| **De-identification** | Removing or changing details that could identify a person. | @sec-ch03 |
+| **Generative AI** | AI that produces new text, code, images or sound. | @sec-ch01 |
+| **Hallucination** | A statement produced by a model that is false but sounds right. | @sec-ch01 |
+| **Harness** | The software around a model that gives it tools, files, memory and a loop. | @sec-ch01 |
+| **Hazard ratio** | A comparison of how quickly events happen in two groups. | @sec-ch09 |
+| **Instruction file** | A file of lasting rules that an assistant reads at the start of a session. | @sec-ch05 |
+| **Kappa** | A measure of agreement beyond chance. Zero is chance, and 1 is perfect. | @sec-ch07 |
+| **Large language model (LLM)** | A system trained on very large amounts of text to predict what comes next. | @sec-ch01 |
+| **MCP** | Model Context Protocol. An open standard for connecting assistants to tools and data. | @sec-appa |
+| **MeSH** | Medical Subject Headings. The index terms used in PubMed. | @sec-ch07 |
+| **Odds ratio** | A comparison of the odds of an event in two groups. A value of 1 means no difference. | @sec-ch09 |
+| **Permission mode** | The setting that decides what an assistant may do without asking. | @sec-ch02 |
+| **PICO** | Population, intervention, comparison, outcome. A way to structure a research question. | @sec-ch07 |
+| **Predictive AI** | AI that returns a number or label, such as a risk. | @sec-ch01 |
+| **Prompt** | The request that you give to an assistant. | @sec-ch04 |
+| **Prompt injection** | Instructions hidden in a document or web page, meant to control the assistant. | @sec-ch03 |
+| **Pseudonymised** | Names replaced by codes, while a list linking codes to people still exists. | @sec-ch03 |
+| **Quarto** | Software that combines text, code and results in one document. | @sec-appb |
+| **R** | A free language for statistics. | @sec-appb |
+| **REAAAPP** | Read, Explore, Assume, Apply, Assess, Present, Publish. A workflow for data analysis. | @sec-ch09 |
+| **Recall check** | Testing whether a search finds papers that you already know. | @sec-ch07 |
+| **Sensitivity (of a search or test)** | The share of what should be found that is found. | @sec-ch07 |
+| **Sensitivity analysis** | A repeat of the analysis in another reasonable way, to see whether the answer holds. | @sec-ch09 |
+| **Skill** | A folder of instructions that an assistant reads only when a particular task comes up. | @sec-ch05 |
+| **STROBE** | A reporting guideline for observational studies. | @sec-ch10 |
+| **Sub-agent** | A helper, with its own context, to which an assistant gives part of a task. | @sec-ch06 |
+| **Surface** | The place where you use an assistant: web, desktop or terminal. | @sec-ch02 |
+| **Sycophancy** | The tendency of a model to agree with the person it is talking to. | @sec-ch01 |
+| **Synthetic data** | Invented records with the same structure as real ones. | @sec-ch03 |
+| **Terminal** | A window where you type commands. | @sec-ch02 |
+| **Token** | A small piece of text, often part of a word, that a model reads and writes. | @sec-ch01 |
+| **Workflow** | A series of steps decided in advance by a person. | @sec-ch06 |
+
+: Terms used in this book {#tbl-appc-glossary tbl-colwidths="[27,55,18]"}

@@ -1,0 +1,73 @@
+# Preface {.unnumbered}
+
+This book teaches postgraduates and academics in health and medicine how to use AI assistants
+for research, data analysis and writing papers. It assumes you have never used a large
+language model for serious work and have never written a line of code.
+
+It has one rule that matters more than any technique: **the assistant may do the work, but you
+remain responsible for it.** Each chapter therefore teaches two skills together: how to ask for
+something, and how to check what comes back.
+
+::: {.callout-important}
+## This is an early draft
+
+The author has reviewed [Chapter 1](chapters/ai-llms-assistants.qmd). The other chapters are written in full but are
+drafts that the author has not yet reviewed, and each one says so at the top. The
+[declaration on the use of AI](declaration.qmd) shows the status of every part.
+:::
+
+## Who this book is for {.unnumbered}
+
+You will get the most from it if you are a postgraduate student, clinician, researcher or
+lecturer in a health field, and you know the basics of research, such as what a cohort study
+or a confidence interval is. You do not need to know how AI works. [Chapter 1](chapters/ai-llms-assistants.qmd) starts from
+nothing.
+
+## How each chapter works {.unnumbered}
+
+Every chapter follows the same pattern:
+
+1. **Concepts**, explained in plain language with examples from health research.
+2. **A practical** you can complete in about an hour.
+3. **Exercises** to try on your own.
+4. **A checklist** of what you should now be able to do.
+
+One study runs through the book. It uses an invented cohort of 600 adults, and you will take it
+from a research question to a proposal, an analysis and a finished paper. No real person is
+described anywhere in the data.
+
+From the data analysis chapter onwards, the assistant writes and runs the code while you learn
+to check the results. The code sits in boxes that stay closed unless you open them.
+
+## What you need, and what it costs {.unnumbered}
+
+The main examples use **Claude Code** inside the Claude desktop app, which needs a paid Claude
+plan. On 1 January 2027, the lowest individual plan cost US$20 a month, or US$200 a year
+[@anthropic2027pricing].
+
+Where possible, each practical also gives a **free route**, using Claude on the web or Google
+Antigravity, which has a free tier [@google2027antigravitypricing]. The practical in [Chapter 1](chapters/ai-llms-assistants.qmd)
+is entirely free.
+
+## Where the information comes from {.unnumbered}
+
+Explanations of how AI works draw mainly on material published by Anthropic, OpenAI and
+Google. These companies sell the products they describe, so their material is used to explain
+ideas and features, not to prove that the tools are safe or effective in health care. Claims
+about medicine and research rest on peer-reviewed studies and on guidance from bodies such as
+the World Health Organization.
+
+## How AI was used to write this book {.unnumbered}
+
+The text was drafted with Claude Opus 5.6 in Claude Code, from the author's own course materials
+and instructions. The author decides the content, reviews the text and is responsible for all
+of it. No AI tool is an author. The [declaration on the use of AI](declaration.qmd) gives the dates, the
+tools and the review status of each part.
+
+## Reusing this book {.unnumbered}
+
+The book is licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You may share and adapt it
+with credit, but not for commercial purposes.
+
+## References {.unnumbered}

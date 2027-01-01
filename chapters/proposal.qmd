@@ -1,0 +1,375 @@
+# Planning a study and writing a proposal {#sec-ch08}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- sharpen a research question until it can be answered
+- use an assistant to expose weaknesses in a design
+- draw a simple causal diagram and use it to choose confounders
+- check a sample size calculation, and question its assumptions
+- draft a short proposal and have it criticised
+:::
+
+## The most expensive mistakes are made early
+
+A mistake in a table takes an hour to correct. A mistake in the design may cost two years, because nobody notices
+until the data have been collected.
+
+Planning is therefore where a critical companion is worth most. An assistant is available at midnight, has read many
+study designs, and does not worry about offending you. It also has no stake in your study, no knowledge of your
+clinics, and a habit of agreeing with the person it is talking to. This chapter uses the first set of qualities and
+guards against the second.
+
+A useful division of work is this. **You** decide what is worth knowing, what causes what, and what is possible in your
+setting. **The assistant** asks questions, lists alternatives, drafts and criticises.
+
+## Sharpening the question
+
+Most first questions are too large. Here is the running study's question at three stages.
+
+> **First idea:** Does team care work?
+
+> **Better:** Does shared care reduce heart attacks and strokes in people with high blood pressure?
+
+> **Answerable:** Among adults attending blood pressure clinics in six Malaysian states, was being on the Enhanced care
+> pathway, compared with Standard care, associated with a lower risk of a first major cardiovascular event during
+> follow-up?
+
+The last version names the people, the comparison, the outcome, the place and the time. It also says *associated
+with*, because this study cannot prove a cause by itself.
+
+An assistant is good at showing you what your question leaves open:
+
+```
+Here is my research question: [your question]
+
+Do not rewrite it yet. List every word or phrase that two readers could understand differently. For each,
+give two possible meanings and ask me which one I intend.
+```
+
+Answer the questions, and only then ask for a rewritten version. You will find that the decisions are yours and the
+wording is easy.
+
+### Is it worth asking?
+
+An assistant can help you list what is known, using the papers from @sec-ch07. It cannot tell you whether the answer
+matters to patients in Kelantan. Ask a clinician, a patient or a programme manager.
+
+Be suspicious of sentences such as "no previous study has examined this". An assistant writes them easily. It can only
+know that *it* has not seen one. Your search log is the evidence for a gap.
+
+## Choosing a design, and knowing its weakness
+
+Each design has a typical weakness. You should be able to say yours before a reviewer does.
+
+| Design | Good for | Typical weakness |
+|---|---|---|
+| Cross-sectional | How common something is | Cannot show what came first |
+| Case-control | Rare outcomes | Choosing comparable controls, and recall |
+| Cohort | Exposures and later outcomes | Groups differ from the start; people are lost |
+| Randomised trial | Effects of an intervention | Cost, ethics, and patients unlike those in practice |
+
+: Common designs and their typical weaknesses {#tbl-ch08-designs tbl-colwidths="[22,34,44]"}
+
+The running study is a **retrospective cohort**. It uses records that already exist. That makes it quick and cheap, and it
+brings three problems:
+
+- **Confounding.** Doctors may have placed particular patients on the Enhanced pathway.
+- **What was recorded.** You can use only what somebody wrote down at the time.
+- **Unequal follow-up.** Some people were followed for a year and others for two months.
+
+Ask for an attack on your design, in a new chat and without saying that it is yours:
+
+```
+Below is the design of a study. You are an experienced epidemiologist on a grants committee that funds
+one proposal in ten. Give the three most serious threats to its validity, in order. For each, explain
+how it could change the result, and what could be done about it with the data described. Do not comment
+on the writing. Do not praise it.
+```
+
+Asking for three, in order, matters. Without a limit you may get fifteen concerns of equal weight, and the serious one
+will be number eleven.
+
+## Confounders and causal diagrams
+
+A **confounder** is something that affects both the exposure and the outcome, and so creates a misleading connection
+between them. If older patients were more often placed on the Enhanced pathway, and older patients have more events, the
+pathway will look worse than it is.
+
+To decide what to adjust for, draw your beliefs. A **causal diagram** uses arrows that mean "affects"
+[@greenland1999]. @fig-ch08-dag shows one for our study.
+
+![A causal diagram for the running study. Arrows mean "affects".](../images/causal-diagram.svg){#fig-ch08-dag fig-alt="A diagram with four boxes. Age, smoking, diabetes and blood pressure at the start point to both the care pathway and the event, and are labelled confounders, adjust. The care pathway points to blood pressure during follow-up, which points to the event, and is labelled on the path, do not adjust. The care pathway also points directly to the event."}
+
+The diagram gives two instructions:
+
+- **Adjust** for age, smoking, diabetes and blood pressure **at the start**. They come before the pathway and affect both
+  the pathway and the event.
+- **Do not adjust** for blood pressure **during follow-up**. It lies on the path between the pathway and the event. Lowering
+  it is how the pathway is supposed to work. Adjusting for it would remove part of the effect you want to measure.
+
+The same measurement, taken at two times, needs opposite treatment. No statistical test can tell you which is which.
+
+Hernán and colleagues gave a famous example, on folic acid and birth defects. When statistical rules chose the
+variables, the odds ratio was 0.80, with a 95% confidence interval from 0.62 to 1.21. What was known about causes showed
+that the adjustment was wrong, and that the crude odds ratio of 0.65 (0.46 to 0.94) should be used instead
+[@hernan2002].
+
+### What an assistant can add
+
+An assistant can suggest variables that you forgot, and ask about arrows you left out. It can also draw the diagram. But
+the arrows are claims about the world, and they belong to people who know the disease and the clinics.
+
+> Here are my exposure, outcome and candidate confounders. For each candidate, ask me two questions: does it affect who
+> gets the exposure, and does it affect the outcome? Then suggest up to three important variables that I have not listed,
+> and say why. Do not decide for me.
+
+Write down important confounders that you **cannot** measure. For us these include income, medication and earlier heart
+disease. They belong in your limitations before you have seen a single result.
+
+## Sample size
+
+A sample size calculation answers a simple question: how many people do we need to have a good chance of seeing an effect
+of this size, if it exists? For a comparison of two proportions you need four numbers.
+
+| Number | Usual choice | Where it should come from |
+|---|---|---|
+| Risk in the comparison group | | Earlier studies, or your own records |
+| Smallest difference worth finding | | Clinical judgement |
+| Significance level | 5% | Convention |
+| Power | 80% or 90% | Convention, and your budget |
+
+: What goes into a sample size calculation {#tbl-ch08-ss tbl-colwidths="[34,20,46]"}
+
+The mathematics is the easy part, and an assistant can do it. The difficult part is the first two rows, and they decide
+everything. @tbl-ch08-power shows what happens when they change.
+
+```{r}
+#| label: tbl-ch08-power
+#| tbl-cap: "People needed in each group for 80% power at the 5% level, and the power available with 300 in each group"
+need  <- function(p1, p2) ceiling(power.prop.test(p1 = p1, p2 = p2, power = 0.80)$n)
+power <- function(p1, p2) power.prop.test(n = 300, p1 = p1, p2 = p2)$power
+
+p1 <- c(0.10, 0.10, 0.10, 0.10)
+p2 <- c(0.04, 0.05, 0.067, 0.08)
+
+knitr::kable(
+  data.frame(
+    a = sprintf("%.0f%%", 100 * p1),
+    b = c("4%", "5%", "6.7%", "8%"),
+    n = format(mapply(need, p1, p2), big.mark = ","),
+    p = sprintf("%.0f%%", 100 * mapply(power, p1, p2))
+  ),
+  col.names = c("Risk with Standard care", "Risk with Enhanced care",
+                "Needed in each group", "Power with 300 in each group"),
+  align = "rrrr"
+)
+```
+
+Our study has 600 people, about 300 in each group. Is that enough? It depends on what we expect. In the large Chinese trial,
+treatment led by community providers reduced cardiovascular events by about a third, with a hazard ratio of 0.67
+[@he2023crhcp]. If our Standard risk were 10%, a fall of one third would give 6.7%. We would need more than 1,100 people in
+each group, and with 300 we would have a power of about 31%.
+
+This is uncomfortable, and it should be written in the proposal. It means that our study may well fail to find a real
+effect. It can still be useful, if it is honest about its precision and is not presented as the final word.
+
+::: {.callout-warning}
+## The convenient sample size
+
+If you tell an assistant "I have 600 patients, justify this sample size", it will probably find assumptions that make 600
+look right. Ask the opposite: "What effect could this study reliably detect, and is an effect that large believable?"
+:::
+
+Check every calculation with a second method, such as a validated calculator or a statistician. For survival, clustered or
+matched designs, speak to a statistician before you rely on any number.
+
+## Section by section
+
+Most proposals have similar parts. The assistant's role changes from one to the next.
+
+| Section | You supply | Ask the assistant to |
+|---|---|---|
+| **Background** | Papers from your search | Arrange them into an argument, citing only these |
+| **Aim and objectives** | The decision | Test whether each objective can be measured |
+| **Methods** | The design and the reasons | Find what a reader could not repeat |
+| **Analysis plan** | The question and the diagram | Draft it with your variable names |
+| **Ethics and data** | The facts about consent and storage | List what a committee will ask |
+| **Timeline and budget** | Real constraints | Look for tasks that overlap or are missing |
+
+: Who does what in a proposal {#tbl-ch08-sections tbl-colwidths="[22,34,44]"}
+
+Three rules keep the draft yours:
+
+1. **Write the first version of the aim and the design without help.** If you cannot, you are not ready for a proposal.
+2. **Draft one section at a time**, and give it only what that section needs.
+3. **Mark every gap.** Ask for [MISSING] in place of an invented approval number, clinic name or reference.
+
+### Write the analysis plan before the data
+
+Decide the main analysis, the confounders, the handling of missing and impossible values, and the sensitivity analyses **before**
+you look at the results. When you see a result first, it is very hard not to choose the method that you like the look of.
+An assistant makes this worse, because it can run ten analyses in a minute.
+
+Save the plan with a date. In @sec-ch09 we will follow the plan written here, including when the result is not what we hoped.
+
+## Ethics and data protection
+
+If you will use an assistant during the study, say so in the application. A committee will want to know:
+
+- which tool, and under which type of account
+- what it will see, and what it will never see
+- where the information goes, and how long it is kept
+- who checks the output
+- what participants have been told
+
+A clear paragraph might read:
+
+> An AI assistant (Claude Code, Anthropic) will be used to help write analysis code and edit text. It will be given the data
+> dictionary and a synthetic dataset with the same structure. No participant data will be given to it. The investigators will
+> run the final code on the study data on a computer managed by the university, and will check all results.
+
+Write this only if it is true, and change the study if it is not.
+
+::: {.callout-note}
+## Google Antigravity
+
+All the prompts in this chapter can be used in Antigravity. Keep the proposal as a file in the `writing` folder, and ask for
+comments in a separate file so that your text is not changed.
+:::
+
+## Practical: a two-page proposal and a hard critic
+
+You will draft a short proposal for the running study, and then have it attacked.
+
+**Time:** about 60 minutes. **Cost:** Steps 1 to 4 and Step 6 are free on Claude web. Step 5 needs only the web page or R.
+
+### Before you start
+
+You need the data dictionary, the paragraph you wrote in @sec-ch07, and your notes. **Do not open the results of any analysis.**
+The value of a plan is that it comes first.
+
+### Step 1: Write five sentences yourself
+
+**Do this.** Without the assistant, write one sentence each for: the problem, the question, the design, the main weakness,
+and who would use the answer.
+
+**Check yourself.** Read them to somebody outside your field. Which one did they ask about?
+
+### Step 2: Let it ask questions
+
+**Do this.** Attach `data_dictionary.csv` and send:
+
+```
+I am planning a retrospective cohort study using the variables in the attached dictionary. Here are my
+five sentences:
+
+[paste]
+
+Ask me the questions you would need answered to write the methods section, one at a time, up to eight. Do
+not write anything yet.
+```
+
+Answer briefly. When you do not know, say "not decided". Use these facts if you need them: the clinics are in six Malaysian
+states, the records already exist, and nobody was randomly assigned.
+
+**You should see** questions about how patients came to be on each pathway, and how events were confirmed. If it does not ask
+about the first, raise it yourself.
+
+### Step 3: Choose the confounders
+
+**Do this.** Draw the diagram on paper: pathway on the left, event on the right. Add age, sex, smoking, diabetes and systolic blood
+pressure at recruitment. For each, ask the two questions from this chapter. Then send:
+
+```
+My exposure is the care pathway and my outcome is a first major cardiovascular event. I plan to adjust
+for age, sex, smoking, diabetes and systolic blood pressure at recruitment. Argue against each one. Then
+name up to three important confounders that are not in the data dictionary.
+```
+
+**Check yourself.** Did an argument change your mind? Write down the confounders that you cannot measure.
+
+### Step 4: Draft the proposal
+
+**Do this.** In the same chat, send:
+
+```
+Draft a proposal of no more than 800 words with these headings: Background, Aim, Design and setting,
+Participants, Variables, Analysis plan, Limitations, Ethics and data protection.
+
+Main analysis: logistic regression for the event, adjusted for age, sex, smoking, diabetes and systolic
+blood pressure at recruitment, reported as an odds ratio with a 95% confidence interval. Sensitivity
+analysis: Cox regression, because follow-up differs between people. Impossible values will be treated as
+missing. Plausible values outside the dictionary range will be kept.
+
+For the background, use only this paragraph: [paste your paragraph from the last chapter]
+
+Write [MISSING] wherever I have not given you a fact. Do not invent names, numbers, approvals or references.
+```
+
+**Check yourself.** Search for every number and every proper name. Did you supply each one?
+
+### Step 5: Check the sample size
+
+**Do this.** Ask the assistant: "With 300 people in each group and a risk of 10% with Standard care, what reduction could this
+study detect with 80% power?" Then check the answer with @tbl-ch08-power, or with a calculator that your department trusts.
+
+**You should see** that only a large reduction, to about 4%, would be detected with a power of 80%.
+
+**Check yourself.** Add one honest sentence about this to the limitations.
+
+### Step 6: Call the critic
+
+**Do this.** Save the proposal. Open a **new** chat, paste it, and send the prompt from this chapter that begins "Below is the
+design of a study".
+
+**You should see** three serious concerns. Confounding by the reason for choosing a pathway should be one.
+
+**Check yourself.** For each concern, decide: change the design, add a limitation, or disagree and write down why. Then save the
+final version as `writing/proposal.md`, and add a line to your AI log.
+
+### If something goes wrong
+
+- **The draft is confident about things you did not decide.** Go back to your answers in Step 2. An unclear answer becomes an
+  invented detail.
+- **The critic is too kind.** You may have said that the proposal is yours. Start again without that.
+- **The critic finds twenty problems.** Ask which three would make a committee reject it.
+- **Two sample size answers differ.** Check whether both use a two-sided test, and whether the number is for each group or in
+  total. These are the usual causes.
+
+## Exercises
+
+1. **Sharpen your own question.** Use the "two readers" prompt on a question from your own work. How many ambiguous words were there?
+2. **Before or after?** For your study, find one variable that would be a confounder if measured at the start, and on the causal path
+   if measured later.
+3. **Change one assumption.** Repeat your sample size calculation with the comparison risk halved and doubled. What does this tell you
+   about how certain the answer is?
+4. **Write the ethics paragraph.** Describe, truthfully, how you would use an assistant in your next study.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] My question names the people, comparison, outcome, place and time.
+- [ ] I can state the main weakness of my design.
+- [ ] I chose confounders from a diagram, and not from a test.
+- [ ] I checked the sample size with a second method, and questioned its assumptions.
+- [ ] My analysis plan is saved with a date, and I have not seen the results.
+
+## Key points
+
+- Early mistakes cost the most, so use criticism early.
+- You decide the question, the causes and what is possible.
+- Adjust for what comes before the exposure and affects the outcome. Do not adjust for what lies on the path.
+- A sample size is only as good as the assumed risk and difference.
+- Write the analysis plan before you look.
+
+## References {.unnumbered}

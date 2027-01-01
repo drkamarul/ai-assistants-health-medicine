@@ -1,0 +1,349 @@
+# Writing a paper, section by section {#sec-ch10}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- plan a paper around one message
+- write the sections in an order that protects the results
+- use an assistant to draft, shorten and criticise without losing your own voice
+- check a manuscript against a reporting guideline
+- recognise a sentence that claims more than the study found
+:::
+
+## A smooth paper that says nothing
+
+Editors now read many papers of a new kind. The grammar is perfect. Every paragraph is balanced. Each one ends by saying that the
+findings *highlight the importance of* something. After three pages, the reader still does not know what was found.
+
+Language used to be the difficulty, and many good researchers were held back by it. An assistant removes much of that barrier,
+which is a real gain in fairness. But it has made fluent text cheap, so fluency no longer shows that there is a thought behind it.
+
+A paper is an argument: a question, a fair attempt to answer it, an answer and its limits. An assistant can help you to express each part.
+It cannot supply the argument.
+
+## Begin with the message
+
+Before you write, complete one sentence:
+
+> We found that ______, which means that ______, although ______.
+
+For the running study:
+
+> We found that people on the Enhanced pathway had fewer first cardiovascular events, which means that shared care is worth testing properly,
+> although the study was small, was not randomised, and the finding was weaker in a second analysis.
+
+Everything in the paper should serve that sentence. If a paragraph does not, remove it.
+
+The *although* matters. In a draft written by an assistant, it is usually the first thing to disappear. Write it yourself, and put it at the top
+of every writing session.
+
+## The order of writing
+
+Papers are read from beginning to end. They are better written in another order.
+
+| Order | Section | Why now |
+|---:|---|---|
+| 1 | Tables and figures | They hold the facts |
+| 2 | Methods | You know what you did |
+| 3 | Results | They follow the tables |
+| 4 | Discussion | It follows the results |
+| 5 | Introduction | You now know which question you answered |
+| 6 | Title and abstract | They summarise a finished paper |
+
+: An order for writing {#tbl-ch10-order tbl-colwidths="[10,30,60]"}
+
+This order has a special value when you work with an assistant. Each section gives it fixed facts for the next, and there is less for it to invent.
+
+Start a new conversation for each section. Give it your message sentence, the finished parts that it needs, and nothing else.
+
+## Methods
+
+The test of a methods section is simple. Could another researcher repeat the study from it?
+
+**You supply** the facts, from your protocol, analysis plan and code. **The assistant** drafts, and then looks for holes.
+
+```
+Here are my analysis plan and the code that was run. Write the Statistical analysis paragraph in the past
+tense, under 200 words. Describe only what the code does. If the plan and the code disagree, do not choose
+between them. List the disagreements first.
+```
+
+The last two sentences are the useful ones. A plan and a program often differ, and it is better that you find it than a reviewer.
+
+Here is a version for the running study:
+
+> We compared the odds of a first major cardiovascular event between pathways using logistic regression, adjusted for age, sex, smoking, diabetes and
+> systolic blood pressure at recruitment. These variables were chosen in advance from a causal diagram. Impossible values were set to missing, and plausible
+> values outside the expected range were kept. People with a missing value were excluded from the adjusted model. Because follow-up differed between people, a Cox
+> regression with the same variables was planned as a sensitivity analysis. Estimates are given with 95% confidence intervals.
+
+An assistant cannot know how patients were recruited, who confirmed the events, or why a doctor chose one pathway. If these appear in the draft and you did not
+supply them, they were invented.
+
+## Results
+
+Results are facts, in the past tense, without opinion. They follow your tables, and the text should guide the reader and not repeat every cell.
+
+Three rules protect this section:
+
+1. **Numbers come from the analysis output and never from memory**, yours or the assistant's.
+2. **Every estimate has an interval.**
+3. **The planned analysis comes first**, and the sensitivity analysis is reported whatever it shows.
+
+> Of 600 people, 295 were on the Standard pathway and 305 on the Enhanced pathway. The outcome was missing for three people, all on the Enhanced pathway. An event occurred in 32
+> of 295 people (10.8%) with Standard care and in 20 of 302 (6.6%) with Enhanced care. In the adjusted model (587 people, 52 events), the odds ratio was 0.54 (95% CI 0.29 to
+> 0.98). In the Cox regression (584 people), the hazard ratio was 0.62 (95% CI 0.35 to 1.09).
+
+Notice what is absent: *significantly*, *markedly*, *interestingly*. The reader can see the numbers.
+
+To check a results section, work in the opposite direction. Cover the text, read each table, and say aloud what it shows. Then see whether the text says the same.
+
+## Discussion
+
+The discussion is where an assistant is most tempting and most dangerous, because opinion is easy to generate. Give it a structure, and supply the content of every part.
+
+| Paragraph | Content | Comes from |
+|---|---|---|
+| 1 | The main finding, in one or two sentences | Your message |
+| 2 | Comparison with earlier studies | Your literature notes |
+| 3 | Possible explanations, **including dull ones** | You |
+| 4 | Strengths and limitations | Your plan and diagram |
+| 5 | What it means, and for whom | You |
+| 6 | Conclusion | Your message again |
+
+: A structure for the discussion {#tbl-ch10-discussion tbl-colwidths="[14,50,36]"}
+
+For paragraph 3, the dull explanations are chance, confounding and errors in the records. Ask for them by name:
+
+> Give three explanations for this finding that do not involve the pathway working. For each, say what we did about it and what remains.
+
+For limitations, do not accept a list. "This study has several limitations, including its retrospective nature" tells the reader nothing. A useful limitation has three parts:
+what the problem is, in which direction it may have pushed the result, and how much it matters.
+
+> Patients were not randomly assigned. If doctors chose the Enhanced pathway for people who were already more likely to take their medicines, the pathway would seem more effective
+> than it is. We had no information on medicines or income, so we could not examine this.
+
+### Three words to watch
+
+The commonest fault in AI-assisted discussions is a claim that has grown.
+
+| The study found | The draft says |
+|---|---|
+| was associated with | reduced, improved, prevented |
+| in six states | in Malaysia, in Asia |
+| may | does |
+
+: How claims grow {#tbl-ch10-claims}
+
+Anything in the right-hand column must be earned by the design. Ours has not earned *reduced*.
+
+## Introduction
+
+A good introduction is short. Three paragraphs are enough for most papers: what is known and why it matters, what is not known, and what this study set out to do.
+
+Use only papers that you have found and read, as in @sec-ch07. Give the assistant your notes, and ask for an argument:
+
+```
+Using only the notes below, write an introduction of three paragraphs and no more than 300 words.
+Paragraph 1: the problem and what is known. Paragraph 2: the specific gap. Paragraph 3: our aim, which is:
+[paste your aim, word for word].
+
+Cite first author and year after each claim. Do not write "no study has" or "little is known" unless the notes
+show it. If a link in the argument is missing, write [LINK MISSING] and do not invent one.
+```
+
+For our study, the notes would say that team-based care improves blood pressure control [@proia2014team], that a large trial in rural China found fewer cardiovascular events when community
+providers led treatment [@he2023crhcp], and that evidence from Africa shows a small fall in blood pressure, with low certainty [@hinneh2024africa]. The gap is not that "nobody has studied this". It is
+that we do not know how such a pathway performs in ordinary clinics in our setting.
+
+## Title and abstract
+
+Most people will read only these. Write the abstract last, and check it against the paper number by number, because this is where errors hide. A change made in Table 2 in March does not
+reach the abstract unless somebody carries it there.
+
+The title should say what was studied, in whom and how:
+
+> Enhanced care pathway and cardiovascular events in adults attending blood pressure clinics in six Malaysian states: a retrospective cohort study
+
+Ask an assistant for ten titles, and use them to find out what you dislike. Then write your own.
+
+One test for an abstract is to give it alone to a new chat and ask:
+
+> Read this abstract. What did the study find, how certain is the finding, and what should a clinic do differently tomorrow?
+
+If the answer is stronger than your own belief, the abstract is too strong.
+
+## Keeping your own voice
+
+You may use an assistant to improve your English. Most journals allow it, and @sec-ch11 explains what to disclose. The skill is to improve the language and keep the meaning.
+
+**Write first, then ask.** A rough paragraph that contains your thinking is better raw material than a polished one that does not.
+
+**Ask for the smallest change that works.**
+
+```
+Correct the grammar and make this paragraph clearer. Keep my meaning, my order of ideas and my technical
+terms. Do not add any claim, adjective or reference. Do not change any number. Afterwards, list every change
+that could affect the meaning.
+```
+
+**Compare the versions.** In Claude Code, the change view shows every alteration. Look for hedges that have disappeared: *may*, *in this sample*, *approximately*.
+
+**Remove the borrowed phrases.** Words such as *crucial*, *comprehensive*, *notably* and *underscores the need* are not wrong. They are empty. Replace each with a fact or delete it.
+
+**Read it aloud.** If you would not say a sentence to a colleague, rewrite it.
+
+Some universities and journals use software that claims to detect AI writing. Treat its results with caution. A study of several detectors found that they often labelled the writing of
+non-native English speakers as AI-generated [@liang2023detectors]. Your protection is a record of how the work was done: dated drafts, notes and your AI log.
+
+## Reporting guidelines
+
+A **reporting guideline** is a list of what readers need to know about a type of study. For cohort, case-control and cross-sectional studies it is **STROBE** [@vonelm2008strobe]. The
+checklists can be downloaded free [@strobe2027checklists]. The EQUATOR Network lists guidelines for other designs [@equator2026].
+
+| Your study | Guideline |
+|---|---|
+| Cohort, case-control, cross-sectional | STROBE |
+| Randomised trial | CONSORT |
+| Systematic review | PRISMA |
+| Prediction model | TRIPOD+AI |
+| A study *of* a language model | TRIPOD-LLM [@gallifant2025tripodllm] |
+
+: Common reporting guidelines {#tbl-ch10-guidelines}
+
+Checking a manuscript against a checklist is an excellent task for an assistant, because the answer is either on the page or not. Ask for evidence:
+
+```
+Check the attached manuscript against the attached STROBE checklist for cohort studies. Make a table with one row
+for each item: the item, REPORTED, PARTLY or NOT REPORTED, the exact sentence that reports it, and its section.
+If there is no sentence, leave the quotation empty and choose NOT REPORTED. Do not suggest text yet.
+```
+
+Then check every *REPORTED* quickly, and every *NOT REPORTED* carefully. Use the list to improve the paper, not to fill boxes. STROBE describes what to report. It does not tell you whether the
+study was good.
+
+## A hard reader before the real one
+
+Before you send the paper to co-authors, ask for criticism in a new chat, and do not say that it is yours:
+
+```
+You are reviewing this manuscript for a general medical journal. List:
+1. the main claim, in your own words
+2. every sentence that goes further than the results support, quoted, with the reason
+3. every number in the text or abstract that does not match the tables
+4. the two questions you would most like the authors to answer
+
+Do not comment on grammar. Do not praise the paper.
+```
+
+Item 1 is a hidden test. If the reader's version of the main claim is not your message, the fault is in the paper.
+
+This does not replace human readers. Show the paper to a clinician and a statistician, and give your co-authors time. They share the responsibility for it.
+
+::: {.callout-note}
+## Google Antigravity
+
+Keep each section as a separate file in the `writing` folder, and ask for comments on one file at a time. The prompts are the same.
+:::
+
+## Practical: draft the paper
+
+You will write a short paper from your own analysis, and then reduce its claims to what the study supports.
+
+**Time:** about 75 minutes. **Cost:** free on Claude web if you paste your material; a paid plan, or Antigravity, if you work in the folder.
+
+### Before you start
+
+You need the tables and results from @sec-ch09, your proposal from @sec-ch08, your paragraph from @sec-ch07, and the STROBE checklist for cohort studies from
+[strobe-statement.org](https://www.strobe-statement.org/checklists/).
+
+### Step 1: Write the message
+
+**Do this.** Complete the sentence "We found that ___, which means that ___, although ___." Save it at the top of a new file, `writing/paper.md`.
+
+**Check yourself.** Is the sensitivity analysis somewhere in your *although*?
+
+### Step 2: Methods and results
+
+**Do this.** Start a new session or chat. Give it your assumptions, results and tables, and send:
+
+```
+Write the Statistical analysis paragraph (under 200 words) and the Results section (under 250 words) of a
+cohort study, in the past tense and British spelling.
+
+Use only the material I have provided. Take every number from it exactly. Give a 95% confidence interval with every
+estimate. Report the planned sensitivity analysis. Do not explain or interpret the findings. Write [MISSING] for
+anything a reader would expect that I have not provided.
+```
+
+**Check yourself.** Compare every number with your tables. Then fill or remove each [MISSING].
+
+### Step 3: Discussion
+
+**Do this.** Before you ask for anything, write five bullet points yourself: the main finding, one agreement with earlier work, two dull explanations and what should happen next. Then ask for a discussion of under
+400 words, built only from your bullets, your message sentence and your literature paragraph.
+
+**Check yourself.** Look for the words in @tbl-ch10-claims. Replace each one that the design has not earned.
+
+### Step 4: Introduction, title and abstract
+
+**Do this.** Use the introduction prompt from this chapter. Then ask for a structured abstract of 250 words: Background, Methods, Results, Conclusions. Write the title yourself.
+
+**Check yourself.** Underline each number in the abstract, and find it in the results.
+
+### Step 5: Check against STROBE
+
+**Do this.** Give the assistant the checklist and your draft, with the prompt from this chapter.
+
+**You should see** several items that are not reported. Setting, dates and sources of data are likely, because the study is invented.
+
+**Check yourself.** Choose three items marked REPORTED and confirm the quotations.
+
+### Step 6: The hard reader
+
+**Do this.** Open a **new** chat, paste the paper and send the reviewer prompt.
+
+**Check yourself.** Is its version of the main claim the same as your message? Make two changes because of what it said, and write down one comment that you rejected, with the reason.
+
+### If something goes wrong
+
+- **The draft is longer than you asked.** Ask which sentences could be removed without losing a fact.
+- **A reference appears that is not in your notes.** Delete it, and the claim with it. Then check the rest of the paragraph.
+- **Every version sounds the same.** Write the first sentence of each paragraph yourself, and ask the assistant to continue from there.
+- **The conclusion is stronger each time.** You may be editing in one long chat. Start again with your message sentence at the top.
+
+## Exercises
+
+1. **Find the growth.** Take a published abstract in your field and compare its conclusion with its results. Did the claim grow?
+2. **Cut by a third.** Shorten your own discussion by one third, without help. Then ask an assistant to do the same. Which version kept what matters?
+3. **Write for patients.** Turn the abstract into 120 words for the people who were studied. What did you have to explain that you had taken for granted?
+4. **Find your habits.** Give an assistant three pages that you wrote without help, and ask for five features of your style. Use these when you next ask for editing.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] My paper has one message, with an honest *although*.
+- [ ] Every number in the text and abstract matches a table.
+- [ ] I supplied the ideas in the discussion.
+- [ ] No verb claims more than the design allows.
+- [ ] I checked the paper against its reporting guideline.
+- [ ] I have read the whole paper aloud.
+
+## Key points
+
+- Fluency is cheap. The argument is yours to make.
+- Write the tables first, and the title and abstract last.
+- Give the assistant facts and a structure, and forbid additions.
+- Watch for claims that grow and hedges that disappear.
+- Ask for evidence when checking a guideline, and for criticism in a new chat.
+
+## References {.unnumbered}

@@ -1,0 +1,381 @@
+# Finding and appraising literature {#sec-ch07}
+
+[Facts last checked: 1 January 2027]{.last-checked}
+
+::: {.callout-important}
+## Draft, not yet reviewed by the author
+
+Generated with AI on 1 January 2027. See the [declaration on the use of AI](../declaration.qmd).
+:::
+
+::: {.callout-note}
+## By the end of this chapter you will be able to
+
+- turn a research question into a search you can run and report
+- test whether a search finds papers you already know
+- say which review tasks an assistant does well, and which it does badly
+- extract information from papers in a way that can be checked
+- catch a reference that does not exist, or does not say what is claimed
+:::
+
+## The reference that should have existed
+
+A student asks an assistant for evidence that nurse-led clinics reduce strokes. The answer includes a paper in a
+respected journal, by a well-known author, with a sensible title and a DOI. It is exactly the paper they
+hoped for. The library cannot find it, because it has never been written.
+
+This is not rare. In one study, researchers asked an assistant to write six literature reviews on mental health
+topics. Of 176 references, 35 (19.9%) were invented. Among the 141 real ones, 64 (45.4%) contained errors
+[@linardon2025citation].
+
+Newer tools that search before they answer do better. This chapter still begins from one rule.
+
+::: {.callout-warning}
+## Retrieve first, then write
+
+Never ask an assistant to remember the literature. Find the papers in a database, then ask the assistant to work
+with the papers you found.
+:::
+
+## What the evidence says an assistant can do
+
+Literature work has several stages, and performance is not the same in all of them.
+
+| Stage | What studies have found | Sensible use |
+|---|---|---|
+| **Shaping the question** | Generally helpful [@rashid2025gai] | Draft, then decide yourself |
+| **Searching** | Inconsistent, so not recommended as a replacement for a database search [@rashid2025gai] | Suggest terms. You run the search |
+| **Screening titles and abstracts** | Pooled sensitivity 0.92 (95% CI 0.81 to 0.96) [@xie2026screening] | Second screener, with a human check |
+| **Extracting data** | Median accuracy 0.95 in one review [@laignelot2026jce]. Numbers are harder than categories [@shankar2026extraction] | First draft, with quotations |
+| **Judging risk of bias** | Poor to moderate agreement with experts [@nyrhi2026ebiomedicine; @taneri2025cochrane] | Questions to consider. You decide |
+
+: Performance of language models at each stage of a review {#tbl-ch07-stages tbl-colwidths="[22,46,32]"}
+
+Read the second column with care. A sensitivity of 0.92 sounds excellent. It means that about eight in every 100
+relevant studies would be missed on average, and the interval allows for nearly twenty. In a single study, one
+model's sensitivity was 77.5% and another's was 56.2% [@lopezpineda2025validation]. If the studies you miss differ
+from those you find, your review is biased, and nobody reading it will know.
+
+The pattern is easy to remember. **An assistant is strongest where the answer is on the page, and weakest where the
+answer is a judgement.**
+
+## From a question to a search
+
+### Shape the question
+
+Health researchers often use **PICO**: population, intervention, comparison and outcome. For the running study:
+
+| | |
+|---|---|
+| **Population** | Adults with high blood pressure |
+| **Intervention** | Care shared by doctors, nurses and pharmacists |
+| **Comparison** | Usual care |
+| **Outcome** | Cardiovascular events, or blood pressure control |
+
+: The running study's question in PICO form {#tbl-ch07-pico tbl-colwidths="[25,75]"}
+
+Ask an assistant to challenge the question before you search. "What would a reviewer say is unclear about this
+question?" is more useful than "improve this question".
+
+### Ask for words, not results
+
+Databases do not understand questions. They match words and index terms. The difficult part is thinking of all the
+words that authors have used for the same idea, and here an assistant is a great help.
+
+> List the terms that authors use for care shared between doctors, nurses and pharmacists. Include British and
+> American spellings, abbreviations and older terms. Suggest possible MeSH headings, and mark each one that I must
+> confirm in the MeSH database.
+
+**MeSH** stands for Medical Subject Headings. These are labels that indexers add to articles in PubMed, so that a
+search for one heading finds papers that use different words. Assistants sometimes invent a MeSH heading that
+sounds right. Confirm each one in the [MeSH database](https://www.ncbi.nlm.nih.gov/mesh/).
+
+### Build the search
+
+Three pieces of grammar are enough to begin:
+
+- **OR** joins words for the same idea and finds more.
+- **AND** joins different ideas and finds less.
+- **Brackets** keep each idea together.
+
+PubMed also lets you say where to look. `[tiab]` means the title or abstract, and `[Mesh]` means the index term. An
+asterisk finds different endings, so `worker*` finds *worker* and *workers*.
+
+### Test it against papers you know
+
+How do you know that a search is good? Not by the number of results. Take a few important papers that any good search
+must find, and see whether yours finds them. This is a **recall check**.
+
+We did this for the running study on 1 January 2027, with three papers:
+
+- a systematic review of team-based care and blood pressure from the United States [@proia2014team]
+- a large trial in China, in which community health-care providers who were not physicians led blood pressure
+  treatment [@he2023crhcp]
+- a systematic review of team-based care in Africa [@hinneh2024africa]
+
+| Search | Results | Known papers found |
+|---|---:|:--:|
+| A. Two phrases in the title only | 24 | 1 of 3 |
+| B. MeSH headings and four phrases | 1,438 | 2 of 3 |
+| C. B, with more words for the team and for the condition | 2,829 | **3 of 3** |
+| D. C, limited to systematic reviews and meta-analyses | 131 | Not applicable |
+
+: Four PubMed searches, tested with three known papers, 1 January 2027 {#tbl-ch07-recall}
+
+Search B looks professional, and it missed the most important trial of the three. That trial does not say
+"team-based", "nurse-led" or "pharmacist-led". It says "non-physician". It was not found until that word was added.
+No amount of polish would have revealed this. Testing did.
+
+The full text of search C is in the practical. Record your final search exactly, with the database and the date,
+because journals will ask for it and because you will need to run it again.
+
+## Letting an assistant search PubMed
+
+Assistants can now be connected to databases. Anthropic publishes a connector for PubMed that lets Claude search it
+and read the records directly [@anthropic2027pubmed]. Connectors are explained in @sec-appa.
+
+This is a real improvement. The references come from the database and not from the model's memory. Two cautions
+remain:
+
+- **The assistant still chooses the words.** Ask to see the exact search that was sent, and the number of results.
+  Run it yourself on the PubMed website.
+- **A real paper can still be misused.** The reference exists, and the sentence that cites it may not match what it
+  found.
+
+A 2026 study compared assistants on questions about spine surgery. A tool built directly on an index of medical
+literature had perfect accuracy for its references. Among the general assistants the worst invented 26.2% of them
+[@mclaughlin2026spine]. Connection to a real source matters more than how well the answer is written.
+
+Two rules apply to full papers. Read and upload only papers that you have the right to use. And do not ask a tool to
+download articles in bulk: PubMed Central, for example, forbids systematic downloading except through its own
+services [@pmc2026copyright].
+
+## Screening
+
+**Screening** is deciding, from titles and abstracts, which papers might be relevant. It is long, repetitive and easy
+to do badly when tired, so help is welcome. A safe arrangement looks like this:
+
+1. Write your inclusion and exclusion criteria, and test them on 20 papers yourself.
+2. Give the assistant the criteria and the same 20 papers. Compare the answers and improve the wording.
+3. Let it screen the rest. Tell it that **"unsure" means include**.
+4. Screen at least a sample yourself **without looking at its answers first**. For a systematic review that you intend
+   to publish, a person should screen everything.
+5. Look at everything it excluded with the word "unsure" or "unclear".
+6. Report what you did.
+
+A missed paper costs more than an unnecessary one. Anything you include by mistake will be caught at the next stage.
+What you exclude by mistake is gone.
+
+## Extraction
+
+**Extraction** is copying facts from papers into a table. In a review of 27 studies, language models extracted
+categories correctly 74% to 96% of the time, and numbers 47% to 88%. Most errors were **omissions**. Information was
+in the paper and did not reach the table [@shankar2026extraction].
+
+That tells you how to check. Do not look only for wrong numbers. Look hardest at the cells marked "not reported".
+
+Four habits make extraction checkable:
+
+- **Extract one paper at a time**, each in a clean context.
+- **Ask for a quotation and a page number** for every value.
+- **Allow "not reported"**, and forbid calculation unless you ask for it.
+- **Define each item.** "Sample size" may mean people invited, enrolled or analysed.
+
+## Appraisal stays with you
+
+**Critical appraisal** means judging how far a study can be trusted. Here assistants are weakest. In a study of 200
+randomised trials, agreement between four models and published human judgements on the current Cochrane tool was close
+to chance, with kappa values between 0.06 and 0.13 [@nyrhi2026ebiomedicine]. Another study, with a different model and
+84 trials, found moderate agreement, with a kappa of 0.51 [@taneri2025cochrane]. A third, in neonatology, found 0.43,
+and its authors said that this use should not be promoted [@kuitunen2025neonatology].
+
+**Kappa** measures agreement beyond chance. Zero means no better than chance and 1 means perfect agreement.
+
+Why is this stage so hard? A paper does not say "our allocation was poorly concealed". The appraiser notices that
+something is missing and decides how much it matters. That takes knowledge of how trials go wrong.
+
+Use the assistant as a colleague who asks questions:
+
+> Here is a cohort study. Do not rate its quality. List the five questions an experienced epidemiologist would ask about
+> bias, and for each one quote the passage that is relevant, or say that the paper does not address it.
+
+Then you answer the questions.
+
+The organisations behind most health evidence syntheses, including Cochrane, published a joint position in 2025. AI
+may be used if it does not harm the rigour of the work. Authors remain responsible. Any use that makes or suggests
+judgements must be reported [@flemyng2025raise].
+
+## Writing from papers without inventing
+
+When you turn notes into paragraphs, the risk returns. A prompt like this one reduces it:
+
+```
+Using only the notes below, write one paragraph on whether team-based care lowers blood pressure.
+
+- Cite each claim with the first author and year from the notes.
+- If the notes do not support a claim, do not make it.
+- If the notes do not answer part of the question, write [NO EVIDENCE IN NOTES].
+- Say where the studies disagree.
+```
+
+Then make three checks on every citation. Does the paper **exist**? Are its **details** right? Does it **support the
+sentence**? Most people make only the first.
+
+The third check also catches a subtler fault: a claim that is stronger than its source. "Was associated with" becomes
+"reduced". "In one province of China" becomes "in Asia". Read the sentence and the abstract side by side.
+
+::: {.callout-note}
+## Google Antigravity
+
+Give it the papers as files in your `literature` folder, and use the same prompts. Run your searches on the PubMed
+website and save the results into the folder.
+:::
+
+## Practical: build, test and use a PubMed search
+
+You will build a search for the running study, test it, and write one paragraph in which every sentence can be
+traced.
+
+**Time:** about 60 minutes. **Cost:** free. PubMed is free, and Claude on the web is enough.
+
+### Before you start
+
+Open [PubMed](https://pubmed.ncbi.nlm.nih.gov) and a Claude chat. Have your `literature` folder ready.
+
+### Step 1: Ask for words
+
+**Do this.** In Claude, send:
+
+```
+I am searching PubMed for studies of care shared by doctors, nurses and pharmacists, compared with usual
+care, in adults with high blood pressure.
+
+1. List words and phrases that authors use for this kind of shared care.
+2. List words and phrases for high blood pressure.
+3. Suggest MeSH headings for each idea, and mark them [CONFIRM].
+
+Do not give me any papers.
+```
+
+**Check yourself.** Look up each suggested heading in the [MeSH database](https://www.ncbi.nlm.nih.gov/mesh/). Did the list
+include anything like "non-physician" or "community health worker"?
+
+### Step 2: Run a first search
+
+**Do this.** Paste search B into PubMed:
+
+```
+("Patient Care Team"[Mesh] OR "team-based care"[tiab] OR "nurse-led"[tiab] OR "pharmacist-led"[tiab])
+AND ("Hypertension"[Mesh] OR hypertension[tiab])
+```
+
+**You should see** about 1,400 results. The number will have grown since this was written. Write down the number and the
+date.
+
+### Step 3: Test it
+
+**Do this.** Every PubMed record has a number, called a PMID. Put brackets around the whole search, and add this to the end:
+
+```
+AND (24933494[uid] OR 36871573[uid] OR 39019631[uid])
+```
+
+**You should see** two results, although three known papers were listed.
+
+**Check yourself.** Which is missing? Search for `36871573` and read its abstract. Which words in it would have found it?
+
+### Step 4: Repair and retest
+
+**Do this.** Use search C, then add the same test line:
+
+```
+("Patient Care Team"[Mesh] OR "team-based care"[tiab] OR "nurse-led"[tiab] OR "pharmacist-led"[tiab]
+OR "non-physician"[tiab] OR "community health worker*"[tiab])
+AND ("Hypertension"[Mesh] OR hypertension[tiab] OR "blood pressure"[tiab])
+```
+
+**You should see** all three.
+
+**Check yourself.** The search now finds about twice as many papers. Is that a price worth paying? For a systematic
+review, yes. For the introduction of a paper, limiting it to systematic reviews may be enough.
+
+### Step 5: Extract from three abstracts
+
+**Do this.** Copy the abstracts of the three papers into a new chat, each with its PMID, between labels:
+
+```
+Extract from each abstract: PMID, design, country or region, number of participants, intervention,
+main result with its confidence interval, and one limitation stated by the authors.
+
+Rules: after each value, quote the words it came from. If it is not in the abstract, write "not
+reported". Do not calculate anything or use other knowledge.
+
+<abstract pmid="24933494"> (paste here) </abstract>
+<abstract pmid="36871573"> (paste here) </abstract>
+<abstract pmid="39019631"> (paste here) </abstract>
+```
+
+**Check yourself.** Check every cell marked "not reported". Is it really absent?
+
+::: {.callout-tip collapse="true"}
+## Four facts to check against
+
+- 24933494: the updated review added 52 studies, and the share of patients with controlled blood pressure rose by a
+  median of 12 percentage points. The abstract gives no confidence interval.
+- 36871573: 33,995 participants in 326 villages in China. Hazard ratio for cardiovascular disease 0.67 (95% CI 0.61 to
+  0.73).
+- 39019631: 33 studies, with 11 trials in the meta-analysis. Systolic pressure fell by 3.91 mmHg (95% CI 2.15 to 5.68).
+- 39019631: the authors rated the certainty of this evidence as low.
+
+A table that leaves out the last point has missed something that should change what you write.
+:::
+
+### Step 6: Write one paragraph
+
+**Do this.** In the same chat, send:
+
+```
+Using only the table you made, write a paragraph of 100 to 130 words on what is known about shared care
+and blood pressure or cardiovascular events. Cite PMIDs. Say how certain the evidence is, and name one
+thing these studies do not tell us about Malaysia. If the table does not support a sentence, leave it out.
+```
+
+**Check yourself.** For each sentence, find the quotation that supports it. Is any verb stronger than the source? Save the
+paragraph, the final search, its date and the number of results in `literature/search-log.md`.
+
+### If something goes wrong
+
+- **PubMed shows an error or no results.** Count the brackets, and replace curly quotation marks with straight ones.
+- **The number of results is very different.** Check that you copied every line of the search.
+- **The assistant offers papers from memory.** Say, "Use only the abstracts I gave you."
+- **It extracts the wrong number.** Ask for the quotation. The mistake is often easy to see beside the words.
+
+## Exercises
+
+1. **Test your own search.** Take a search from your own work, choose five papers it must find, and do a recall check.
+2. **Audit a paragraph.** Take one paragraph with at least five citations, from your own writing. Make the three checks
+   on each.
+3. **Screen twice.** Choose 20 abstracts. Screen them yourself, then ask an assistant to do so in a new chat. Discuss
+   every disagreement with a colleague.
+4. **Question a cohort study.** Use the appraisal prompt in this chapter. Answer the five questions yourself, then compare
+   your view with a published critique or a colleague.
+
+## Checklist
+
+Before moving on, make sure you can say yes to each of these:
+
+- [ ] I have run a search myself and recorded it with a date.
+- [ ] I tested it with papers I already knew.
+- [ ] Every extracted value has a quotation.
+- [ ] I make all three checks on a citation: exists, details, supports.
+- [ ] I make judgements about quality myself.
+
+## Key points
+
+- Find papers in a database first. Then let the assistant work with them.
+- Ask for search terms, not for references.
+- A recall check shows what a professional-looking search has missed.
+- Check omissions as carefully as errors.
+- Assistants are weakest at appraisal, so that remains your work.
+
+## References {.unnumbered}

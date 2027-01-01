@@ -1,0 +1,602 @@
+id,age,sex,state,smoking,diabetes,sbp,bmi,treatment,outcome,followup_days
+P0001,63,Male,Pulau Pinang,Current,1,178,21.8,Standard,0,123
+P0002,42,Female,Selangor,Current,0,114,36.7,Standard,0,251
+P0003,58,Female,Selangor,Former,0,132,23,Standard,0,249
+P0004,55,Female,Selangor,Never,0,143,29.3,Enhanced,0,178
+P0005,47,Female,Johor,Never,0,123,31,Standard,0,194
+P0006,23,Male,Terengganu,Never,0,137,30.7,Standard,0,39
+P0007,46,Male,Johor,Never,1,120,24.3,Enhanced,0,736
+P0008,43,Male,Pulau Pinang,Current,0,135,23.5,Standard,0,162
+P0009,57,Female,Sabah,Current,0,157,22.3,Standard,0,177
+P0010,50,Female,Johor,Never,1,138,28.9,Enhanced,0,156
+P0011,51,Female,Sabah,Former,1,139,28.7,Standard,0,469
+P0012,47,Male,Johor,NA,0,136,26.5,Enhanced,0,953
+P0013,53,Female,Selangor,Never,0,120,21.5,Standard,0,361
+P0014,53,Female,Selangor,Never,0,94,20.4,Enhanced,0,78
+P0015,23,Female,Pulau Pinang,Former,1,144,32.7,Standard,0,125
+P0016,74,Female,Selangor,Current,0,120,27.2,Standard,1,189
+P0017,-3,Female,Sabah,Never,0,88,27.9,Standard,0,79
+P0018,59,Male,Terengganu,Former,1,134,31.5,Enhanced,0,364
+P0019,46,Male,Selangor,Never,0,118,29.6,Enhanced,0,158
+P0020,65,Female,Kelantan,Never,0,138,23.1,Enhanced,0,33
+P0021,52,Male,Kelantan,Former,0,131,21.9,Standard,0,533
+P0022,54,Female,Sabah,Current,0,140,20,Standard,0,147
+P0023,38,Female,Selangor,Never,0,157,22.6,Standard,0,367
+P0024,75,Female,Johor,Current,0,119,28,Standard,0,184
+P0025,57,Male,Sabah,Never,0,151,28.9,Standard,0,53
+P0026,81,Female,Sabah,Never,0,135,22.8,Enhanced,0,634
+P0027,79,Female,Terengganu,Never,0,126,34.3,Standard,0,306
+P0028,57,Male,Selangor,Never,1,125,29.2,Enhanced,0,820
+P0029,64,Female,Selangor,Current,1,128,38.1,Enhanced,1,237
+P0030,78,male,Terengganu,Former,0,126,31,Enhanced,0,705
+P0031,49,Female,Johor,Former,0,113,26.9,Enhanced,0,73
+P0032,58,Male,Kelantan,Former,0,127,31.9,Standard,0,35
+P0033,53,Female,Johor,Never,1,147,29.1,Enhanced,0,462
+P0034,60,Male,Johor,Current,1,132,29.7,Enhanced,0,708
+P0035,58,Female,Pulau Pinang,Never,0,124,33.4,Enhanced,0,270
+P0036,71,Female,Selangor,Never,0,147,34.5,Enhanced,1,566
+P0037,64,Male,Terengganu,Never,0,121,27.7,Enhanced,0,347
+P0038,44,Male,Kelantan,Current,0,124,27.7,Standard,0,746
+P0039,64,Male,Kelantan,Never,1,143,29.6,Standard,0,107
+P0040,45,Female,Selangor,Never,0,128,24.7,Enhanced,0,528
+P0041,41,Male,Selangor,Former,0,140,34.4,Enhanced,0,1293
+P0042,66,Male,Sabah,Never,0,116,31.5,Enhanced,0,81
+P0043,40,Female,Selangor,Never,1,126,22.7,Standard,0,33
+P0044,60,Female,Terengganu,Former,0,157,26.2,Standard,0,379
+P0045,45,Female,Terengganu,Never,1,0,27.9,Enhanced,0,565
+P0046,74,Female,Terengganu,Never,0,154,32.6,Standard,0,244
+P0047,65,Male,Kelantan,Never,0,118,31.9,Standard,0,32
+P0048,51,Female,Kelantan,Current,0,120,33.6,Standard,0,98
+P0049,66,Male,Pulau Pinang,Never,0,137,34.5,Standard,0,441
+P0050,62,Female,Pulau Pinang,Never,0,155,28.9,Enhanced,0,565
+P0051,41,Male,Johor,Never,0,121,27.5,Enhanced,0,295
+P0052,53,Female,Kelantan,Never,1,127,26.8,Standard,0,105
+P0053,44,Female,Pulau Pinang,Current,0,154,26.5,Standard,0,586
+P0054,62,Male,Pulau Pinang,Never,1,147,34.3,Standard,0,453
+P0055,48,Male,Sabah,Never,0,134,37.5,Enhanced,0,314
+P0056,53,Female,Sabah,Never,0,136,33.3,Standard,1,184
+P0057,40,Male,Sabah,Never,0,152,30.9,Enhanced,0,338
+P0058,44,Female,kelantan,Never,0,173,37.3,Enhanced,0,198
+P0059,58,Female,Johor,Current,0,140,26.8,Standard,0,55
+P0060,43,Male,Sabah,Current,0,148,20.7,Standard,0,72
+P0061,54,Female,Pulau Pinang,Former,0,141,17.4,Standard,0,291
+P0062,58,Male,Selangor,Former,0,147,25.6,Standard,0,167
+P0063,53,Female,Johor,Never,0,149,25.3,Standard,0,834
+P0064,52,Female,Johor,Current,0,140,25.8,Enhanced,0,488
+P0065,33,Male,Kelantan,Never,0,145,25.8,Standard,0,58
+P0066,52,Male,Johor,,0,148,25.8,Standard,0,742
+P0067,33,Male,Kelantan,Never,0,164,21.9,Enhanced,0,129
+P0068,71,Male,Kelantan,Never,0,160,32.8,Standard,1,173
+P0069,43,Female,Kelantan,Current,1,106,24.8,Enhanced,0,411
+P0070,58,Female,Kelantan,Never,1,127,26.2,Enhanced,0,147
+P0071,63,Female,Terengganu,Current,0,186,23.3,Enhanced,0,544
+P0072,56,Male,Selangor,Current,1,154,17.1,Enhanced,0,181
+P0073,74,Female,Kelantan,Former,0,103,28.5,Enhanced,0,863
+P0074,45,Female,Kelantan,Never,1,144,30.7,Standard,0,45
+P0075,62,Male,Pulau Pinang,Current,0,134,24.3,Enhanced,0,275
+P0076,43,Male,Kelantan,Never,0,165,34.3,Standard,0,59
+P0077,84,Male,Terengganu,Current,0,127,29.8,Enhanced,0,922
+P0078,65,Female,Pulau Pinang,Never,0,130,19.1,Enhanced,0,446
+P0079,52,Female,Johor,Never,1,168,32.9,Standard,0,1304
+P0080,66,Female,Sabah,Never,0,125,37.1,Enhanced,0,357
+P0081,41,Male,Johor,Former,1,128,23.6,Enhanced,0,364
+P0082,76,Male,Pulau Pinang,Never,0,117,22.9,Enhanced,0,213
+P0083,41,Female,Kelantan,Never,0,120,27.6,Standard,0,190
+P0084,36,Female,Johor,Never,1,113,28.5,Enhanced,0,456
+P0085,55,Male,Terengganu,Never,0,146,26.1,Standard,0,796
+P0086,67,Male,Sabah,Never,0,129,26.5,Standard,0,1353
+P0087,56,Female,Johor,Former,0,158,26.2,Enhanced,0,322
+P0088,46,Male,Kelantan,Former,1,130,274,Enhanced,0,945
+P0089,71,Female,Sabah,Never,0,139,29.9,Enhanced,0,137
+P0090,87,Male,Kelantan,Never,0,124,28.8,Enhanced,0,111
+P0091,31,FEMALE,Kelantan,Current,0,147,28.6,Standard,0,383
+P0092,75,Male,Terengganu,Current,1,168,27.1,Enhanced,1,77
+P0093,50,Female,Pulau Pinang,Never,1,143,28.4,Enhanced,0,706
+P0094,69,Female,Johor,Former,1,153,33.7,Enhanced,0,164
+P0095,32,Female,Pulau Pinang,Never,1,137,32.4,Standard,0,58
+P0096,53,Male,Kelantan,Current,0,138,22.3,Enhanced,0,180
+P0097,44,Female,Pulau Pinang,Former,0,123,31.1,Standard,0,96
+P0098,50,Female,Pulau Pinang,Never,1,120,22.4,Enhanced,0,563
+P0099,42,Female,Sabah,Current,0,108,25.3,Enhanced,1,356
+P0100,61,Female,Terengganu,Former,0,120,32.2,Standard,1,205
+P0101,72,Male,Kelantan,Never,1,150,28.4,Enhanced,0,-99
+P0102,50,Female,Terengganu,Never,1,148,32.2,Standard,0,162
+P0103,53,Male,Sabah,Never,1,142,26,Standard,0,744
+P0104,42,Male,Terengganu,Former,1,141,27.5,Enhanced,0,517
+P0105,69,Male,Sabah,Never,0,140,15.2,Standard,0,50
+P0106,63,Male,Pulau Pinang,Current,1,122,28,Standard,0,689
+P0107,36,Female,Selangor,Former,1,126,29.1,Enhanced,0,927
+P0108,75,Female,Selangor,Former,0,149,34.1,Standard,1,254
+P0109,41,Male,Terengganu,Never,0,132,38.9,Enhanced,1,184
+P0110,42,Male,Sabah,Former,1,142,27.7,Enhanced,0,40
+P0111,37,Male,Kelantan,Current,1,128,23.9,Enhanced,0,89
+P0112,40,Male,Sabah,Never,0,110,28.1,Standard,0,38
+P0113,51,Female,Selangor,Never,0,158,21.9,Standard,0,402
+P0114,63,Female,Terengganu,Never,1,136,28.1,Standard,1,65
+P0115,47,Male,Pulau Pinang,Never,0,133,26.9,Enhanced,0,407
+P0116,53,Female,Sabah,Current,0,146,30.5,Enhanced,0,81
+P0117,52,Male,Kelantan,Never,1,178,26.5,Standard,0,218
+P0118,71,Male,Selangor,Never,0,139,29,Enhanced,0,557
+P0119,86,Female,Pulau Pinang,Former,1,165,34.4,Enhanced,0,149
+P0120,42,Male,Kelantan,Current,0,154,26.5,Enhanced,1,986
+P0121,81,Female,Selangor,Never,0,128,25.6,Standard,1,130
+P0122,84,Male,Johor,Never,1,150,31.1,Standard,0,170
+P0123,59,Female,Pulau Pinang,Current,1,141,19.4,Enhanced,0,290
+P0124,68,Female,Kelantan,Never,0,154,27,Enhanced,0,296
+P0125,33,Female,Sabah,Never,0,151,18.9,Standard,1,812
+P0126,62,Male,Kelantan,Never,0,131,24.4,Enhanced,0,390
+P0127,49,Female,Pulau Pinang,Never,0,110,37.2,Enhanced,0,1156
+P0128,54,Female,Johor,Never,0,146,34.3,Enhanced,0,618
+P0129,63,Female,Selangor,Never,0,143,33.9,Standard,0,220
+P0130,69,Male,Selangor,Never,0,127,33.2,Enhanced,0,608
+P0131,55,Male,Sabah,Never,0,149,31.3,Standard,0,407
+P0132,199,Female,Pulau Pinang,Never,1,134,20.7,Standard,0,1000
+P0133,64,Male,Johor,Former,1,168,32.7,Enhanced,0,465
+P0134,53,Female,Terengganu,Never,0,141,28.3,Enhanced,0,345
+P0135,62,Female,Terengganu,Never,1,130,22.5,Enhanced,0,653
+P0136,55,Male,Johor,Current,0,163,32.7,Standard,0,999
+P0137,42,Female,Pulau Pinang,Never,0,95,28.7,Standard,0,612
+P0138,63,Male,Sabah,Never,0,135,27.6,Standard,0,714
+P0139,68,Female,Selangor,Never,0,154,32.3,Enhanced,0,727
+P0140,61,Male,Terengganu,Unknown,0,139,29.4,Enhanced,0,194
+P0141,61,Female,Johor,Never,0,138,19.8,Enhanced,0,354
+P0142,58,Female,Johor,Never,0,150,27,Standard,0,501
+P0143,67,Female,Terengganu,Former,0,113,22.6,Standard,0,543
+P0144,39,Female,Pulau Pinang,Never,1,129,34,Standard,0,170
+P0145,71,Female,Kelantan,Current,1,130,35.7,Standard,1,821
+P0146,44,Male,Sabah,Former,0,131,21.9,Standard,0,960
+P0147,60,Female,Selangor,Never,0,156,27.2,Standard,0,263
+P0148,66,Female,Kelantan,Current,0,128,26.3,Enhanced,0,477
+P0149,59,Female,Sabah,Former,0,135,31.8,Enhanced,0,315
+P0150,36,Female,Kelantan,Never,1,123,26.5,Enhanced,NA,1016
+P0151,56,Male,Sabah,Never,1,107,28.4,Enhanced,0,673
+P0152,60,Male,Pulau Pinang,Former,0,173,27.8,Enhanced,0,43
+P0153,69,Female,Terengganu,Former,1,150,19.6,Standard,0,495
+P0154,63,Male,Pulau Pinang,Former,0,133,24.3,Standard,0,95
+P0155,63,Male,Sabah,Never,1,147,23.6,Enhanced,0,226
+P0156,71,Female,Johor,Never,1,139,21.2,Enhanced,0,776
+P0157,47,Female,Kelantan,Current,1,130,25.8,Standard,1,101
+P0158,48,Female,Johor,Former,0,120,21.7,Standard,0,86
+P0159,56,Male,Selangor,Never,0,130,32.5,Enhanced,0,604
+P0160,60,Female,Johor,Never,0,110,27.1,Standard,0,61
+P0161,74,Male,Johor,Former,1,106,27.3,Standard,0,884
+P0162,45,Male,Sabah,Current,0,106,29.6,Enhanced,0,507
+P0163,45,Female,Selangor,Never,0,122,25.6,Enhanced,0,1073
+P0164,66,Male,Johor,Current,0,136,30.4,Standard,0,196
+P0165,51,Female,Selangor,Never,0,118,33.3,Enhanced,0,742
+P0166,53,Female,Selangor,Former,0,156,25,Standard,1,267
+P0167,64,Female,Pulau Pinang,Never,0,127,23.4,Enhanced,0,202
+P0168,48,Female,Terengganu,Never,1,123,36.8,Enhanced,1,99
+P0169,47,Male,Johor,Former,0,140,26.8,Standard,0,397
+P0170,53,Male,Kelantan,Current,0,137,29.4,Standard,0,520
+P0171,51,Male,Johor,Never,1,117,32.7,Standard,0,922
+P0172,47,Male,Selangor,Former,0,160,28.4,Standard,0,392
+P0173,67,Female,Terengganu,Former,1,139,21.1,Standard,0,369
+P0174,50,Male,Sabah,Never,0,158,23.2,Standard,0,502
+P0175,57, Male,Pulau Pinang,Former,1,149,22.2,Enhanced,0,243
+P0176,58,Female,Pulau Pinang,Former,0,154,23,Enhanced,0,37
+P0177,32,Female,Selangor,Never,0,117,35.8,Enhanced,0,387
+P0178,61,Male,Terengganu,Never,0,124,25.6,Enhanced,0,213
+P0179,76,Male,Johor,Never,0,132,25.8,Standard,0,136
+P0180,56,Female,Sabah,Never,0,110,28.7,Standard,0,50
+P0181,46,Male,Terengganu,Current,0,147,21.7,Standard,0,857
+P0182,73,Female,Pulau Pinang,Never,0,144,24.4,Standard,1,211
+P0183,59,Female,Pulau Pinang,Never,0,138,27,Standard,0,116
+P0184,69,Male,Sabah,Never,0,108,22.8,Standard,0,2108
+P0185,59,Female,Selangor,Never,1,129,23.2,Enhanced,0,362
+P0186,64,Female,Terengganu,Never,1,149,17.7,Standard,0,926
+P0187,75,Female,Selangor,Former,0,126,19.5,Standard,0,560
+P0188,65,Male,Terengganu,Current,0,136,30.3,Enhanced,0,314
+P0189,61,Male,Selangor,Former,0,140,25.8,Standard,1,293
+P0190,47,Male,Johor,Never,1,160,29.1,Enhanced,0,1268
+P0191,64,Female,Johor,Current,0,138,13.5,Enhanced,0,244
+P0192,51,Male,Kelantan,Former,0,131,24.8,Standard,0,43
+P0193,84,Male,Terengganu,Former,0,145,31.9,Enhanced,0,214
+P0194,60,Female,Selangor,Former,0,120,23.4,Standard,0,287
+P0195,46,Male,Selangor,Former,0,88,33.7,Enhanced,0,370
+P0196,77,Male,Sabah,Current,1,137,26.7,Enhanced,0,130
+P0197,50,Male,Kelantan,Current,0,122,27.9,Enhanced,0,218
+P0198,35,Male,Pulau Pinang,Never,0,123,27.2,Standard,0,88
+P0199,42,Female,Johor,Never,0,165,28.3,Standard,0,212
+P0200,57,Female,Johor,Never,0,149,29,Enhanced,0,40
+P0201,50,Male,Selangor,Never,0,155,23.5,Standard,0,172
+P0202,62,Male,Kelantan,Never,1,168,29.1,Enhanced,0,141
+P0203,53,Female,Sabah,Former,0,119,301,Enhanced,0,799
+P0204,32,Female,Pulau Pinang,Never,0,137,32,Enhanced,0,387
+P0205,52,Male,Terengganu,Current,0,158,33.6,Enhanced,0,303
+P0206,79,Female,Kelantan,Never,0,144,29.7,Standard,0,494
+P0207,50,Male,Terengganu,Never,0,129,22.2,Standard,0,327
+P0208,48,Female,Pulau Pinang,Never,0,137,24.5,Enhanced,0,365
+P0209,54,Male,Kelantan,Never,0,115,19.1,Standard,1,125
+P0210,77,Female,Selangor,Never,0,156,32.6,Standard,0,701
+P0211,45,Female,Kelantan,Current,0,154,25.6,Enhanced,0,480
+P0212,66,Male,Johor,Current,1,125,29.3,Standard,0,163
+P0213,48,Male,Terengganu,Current,0,166,25.9,Standard,0,276
+P0214,52,Male,Terengganu,Never,0,163,23.4,Standard,0,1161
+P0215,51,Male,Pulau Pinang,Never,1,110,24.2,Enhanced,0,174
+P0216,66,Male,Terengganu,Current,0,171,28.1,Enhanced,0,861
+P0217,64,Female,Johor,Never,0,133,25.3,Standard,0,175
+P0218,70,Male,Pulau Pinang,Former,0,164,27.5,Enhanced,0,1628
+P0219,70,Female,P. Pinang,Never,0,105,24.8,Enhanced,0,1077
+P0220,84,Female,Kelantan,Never,0,138,26.2,Enhanced,0,721
+P0221,57,Male,Pulau Pinang,Current,0,140,35.1,Enhanced,0,766
+P0222,23,Female,Selangor,Never,0,131,27.8,Standard,0,1914
+P0223,49,Male,Terengganu,Never,1,147,28.7,Enhanced,0,232
+P0224,46,Female,Sabah,Never,1,121,28.3,Enhanced,0,169
+P0225,52,Male,Sabah,Never,0,132,28.6,Enhanced,0,120
+P0226,71,Female,Sabah,Former,0,118,32,Enhanced,0,374
+P0227,49,Male,Pulau Pinang,Former,0,141,29.9,Enhanced,0,349
+P0228,46,Male,Johor,Never,1,134,19.9,Standard,0,356
+P0229,62,Female,Terengganu,Never,0,137,31.3,Enhanced,0,219
+P0230,65,Male,Johor,Never,0,151,25.4,Standard,0,318
+P0231,53,Male,Sabah,Never,0,129,29.6,Enhanced,0,669
+P0232,61,Male,Kelantan,Never,0,132,25.6,Enhanced,0,247
+P0233,62,Female,Terengganu,Current,1,137,23.1,Enhanced,0,68
+P0234,61,Male,Terengganu,Former,0,133,25.1,Enhanced,0,233
+P0235,49,Male,Pulau Pinang,Never,0,155,24,Standard,0,803
+P0236,66,Male,Selangor,Current,0,156,26.8,Enhanced,0,438
+P0237,27,Female,Sabah,Former,0,175,26.3,Standard,0,89
+P0238,64,Female,Sabah,Current,1,132,22.3,Standard,1,2588
+P0239,61,Male,Selangor,Never,0,170,30.7,Enhanced,0,373
+P0240,83,Male,Kelantan,Never,0,141,30.6,Enhanced,0,466
+P0241,59,Male,Pulau Pinang,Former,1,100,26.2,Standard,0,358
+P0242,57,Male,Terengganu,Never,0,110,19.8,Standard,0,308
+P0243,72,Female,Sabah,Never,1,115,23.2,Enhanced,0,389
+P0244,66,Female,Terengganu,Current,0,116,30.2,Enhanced,0,53
+P0245,56,Male,Sabah,Former,0,142,26.6,Standard,0,344
+P0246,56,Male,Kelantan,Former,0,169,31.6,Enhanced,0,149
+P0247,58,Male,Sabah,Never,0,143,25,Standard,0,174
+P0248,42,Female,Johor,Never,1,131,26.6,Enhanced,0,89
+P0249,72,Male,Pulau Pinang,Current,0,124,20.7,Standard,0,252
+P0250,49,Female,Pulau Pinang,Former,0,165,32.7,Enhanced,0,64
+P0251,52,Female,Terengganu,Current,0,127,27.3,Enhanced,0,1497
+P0252,65,Female,Pulau Pinang,Never,0,153,27.4,Standard,0,171
+P0253,51,Female,Selangor,Never,0,115,19.8,Enhanced,0,404
+P0254,55,Male,Selangor,Never,0,127,30,Standard,0,205
+P0255,76,Female,Kelantan,Never,0,110,19.9,Standard,0,320
+P0256,48,Female,Sabah,Never,0,127,40.6,Enhanced,0,606
+P0257,53,Male,Kelantan,Never,1,160,29.7,Enhanced,0,265
+P0258,76,Male,Johor,Former,0,131,21.7,Standard,0,297
+P0259,52,Female,Kelantan,Never,0,150,25.3,Enhanced,0,192
+P0260,49,Male,Sabah,Never,1,999,27.1,Enhanced,0,344
+P0261,59,Female,Sabah,Never,0,132,27.7,Standard,0,98
+P0262,64,Female,Johor,Never,0,137,28.3,Standard,0,131
+P0263,48,Male,Johor,Former,0,125,27.2,Standard,0,642
+P0264,54,Female,Pulau Pinang,Former,0,149,25.3,Enhanced,0,276
+P0265,54,Male,Pulau Pinang,Never,1,117,28.8,Enhanced,0,50
+P0266,43,Female,Selangor,Never,0,144,27.7,Enhanced,0,384
+P0267,56,Male,Johor,Never,0,143,24.2,Enhanced,0,898
+P0268,78,Female,Kelantan,Current,0,151,26.3,Standard,0,51
+P0269,68,Male,Johor,Current,0,158,27.9,Standard,0,703
+P0270,47,Male,Kelantan,Never,0,156,25.8,Standard,0,214
+P0271,61,Female,Pulau Pinang,Former,0,161,24.1,Enhanced,0,130
+P0272,53,Female,Selangor,Former,0,143,31.7,Standard,0,378
+P0273,54,Female,Pulau Pinang,Never,0,117,28.3,Enhanced,0,351
+P0274,67,Female,Johor,Never,0,157,29.9,Enhanced,1,691
+P0275,64,Male,Selangor,Never,0,170,30.2,Enhanced,0,129
+P0276,68,Female,Pulau Pinang,Former,0,146,32.8,Enhanced,0,506
+P0277,62,Female,Pulau Pinang,Never,1,125,30.9,Enhanced,0,1422
+P0278,46,Female,Sabah,Former,0,143,21.2,Standard,0,38
+P0279,50,Male,Sabah,Never,1,128,20.7,Standard,1,535
+P0280,40,Female,Selangor,Never,0,141,26.3,Enhanced,0,90
+P0281,64,Male,Johor,Current,0,142,31,Standard,0,822
+P0282,74,Female,Selangor,Never,0,100,29.9,Standard,0,70
+P0283,35,Male,Kelantan,Former,0,170,33,Enhanced,0,462
+P0284,57,Male,Sabah,Never,0,150,25.7,Standard,0,149
+P0285,63,Female,Johor,Never,1,150,22.7,Standard,0,272
+P0286,53,Male,Kelantan,Never,1,129,21.4,Standard,0,178
+P0287,45,Female,Pulau Pinang,Former,1,122,33.8,Enhanced,0,145
+P0288,43,Male,Johor,unknown,0,159,35.1,Standard,0,335
+P0289,73,Male,Kelantan,Former,0,110,23.4,Enhanced,0,88
+P0290,53,Female,Selangor,Never,1,160,24.2,Enhanced,0,259
+P0291,71,Female,Terengganu,Never,0,101,37.3,Standard,0,455
+P0292,48,Female,Kelantan,Never,0,147,23.1,Enhanced,0,216
+P0293,73,Female,Pulau Pinang,Never,1,118,23.1,Standard,0,391
+P0294,63,Female,Johor,Former,0,121,22.3,Enhanced,0,274
+P0295,56,Female,Pulau Pinang,Never,0,121,21.5,Enhanced,0,142
+P0296,71,Male,Sabah,Former,0,142,24.4,Enhanced,0,1089
+P0297,51,Female,Johor,Former,0,164,35.3,Standard,0,157
+P0298,51,Male,Pulau Pinang,Current,0,143,25.3,Enhanced,0,567
+P0299,56,Male,Terengganu,Former,1,160,19.6,Standard,0,91
+P0300,55,Male,Pulau Pinang,Current,0,147,29.8,Enhanced,0,1296
+P0301,54,Male,Johor,Former,0,91,18.2,Enhanced,NA,747
+P0302,54,Female,Johor,Never,1,142,23.9,Enhanced,1,331
+P0303,45,Male,Kelantan,Never,1,125,32.9,Standard,0,842
+P0304,68,Female,Pulau Pinang,Never,0,159,26.5,Standard,0,1040
+P0305,45,Male,Kelantan,Current,0,114,16.2,Enhanced,0,479
+P0306,46,Female,Johor,Never,0,123,33.3,Standard,0,184
+P0307,45,Female,Pulau Pinang,Never,0,135,20.6,Standard,1,1107
+P0308,78,Female,Selangor,Former,0,156,26.6,Enhanced,0,155
+P0309,63,Female,Kelantan,Never,1,133,29,Enhanced,0,539
+P0310,64,Male,Pulau Pinang,Never,0,158,20.7,Standard,0,280
+P0311,30,Female,Selangor,Never,0,153,23.6,Standard,0,79
+P0312,51,Male,Selangor,Never,0,150,26.6,Enhanced,0,37
+P0313,71,Male,Selangor,Never,0,92,25.2,Standard,0,87
+P0314,74,Female,Sabah,Former,0,134,28.7,Standard,0,1263
+P0315,30,Male,Terengganu,Current,0,139,27.3,Standard,0,460
+P0316,26,Female,Johor,Current,0,160,20.4,Enhanced,0,305
+P0317,38,Male,Sabah,Never,0,141,21.2,Standard,0,1259
+P0318,38,Male,Sabah,Never,0,145,24.8,Enhanced,0,57
+P0319,66,Male,Terengganu,Never,1,153,28.3,Standard,0,472
+P0320,62,Female,Selangor,Former,1,146,34.6,Enhanced,0,46
+P0321,79,Male,Terengganu,Never,0,121,34.8,Enhanced,0,143
+P0322,59,Female,Pulau Pinang,Never,0,107,27.3,Enhanced,0,-99
+P0323,52,Female,Pulau Pinang,Former,1,124,18.5,Standard,0,460
+P0324,77,Male,Selangor,Never,0,105,31.3,Standard,0,536
+P0325,66,Male,Terengganu,Former,1,110,32.5,Enhanced,0,492
+P0326,65,Male,Selangor,Never,0,140,25.6,Standard,0,711
+P0327,70,Female,Pulau Pinang,Never,0,140,28.7,Enhanced,0,182
+P0328,53,Male,Selangor,Never,0,119,23.7,Standard,0,172
+P0329,61,Male,Pulau Pinang,Never,0,144,27.1,Standard,0,202
+P0330,70,Male,Johor,Former,0,125,28.9,Enhanced,0,1174
+P0331,31,Male,Johor,Current,1,154,31.3,Enhanced,0,109
+P0332,56,Female,Sabah,Former,1,118,29.8,Standard,0,99
+P0333,45,Female,Selangor,Former,0,148,29,Enhanced,0,53
+P0334,44,Male,Pulau Pinang,Never,1,121,21.5,Enhanced,0,197
+P0335,46,Female,Sabah,Never,1,134,33.6,Enhanced,0,173
+P0336,61,Female,Kelantan,Former,0,109,16.6,Enhanced,0,911
+P0337,56,Male,Kelantan,Former,1,122,23.4,Standard,0,119
+P0338,41,Female,Terengganu,Never,0,170,32.7,Standard,0,116
+P0339,64,Male,Terengganu,Never,1,128,24.1,Standard,0,63
+P0340,62,Male,Johor,Current,0,119,25.6,Standard,0,151
+P0341,62,Male,Kelantan,Former,0,132,38.3,Enhanced,0,314
+P0342,61,Female,Johor,Never,0,161,31.7,Enhanced,0,193
+P0343,72,Female,Terengganu,Former,0,149,21,Enhanced,1,396
+P0344,47,Male,Johor,Never,0,135,25.1,Standard,0,203
+P0345,48,Female,Terengganu,Never,0,180,23.3,Standard,0,353
+P0346,66,Female,Selangor,Former,0,139,27.8,Standard,0,205
+P0347,64,Male,Johor,Never,0,152,21.2,Enhanced,0,813
+P0348,70,Female,Kelantan,Never,0,117,26,Enhanced,0,1451
+P0349,56,Female,Pulau Pinang,Former,0,156,34,Standard,0,209
+P0350,64,Female,Pulau Pinang,Former,1,139,30.5,Enhanced,0,273
+P0351,71,Male,Pulau Pinang,Never,0,138,29.7,Enhanced,0,230
+P0352,47,Male,Kelantan,Former,0,166,24.9,Enhanced,0,423
+P0353,79,Female,Sabah,Current,0,146,25.9,Standard,0,438
+P0354,47,Female,Sabah,Former,0,159,29.2,Standard,0,234
+P0355,35,Male,Johor,Never,0,146,266,Standard,0,75
+P0356,54,Male,Selangor,Never,0,125,15.6,Standard,0,606
+P0357,59,Female,Terengganu,Never,0,111,25.8,Standard,0,46
+P0358,47,Male,Kelantan,Never,0,143,25.7,Standard,0,701
+P0359,43,Female,Kelantan,Never,0,125,31.1,Standard,0,104
+P0360,47,Female,Sabah,Current,0,144,24.8,Enhanced,0,251
+P0361,71,Male,Johor,Current,1,144,23.9,Standard,1,165
+P0362,29,Female,Selangor,Former,0,117,29.7,Standard,0,225
+P0363,29,Female,Terengganu,Never,0,131,24.1,Standard,0,847
+P0364,39,Male,Terengganu,Former,1,120,34.6,Enhanced,0,280
+P0365,70,Female,Johor,Never,1,175,22.6,Enhanced,0,626
+P0366,68,Female,Terengganu,Never,0,156,31.3,Standard,0,117
+P0367,45,Female,Pulau Pinang,Never,0,134,17.9,Standard,0,439
+P0368,57,Female,Pulau Pinang,Former,0,164,34.3,Enhanced,1,220
+P0369,64,Male,Johor,Never,1,152,26.8,Enhanced,0,536
+P0370,62,Male,Sabah,Never,0,135,17.9,Standard,0,445
+P0371,63,Female,Pulau Pinang,Former,0,132,20.7,Enhanced,0,270
+P0372,59,Female,Kelantan,Never,0,122,26.6,Standard,0,494
+P0373,60,Male,Terengganu,Never,1,146,35.4,Enhanced,0,366
+P0374,37,Male,Kelantan,Never,0,132,24.6,Standard,0,265
+P0375,83,Male,Pulau Pinang,Former,0,143,26.6,Standard,0,266
+P0376,54,Female,Pulau Pinang,Current,0,159,31.4,Standard,0,41
+P0377,62,Female,Selangor ,Never,0,159,27.2,Standard,0,292
+P0378,38,Male,Selangor,Former,0,142,26.1,Standard,0,42
+P0379,51,Female,Johor,Current,0,138,27,Standard,0,815
+P0380,66,Male,Kelantan,Never,0,166,25.8,Standard,0,53
+P0381,58,Female,Selangor,Former,0,126,28.2,Standard,0,390
+P0382,59,Male,Sabah,Never,1,101,29.3,Standard,0,536
+P0383,39,Male,Kelantan,Former,0,127,19.9,Standard,0,305
+P0384,62,Male,Johor,Never,1,109,25.8,Enhanced,0,1034
+P0385,49,Female,Johor,Former,0,129,23.5,Standard,0,531
+P0386,34,Male,Pulau Pinang,Never,0,141,29.7,Standard,0,431
+P0387,64,Male,Sabah,Current,0,161,27,Enhanced,0,400
+P0388,56,Female,Pulau Pinang,Former,0,142,21.2,Enhanced,0,208
+P0389,46,Female,Selangor,Former,0,145,29.1,Standard,0,844
+P0390,60,Female,Selangor,Never,1,159,17.3,Enhanced,0,76
+P0391,32,Female,Johor,Never,0,125,31.5,Standard,1,684
+P0392,83,Male,Sabah,Current,0,159,20,Enhanced,1,1699
+P0393,25,Female,Johor,Former,0,139,35.4,Standard,0,45
+P0394,60,Female,Selangor,Former,1,148,24.6,Enhanced,0,80
+P0395,53,Female,Selangor,Never,0,138,25.4,Standard,0,515
+P0396,41,Male,Sabah,Current,0,124,21.7,Standard,0,331
+P0397,60,Male,Pulau Pinang,Current,1,155,19,Enhanced,1,264
+P0398,51,Female,Pulau Pinang,Former,1,131,28.4,Standard,0,1159
+P0399,76,Male,Pulau Pinang,Never,0,145,20.4,Standard,0,1234
+P0400,42,Male,Johor,Former,0,137,30.7,Enhanced,0,984
+P0401,0,Female,Terengganu,Former,1,121,18,Standard,0,284
+P0402,63,f,Terengganu,Never,1,94,24.1,Enhanced,0,153
+P0403,42,Female,Johor,Never,1,129,29.9,Enhanced,0,124
+P0404,54,Female,Johor,Never,0,142,26.4,Enhanced,0,479
+P0405,44,Female,Johor,Never,0,132,30.2,Enhanced,0,364
+P0406,30,Male,Kelantan,Current,0,122,28.1,Enhanced,0,214
+P0407,81,Female,Johor,Never,0,108,27.3,Standard,0,531
+P0408,76,Female,Sabah,Never,0,139,35.7,Enhanced,0,532
+P0409,58,Male,Sabah,Never,0,139,22.5,Standard,0,218
+P0410,38,Female,Selangor,Former,0,163,26.7,Standard,0,120
+P0411,63,Female,Johor,Never,0,140,23.5,Standard,0,133
+P0412,43,Female,Johor,Current,0,166,23.4,Enhanced,0,57
+P0413,64,Male,Terengganu,Former,1,138,25.9,Enhanced,0,2467
+P0414,67,Male,Selangor,Former,1,129,22.9,Enhanced,0,303
+P0415,58,Male,Kelantan,Never,0,144,30.7,Enhanced,0,361
+P0416,55,Female,Pulau Pinang,Former,0,137,31.2,Standard,0,2007
+P0417,70,Male,Pulau Pinang,Never,0,136,29.2,Enhanced,0,41
+P0418,70,Male,Sabah,Former,0,113,18.3,Standard,0,861
+P0419,61,Male,Terengganu,Former,0,131,25.1,Standard,0,76
+P0420,54,Male,Sabah,Never,0,108,29,Standard,1,1335
+P0421,68,Female,Terengganu,Never,0,129,26.3,Standard,0,113
+P0422,59,Female,Sabah,Former,0,155,33.7,Enhanced,0,88
+P0423,75,Male,Kelantan,Never,0,68,25.3,Enhanced,0,78
+P0424,39,Female,Selangor,Current,1,124,26.5,Standard,0,84
+P0425,55,Male,Sabah,Current,1,132,28.4,Enhanced,0,511
+P0426,70,Male,Terengganu,Former,0,115,29.3,Enhanced,1,288
+P0427,47,Female,Selangor,Never,0,112,29.1,Standard,0,591
+P0428,34,Female,Kelantan,Never,0,172,24.8,Standard,0,209
+P0429,63,Male,Kelantan,Former,1,152,33.7,Enhanced,1,211
+P0430,48,Male,Terengganu,Former,0,117,29.2,Enhanced,0,111
+P0431,50,Female,Johor,Former,0,142,28.9,Enhanced,0,192
+P0432,66,Male,Sabah,Former,1,128,22.6,Enhanced,0,541
+P0433,83,Male,Sabah,Never,0,119,22.8,Enhanced,0,171
+P0434,57,Female,Johor,Never,0,148,24.2,Enhanced,0,984
+P0435,68,Female,Johor,Former,0,151,24.2,Standard,0,1244
+P0436,28,Female,Terengganu,Never,1,118,31.2,Standard,0,137
+P0437,57,Female,Johor,Never,0,180,31.3,Standard,0,236
+P0438,33,Male,Johor,Former,0,117,30.8,Standard,0,81
+P0439,34,Female,Selangor,Former,1,154,26.8,Enhanced,0,494
+P0440,74,Male,Kelantan,Never,0,138,24,Enhanced,0,761
+P0441,65,Male,Terengganu,Current,0,130,20,Standard,0,385
+P0442,63,Male,Terengganu,Never,0,136,21.3,Enhanced,0,562
+P0443,49,Female,Sabah,Current,0,165,34.2,Enhanced,0,799
+P0444,39,Male,Terengganu,Current,0,162,23.5,Standard,0,1185
+P0445,62,Female,Sabah,Never,0,138,22.9,Enhanced,0,131
+P0446,41,Male,Sabah,Current,1,156,24.6,Standard,0,604
+P0447,87,Male,Pulau Pinang,Never,0,137,22.8,Enhanced,0,257
+P0448,57,Female,Selangor,Former,0,156,23.5,Enhanced,0,447
+P0449,60,Female,Selangor,Current,0,136,35.5,Enhanced,0,247
+P0450,35,Female,Johor,Never,0,168,23.9,Standard,0,466
+P0451,63,Male,Selangor,Never,0,104,25,Standard,0,130
+P0452,71,Male,Terengganu,Current,0,164,26.9,Standard,1,182
+P0453,60,Male,Selangor,Former,0,142,36.4,Standard,0,1151
+P0454,57,Female,Kelantan,Former,0,159,25.4,Enhanced,0,279
+P0455,76,Female,Sabah,Never,0,173,28.5,Enhanced,NA,547
+P0456,65,Female,Johor,Never,1,159,28.8,Standard,1,857
+P0457,64,Female,Selangor,Never,0,178,25.9,Standard,0,955
+P0458,70,Male,Terengganu,Current,0,151,17.1,Standard,1,92
+P0459,60,Male,Selangor,Never,0,101,33.6,Enhanced,0,742
+P0460,97,Male,Pulau Pinang,Current,0,128,26.5,Enhanced,1,156
+P0461,61,Female,Johor,Never,0,158,29.4,Standard,0,40
+P0462,70,Female,Sabah,Current,0,128,24,Standard,0,414
+P0463,68,Male,Kelantan,Never,0,146,30,Standard,0,424
+P0464,65,Male,Sabah,Never,0,128,31.3,Enhanced,0,2335
+P0465,70,Female,Kelantan,Never,0,147,34.2,Enhanced,0,270
+P0466,61,Male,Sabah,Never,0,138,23.1,Enhanced,0,73
+P0467,31,Female,Sabah,Former,0,137,28.4,Enhanced,0,415
+P0468,46,Female,Terengganu,Never,0,150,26.3,Standard,0,896
+P0469,86,Female,Johor,Current,1,166,25.5,Standard,0,99
+P0470,81,Female,Johor,Never,0,130,23,Enhanced,0,47
+P0471,55,Female,Selangor,Never,0,115,30,Standard,0,1578
+P0472,23,Female,Johor,Never,1,160,29.3,Enhanced,0,311
+P0473,46,Female,Terengganu,Never,0,111,36.1,Enhanced,0,200
+P0474,36,Female,Johor,Never,0,144,17.7,Enhanced,0,127
+P0475,34,Female,Terengganu,Never,1,153,36.5,Standard,0,961
+P0476,68,Female,Terengganu,Current,0,143,24.6,Standard,1,514
+P0477,58,Female,Selangor,Former,0,173,32.6,Standard,0,200
+P0478,75,Female,Pulau Pinang,Former,0,136,28.1,Standard,0,295
+P0479,39,Male,Selangor,Never,1,160,29.8,Enhanced,0,800
+P0480,43,Female,Pulau Pinang,Never,0,165,28.5,Enhanced,0,-99
+P0481,64,Male,Sabah,Never,0,137,33.1,Enhanced,0,144
+P0482,71,Male,Kelantan,Current,0,149,24.4,Standard,0,629
+P0483,54,Female,Kelantan,Former,0,123,30.8,Standard,0,412
+P0484,43,Female,Johor,Never,0,162,20.5,Enhanced,0,382
+P0485,80,Male,Johor,Never,0,152,23.4,Standard,0,136
+P0486,78,Female,Pulau Pinang,Former,1,106,29.9,Enhanced,0,504
+P0487,70,Female,Pulau Pinang,Former,0,140,28.9,Enhanced,0,340
+P0488,67,Female,Pulau Pinang,Former,0,148,26.3,Enhanced,0,846
+P0489,40,Male,Sabah,Never,0,155,26.8,Enhanced,0,917
+P0490,30,Male,Johor,Former,1,139,28.3,Enhanced,0,91
+P0491,84,Male,Pulau Pinang,Never,0,117,31.4,Standard,0,87
+P0492,60,Female,Kelantan,Former,0,136,19.1,Standard,1,30
+P0493,45,Female,Johor,Current,0,173,28.4,Standard,0,40
+P0494,76,Male,Sabah,Former,0,119,20.1,Standard,1,161
+P0495,48,Female,Pulau Pinang,Current,0,119,33.7,Standard,0,304
+P0496,50,Female,Johor,Never,0,130,31.4,Standard,0,77
+P0497,62,Female,Kelantan,Never,0,93,26,Standard,0,699
+P0498,38,Male,Johor,Never,0,114,32.8,Enhanced,0,334
+P0499,49,Female,Kelantan,Current,0,105,25.2,Enhanced,0,66
+P0500,42,Female,Selangor,Never,0,159,17.1,Enhanced,0,1093
+P0501,71,Male,Pulau Pinang,Current,0,157,20.7,Enhanced,1,63
+P0502,60,Female,Kelantan,Never,1,117,27,Enhanced,0,192
+P0503,52,Female,Johor,Never,0,147,23.1,Enhanced,0,207
+P0504,73,Male,Sabah,Former,0,131,28.5,Standard,0,147
+P0505,55,Female,Selangor,Former,0,139,35.5,Standard,0,241
+P0506,53,Female,Johor,Former,1,167,25.9,Standard,1,123
+P0507,58,Female,Selangor,Never,1,100,27.7,Standard,0,970
+P0508,48,Female,Terengganu,Former,0,132,31.7,Standard,0,322
+P0509,57,Female,Terengganu,Never,0,145,35.8,Standard,0,478
+P0510,68,Male,Selangor,Never,0,100,16,Standard,0,229
+P0511,59,Male,Kelantan,Former,0,12,31.2,Standard,0,555
+P0512,77,Male,Pulau Pinang,Current,0,155,23.8,Enhanced,0,181
+P0513,48,Female,Terengganu,Current,0,135,27.3,Standard,0,719
+P0514,52,Female,Selangor,Current,0,139,18.1,Enhanced,0,373
+P0515,73,Male,Kelantan,Never,1,139,24.2,Standard,0,341
+P0516,40,Male,Selangor,Never,1,142,33.1,Standard,0,91
+P0517,38,Male,Sabah,Former,0,150,30.7,Enhanced,0,595
+P0518,64,Female,Sabah,Current,1,135,22.7,Enhanced,0,98
+P0519,51,Female,Selangor,Current,0,101,28.2,Enhanced,0,38
+P0520,43,Female,Terengganu,Former,1,167,25.6,Standard,0,40
+P0521,44,Female,Selangor,Never,1,123,19.8,Enhanced,0,295
+P0522,66,Female,Johor,Never,1,129,24.1,Enhanced,0,110
+P0523,47,Male,Terengganu,Never,1,129,33.6,Enhanced,0,343
+P0524,55,Male,Pulau Pinang,Never,0,142,25.1,Enhanced,1,124
+P0525,46,Male,Kelantan,Current,0,136,22,Standard,0,84
+P0526,62,Female,Kelantan,Never,1,146,30.5,Enhanced,1,1939
+P0527,47,Female,Sabah,Former,0,129,27.1,Standard,0,54
+P0528,62,Female,Selangor,Never,0,139,23.8,Standard,0,1810
+P0529,49,Male,Terengganu,Current,0,143,28,Enhanced,0,68
+P0530,80,Female,Selangor,Never,1,152,14.1,Standard,1,740
+P0531,61,Male,Johor,Never,0,127,30.4,Enhanced,0,296
+P0532,32,Female,Pulau Pinang,Never,0,143,23.2,Enhanced,0,1717
+P0533,74,Female,Selangor,Current,0,146,30.8,Standard,0,445
+P0534,55,Female,Terengganu,Current,0,137,35.2,Standard,0,535
+P0535,59,Female,Pulau Pinang,Former,0,133,30.2,Standard,0,522
+P0536,74,Male,Johor,Former,0,158,27.2,Enhanced,0,299
+P0537,61,Male,Selangor,Never,0,143,20.7,Enhanced,0,222
+P0538,89,Female,Selangor,Never,0,86,20.3,Standard,0,272
+P0539,49,Male,Selangor,Never,0,135,26.8,Standard,0,118
+P0540,61,Male,Sabah,Never,0,130,22.1,Standard,0,747
+P0541,62,Female,Sabah,Current,0,142,25.4,Enhanced,0,390
+P0542,66,Male,Kelantan,Former,0,145,21.7,Enhanced,0,244
+P0543,67,Female,Kelantan,Former,0,146,34.8,Enhanced,0,122
+P0544,63,Male,Sabah,Former,0,152,24.8,Enhanced,0,216
+P0545,40,Female,Sabah,Never,0,117,28.3,Enhanced,0,84
+P0546,51,Female,Pulau Pinang,Never,0,108,28.2,Standard,0,850
+P0547,57,Female,Terengganu,Never,0,135,28,Standard,0,73
+P0548,50,Female,Kelantan,Former,0,133,22.4,Enhanced,0,445
+P0549,60,Male,Terengganu,Former,0,152,28.2,Standard,0,157
+P0550,46,Female,Pulau Pinang,Current,0,162,30.4,Enhanced,0,185
+P0551,68,Female,Johor,Never,0,136,23.2,Standard,0,390
+P0552,59,Male,Johor,Never,0,105,39.9,Standard,0,183
+P0553,63,Female,Selangor,Never,0,164,26.3,Enhanced,1,1122
+P0554,53,Female,Selangor,Former,0,146,25.7,Standard,0,167
+P0555,47,Male,Pulau Pinang,Never,0,134,23.9,Enhanced,0,53
+P0556,75,Male,Kelantan,Former,0,151,33.5,Enhanced,0,286
+P0557,45,Male,Sabah,Former,1,138,39.7,Standard,0,63
+P0558,46,Male,Johor,Current,1,183,24.4,Standard,1,808
+P0559,47,Female,Pulau Pinang,Never,0,127,23.8,Enhanced,0,542
+P0560,80,Male,Pulau Pinang,Never,0,140,25.1,Enhanced,0,51
+P0561,55,Male,Sabah,Never,0,117,21.2,Enhanced,0,140
+P0562,70,Male,Kelantan,Former,0,111,34.9,Enhanced,0,582
+P0563,43,Male,Terengganu,Never,0,152,24,Enhanced,0,303
+P0564,50,Male,Terengganu,Current,0,163,20.6,Standard,0,2110
+P0565,54,Male,Johor,Never,0,152,21.5,Enhanced,0,212
+P0566,65,Male,Kelantan,Current,0,111,25.7,Enhanced,0,540
+P0567,52,Female,Sabah,Never,0,146,20.7,Standard,0,573
+P0568,65,Female,Kelantan,Current,1,119,28.7,Standard,0,497
+P0569,57,Female,Terengganu,Never,0,146,23.8,Enhanced,0,268
+P0570,58,Male,Pulau Pinang,Never,0,97,31.8,Standard,0,1037
+P0571,84,Male,Kelantan,Current,0,161,31.6,Enhanced,0,148
+P0572,47,Male,Terengganu,Never,0,174,28.3,Standard,0,88
+P0573,69,Female,Johor,Current,0,141,28.9,Standard,1,427
+P0574,70,Female,Selangor,Never,0,163,28.4,Enhanced,0,134
+P0575,78,Male,Kelantan,Former,0,124,26,Enhanced,0,93
+P0576,60,Female,Pulau Pinang,Former,0,134,25.6,Enhanced,0,458
+P0577,59,Female,Terengganu,Former,1,153,28.8,Standard,0,68
+P0578,58,Male,Johor,Never,0,139,24.5,Standard,0,98
+P0579,65,Male,Kelantan,Former,0,114,25.7,Enhanced,0,401
+P0580,64,Female,Pulau Pinang,Never,0,135,25.5,Enhanced,0,198
+P0581,52,Male,Terengganu,Current,0,131,26.4,Enhanced,0,173
+P0582,68,Female,Terengganu,Former,1,129,21.6,Enhanced,0,193
+P0583,64,Male,Selangor,Never,0,152,28.4,Enhanced,0,247
+P0584,65,Male,Terengganu,Current,0,167,30.5,Standard,0,523
+P0585,93,Male,Kelantan,Never,0,142,31.6,Standard,0,38
+P0586,60,Male,Pulau Pinang,Current,0,145,19.3,Enhanced,0,36
+P0587,49,Female,Johor,Never,0,151,23.2,Enhanced,0,432
+P0588,61,Female,Kelantan,Never,0,138,33.5,Standard,0,601
+P0589,53,Male,Selangor,Former,0,180,36.4,Standard,1,192
+P0590,46,Male,Terengganu,Current,0,143,24.4,Enhanced,0,466
+P0591,51,Male,Pulau Pinang,Former,1,144,27.6,Enhanced,0,492
+P0592,57,Male,Terengganu,Never,0,170,23.8,Enhanced,0,734
+P0593,69,Female,Johor,Never,1,95,17.4,Standard,0,133
+P0594,61,Female,Sabah,Never,0,147,30,Enhanced,0,363
+P0595,45,Female,Johor,Current,0,130,23.2,Enhanced,0,313
+P0596,54,Female,Selangor,Never,0,128,29.5,Standard,1,757
+P0597,36,Female,Pulau Pinang,Current,0,135,33.6,Standard,0,882
+P0598,53,Female,Terengganu,Never,1,186,25,Standard,0,38
+P0599,39,Female,Sabah,Never,0,146,33.7,Standard,0,209
+P0600,38,Male,Selangor,Never,0,132,25.1,Enhanced,0,70
+P0007,46,Male,Johor,Never,1,120,24.3,Enhanced,0,736
