@@ -1,0 +1,18 @@
+/* Book styles, adapted from the course. */
+body { font-size: 1.02rem; line-height: 1.65; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; }
+h2 { margin-top: 2.4rem; padding-bottom: 0.3rem; }
+h3 { margin-top: 1.8rem; }
+table { font-size: 0.94rem; }
+table thead th { border-bottom: 2px solid #444 !important; }
+table td, table th { padding: 0.45rem 0.6rem !important; }
+.callout { margin: 1.4rem 0; }
+.last-checked { font-size: 0.9rem; color: #595959; }
+figure figcaption { font-size: 0.9rem; color: #555; }
+@media (max-width: 600px) { table { display: block; overflow-x: auto; } }
+@media print { .callout { break-inside: avoid; } }
+/* Text tables read better left-aligned; columns with their own alignment keep it. */
+table td:not([style*="text-align"]), table th:not([style*="text-align"]) { text-align: left; }
+
+/* Long web addresses in reference lists must break, or phones scroll sideways. */
+.csl-entry, .csl-entry a { overflow-wrap: anywhere; }

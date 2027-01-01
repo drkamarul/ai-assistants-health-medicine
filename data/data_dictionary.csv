@@ -1,0 +1,12 @@
+variable,type,unit,description,expected_range
+id,character,,Anonymous participant identifier,P0001-P0600
+age,integer,years,Age at recruitment,18 to 90
+sex,character,,Sex at birth as recorded,"Male, Female"
+state,character,,State of residence in Malaysia,6 states
+smoking,character,,Smoking status at recruitment,"Never, Former, Current"
+diabetes,integer,0/1,Known diabetes at recruitment,0 or 1
+sbp,integer,mmHg,Systolic blood pressure at recruitment,60 to 250
+bmi,numeric,kg/m2,Body mass index at recruitment,12 to 60
+treatment,character,,Allocated care pathway,"Standard, Enhanced"
+outcome,integer,0/1,Primary event within follow-up,0 or 1
+followup_days,integer,days,"Days of follow-up; -99 is a sentinel, not a value",30 to 2000

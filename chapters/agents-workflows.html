@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Agents, sub-agents and workflows – AI Assistants in Health and Medicine</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/literature.html" rel="next">
+<link href="../chapters/projects-skills.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-acf12a64177840b8d86f2d4f01b2e9fb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3104c8789bbad340fb36914ee2c168cf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/prompts-context.html">Working with an assistant</a></li><li class="breadcrumb-item"><a href="../chapters/agents-workflows.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Agents, sub-agents and workflows</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">AI Assistants in Health and Medicine</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/drkamarul/ai-assistants-health-medicine" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../declaration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Declaration on the use of AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ai-llms-assistants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">AI, large language models and assistants</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/workspace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Setting up your workspace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Safety, privacy and responsible use</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Working with an assistant</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/prompts-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Prompts and context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/projects-skills.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Projects, instruction files and skills</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agents-workflows.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Agents, sub-agents and workflows</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Research</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/literature.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Finding and appraising literature</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/proposal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Planning a study and writing a proposal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data analysis with REAAAPP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/writing-paper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Writing a paper, section by section</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/submitting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Submitting, revising and disclosing AI use</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Change log</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/apis-mcp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">APIs, MCP and connectors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/r-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A first look at R and Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#from-answering-to-doing" id="toc-from-answering-to-doing" class="nav-link active" data-scroll-target="#from-answering-to-doing"><span class="header-section-number">6.1</span> From answering to doing</a></li>
+  <li><a href="#the-loop" id="toc-the-loop" class="nav-link" data-scroll-target="#the-loop"><span class="header-section-number">6.2</span> The loop</a></li>
+  <li><a href="#agents-and-workflows" id="toc-agents-and-workflows" class="nav-link" data-scroll-target="#agents-and-workflows"><span class="header-section-number">6.3</span> Agents and workflows</a></li>
+  <li><a href="#checkpoints" id="toc-checkpoints" class="nav-link" data-scroll-target="#checkpoints"><span class="header-section-number">6.4</span> Checkpoints</a></li>
+  <li><a href="#sub-agents" id="toc-sub-agents" class="nav-link" data-scroll-target="#sub-agents"><span class="header-section-number">6.5</span> Sub-agents</a>
+  <ul class="collapse">
+  <li><a href="#more-agents-are-not-always-better" id="toc-more-agents-are-not-always-better" class="nav-link" data-scroll-target="#more-agents-are-not-always-better">More agents are not always better</a></li>
+  </ul></li>
+  <li><a href="#how-multi-step-work-fails" id="toc-how-multi-step-work-fails" class="nav-link" data-scroll-target="#how-multi-step-work-fails"><span class="header-section-number">6.6</span> How multi-step work fails</a>
+  <ul class="collapse">
+  <li><a href="#silent-truncation" id="toc-silent-truncation" class="nav-link" data-scroll-target="#silent-truncation">Silent truncation</a></li>
+  <li><a href="#drifting-criteria" id="toc-drifting-criteria" class="nav-link" data-scroll-target="#drifting-criteria">Drifting criteria</a></li>
+  <li><a href="#confident-partial-success" id="toc-confident-partial-success" class="nav-link" data-scroll-target="#confident-partial-success">Confident partial success</a></li>
+  <li><a href="#plausible-filling" id="toc-plausible-filling" class="nav-link" data-scroll-target="#plausible-filling">Plausible filling</a></li>
+  </ul></li>
+  <li><a href="#describing-a-task-for-an-agent" id="toc-describing-a-task-for-an-agent" class="nav-link" data-scroll-target="#describing-a-task-for-an-agent"><span class="header-section-number">6.7</span> Describing a task for an agent</a></li>
+  <li><a href="#practical-three-steps-with-two-checkpoints" id="toc-practical-three-steps-with-two-checkpoints" class="nav-link" data-scroll-target="#practical-three-steps-with-two-checkpoints"><span class="header-section-number">6.8</span> Practical: three steps with two checkpoints</a>
+  <ul class="collapse">
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#step-1-write-your-checks-first" id="toc-step-1-write-your-checks-first" class="nav-link" data-scroll-target="#step-1-write-your-checks-first">Step 1: Write your checks first</a></li>
+  <li><a href="#step-2-start-the-workflow" id="toc-step-2-start-the-workflow" class="nav-link" data-scroll-target="#step-2-start-the-workflow">Step 2: Start the workflow</a></li>
+  <li><a href="#step-3-first-checkpoint" id="toc-step-3-first-checkpoint" class="nav-link" data-scroll-target="#step-3-first-checkpoint">Step 3: First checkpoint</a></li>
+  <li><a href="#step-4-second-checkpoint" id="toc-step-4-second-checkpoint" class="nav-link" data-scroll-target="#step-4-second-checkpoint">Step 4: Second checkpoint</a></li>
+  <li><a href="#step-5-read-the-report-against-your-decisions" id="toc-step-5-read-the-report-against-your-decisions" class="nav-link" data-scroll-target="#step-5-read-the-report-against-your-decisions">Step 5: Read the report against your decisions</a></li>
+  <li><a href="#step-6-ask-for-fresh-eyes" id="toc-step-6-ask-for-fresh-eyes" class="nav-link" data-scroll-target="#step-6-ask-for-fresh-eyes">Step 6: Ask for fresh eyes</a></li>
+  <li><a href="#if-something-goes-wrong" id="toc-if-something-goes-wrong" class="nav-link" data-scroll-target="#if-something-goes-wrong">If something goes wrong</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">6.9</span> Exercises</a></li>
+  <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist"><span class="header-section-number">6.10</span> Checklist</a></li>
+  <li><a href="#key-points" id="toc-key-points" class="nav-link" data-scroll-target="#key-points"><span class="header-section-number">6.11</span> Key points</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/prompts-context.html">Working with an assistant</a></li><li class="breadcrumb-item"><a href="../chapters/agents-workflows.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Agents, sub-agents and workflows</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch06" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Agents, sub-agents and workflows</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span class="last-checked">Facts last checked: 1 January 2027</span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Draft, not yet reviewed by the author
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Generated with AI on 1 January 2027. See the <a href="../declaration.html">declaration on the use of AI</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>By the end of this chapter you will be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>explain what makes an assistant an agent</li>
+<li>describe the loop an agent follows, and where it can go wrong</li>
+<li>say when a sub-agent helps and when it does not</li>
+<li>divide a research task into steps with checkpoints</li>
+<li>recognise four ways in which multi-step work fails quietly</li>
+</ul>
+</div>
+</div>
+<section id="from-answering-to-doing" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="from-answering-to-doing"><span class="header-section-number">6.1</span> From answering to doing</h2>
+<p>Ask an assistant “how would I check this dataset for errors?” and it answers. Ask it to “check this dataset for errors and write a report”, and something different happens. It opens the file, notices a strange age, writes a short program to look at all the ages, reads the result, decides to look at blood pressure too, and ends with a document in your folder.</p>
+<p>Nobody told it to look at blood pressure. It chose that step after seeing the last result. This is what people mean by an <strong>agent</strong>.</p>
+<p>OpenAI describes agents as systems that “independently accomplish tasks on your behalf” <span class="citation" data-cites="openai2026agents">(<a href="#ref-openai2026agents" role="doc-biblioref">1</a>)</span>. In this book, an agent is a language model working in a loop, with tools and a goal. You have been using one since <a href="workspace.html" class="quarto-xref"><span>Chapter 2</span></a>.</p>
+</section>
+<section id="the-loop" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="the-loop"><span class="header-section-number">6.2</span> The loop</h2>
+<p>An agent repeats three things:</p>
+<ol type="1">
+<li><strong>Act.</strong> Use a tool: read a file, search, run code, write a document.</li>
+<li><strong>Look.</strong> Read the result.</li>
+<li><strong>Adjust.</strong> Decide what to do next, or decide that the work is finished.</li>
+</ol>
+<p>You work in the same way. A clinician orders a test, reads the result and changes the plan. The difference is in the judgement behind each step, and in who notices when something is odd.</p>
+<p>The loop explains why agents are useful. They can recover from a small error, because they see it. It also explains their main weakness. A wrong conclusion in step 2 becomes the starting point of step 3, and every later step may be perfectly reasonable and still wrong.</p>
+<p>Suppose each step in a task is right 95% of the time. If the steps were independent, a task with ten steps would be right from beginning to end only about 60% of the time, because 0.95 multiplied by itself ten times is 0.60. Real errors are not independent, and some get corrected. The arithmetic still shows why long tasks need checking along the way.</p>
+</section>
+<section id="agents-and-workflows" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="agents-and-workflows"><span class="header-section-number">6.3</span> Agents and workflows</h2>
+<p>Anthropic separates two designs <span class="citation" data-cites="anthropic2024agents">(<a href="#ref-anthropic2024agents" role="doc-biblioref">2</a>)</span>:</p>
+<ul>
+<li>In a <strong>workflow</strong>, a person decides the steps in advance.</li>
+<li>In an <strong>agent</strong>, the model decides the steps as it goes.</li>
+</ul>
+<div id="tbl-ch06-compare" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[27,36,37]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch06-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.1: Workflows and agents compared
+</figcaption>
+<div aria-describedby="tbl-ch06-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Workflow</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Who chooses the steps?</strong></td>
+<td>You</td>
+<td>The assistant</td>
+</tr>
+<tr class="even">
+<td><strong>Good when</strong></td>
+<td>The steps are known, and must be the same each time</td>
+<td>You cannot predict the steps</td>
+</tr>
+<tr class="odd">
+<td><strong>Research example</strong></td>
+<td>Extracting the same ten items from 30 papers</td>
+<td>Finding out why an analysis will not run</td>
+</tr>
+<tr class="even">
+<td><strong>Easy to describe in a methods section?</strong></td>
+<td>Yes</td>
+<td>Not easily</td>
+</tr>
+<tr class="odd">
+<td><strong>Main risk</strong></td>
+<td>A bad step is repeated 30 times</td>
+<td>It goes somewhere you did not expect</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Most research tasks should be workflows. Research has to be repeatable, and a reader needs to know what was done. Anthropic’s own advice is to look for the simplest solution possible, and to add complexity only when it is needed <span class="citation" data-cites="anthropic2024agents">(<a href="#ref-anthropic2024agents" role="doc-biblioref">2</a>)</span>.</p>
+<p>A good compromise is a workflow with an agent inside each step. You fix the order and the checks. The assistant decides how to complete each step.</p>
+</section>
+<section id="checkpoints" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="checkpoints"><span class="header-section-number">6.4</span> Checkpoints</h2>
+<p>A <strong>checkpoint</strong> is a place where the work stops until a person has looked and decided. It turns “a human will check it” into something that happens.</p>
+<p>A useful checkpoint has four properties.</p>
+<p><strong>It is planned before the work starts.</strong> If you decide afterwards what to check, you will check what looks easy.</p>
+<p><strong>It has a clear question.</strong> “Does this look all right?” is not one. “Are there 600 people after duplicates are removed?” is.</p>
+<p><strong>It looks at a sample completely, rather than everything quickly.</strong> Ten extractions checked against the original papers will tell you more than 200 skimmed.</p>
+<p><strong>It leads to a decision.</strong> Write in advance what result would make you stop. For example: “If more than one in ten is wrong, we rewrite the instructions and begin again.”</p>
+<p>Put checkpoints where mistakes are expensive: after the data are read and cleaned, before anything that cannot be undone, and before anything leaves your hands.</p>
+<blockquote class="blockquote">
+<p>Work in three steps. After each step, stop, show me what you did and wait for me to say “continue”. Do not start the next step without my answer.</p>
+</blockquote>
+</section>
+<section id="sub-agents" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sub-agents"><span class="header-section-number">6.5</span> Sub-agents</h2>
+<p>A <strong>sub-agent</strong> is a helper that the main assistant sends to do one part of a job. It has its own instructions and its own context. When it has finished, it returns a report <span class="citation" data-cites="anthropic2027ccsubagents">(<a href="#ref-anthropic2027ccsubagents" role="doc-biblioref">3</a>)</span>.</p>
+<p>Think of sending a research assistant to the library. You do not want to hear about every shelf they looked at. You want one page with the answer.</p>
+<p>Sub-agents help in three situations:</p>
+<ul>
+<li><strong>There is a lot to read.</strong> The helper reads 20 files and returns a page, so the main conversation stays clear.</li>
+<li><strong>You want fresh eyes.</strong> A helper that did not write the draft can review it without the history of how it was made.</li>
+<li><strong>The work divides into separate parts.</strong> Three helpers can look at three independent questions at once.</li>
+</ul>
+<p>They cost more of your usage allowance, because each one reads and writes on its own <span class="citation" data-cites="anthropic2027ccsubagents">(<a href="#ref-anthropic2027ccsubagents" role="doc-biblioref">3</a>)</span>. There is also a hidden cost. You see the report and not the work behind it. If the helper skipped three files, its one page may not mention it. Always ask a sub-agent to report what it did <strong>not</strong> do.</p>
+<section id="more-agents-are-not-always-better" class="level3">
+<h3 class="anchored" data-anchor-id="more-agents-are-not-always-better">More agents are not always better</h3>
+<p>It is easy to assume that five agents will do better than one. The evidence in medicine is less exciting. A 2026 study tested two agent systems on clinical decision tasks. They gained only modest accuracy over the plain language models, used more than ten times as many tokens and took more than twice as long. Built-in safeguards filtered 89.9% of invented statements, and invented statements still remained common <span class="citation" data-cites="liu2026benchmarking">(<a href="#ref-liu2026benchmarking" role="doc-biblioref">4</a>)</span>.</p>
+<p>Some results are better. On a Spanish medical licensing examination, the best multi-agent method scored 89.97%, and the best method using a single agent scored 87.67% <span class="citation" data-cites="altermatt2025single">(<a href="#ref-altermatt2025single" role="doc-biblioref">5</a>)</span>. That is a real but small gain, for a lot more computing.</p>
+<p>OpenAI’s guide gives practical advice: get as much as you can from a single agent first <span class="citation" data-cites="openai2026agents">(<a href="#ref-openai2026agents" role="doc-biblioref">1</a>)</span>.</p>
+</section>
+</section>
+<section id="how-multi-step-work-fails" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="how-multi-step-work-fails"><span class="header-section-number">6.6</span> How multi-step work fails</h2>
+<p>Agent failures are seldom dramatic. The report arrives, it is well written, and something is missing. Four patterns are worth knowing by name.</p>
+<section id="silent-truncation" class="level3">
+<h3 class="anchored" data-anchor-id="silent-truncation">Silent truncation</h3>
+<p>You ask for 40 abstracts to be screened. The report describes the results in a confident tone. It covers 31. Nobody mentions the other nine.</p>
+<p><strong>The check:</strong> count. Ask for the number received, processed, and set aside with reasons. Then count the rows yourself.</p>
+</section>
+<section id="drifting-criteria" class="level3">
+<h3 class="anchored" data-anchor-id="drifting-criteria">Drifting criteria</h3>
+<p>The first ten papers were judged strictly. By the thirtieth, “adults with hypertension” has become “adults”. The rules are the same, but their interpretation has moved.</p>
+<p><strong>The check:</strong> at the end, repeat the first five items in a new session and compare.</p>
+</section>
+<section id="confident-partial-success" class="level3">
+<h3 class="anchored" data-anchor-id="confident-partial-success">Confident partial success</h3>
+<p>“All tests passed and the analysis is complete.” In fact one step failed, the assistant found a way around it, and the way around changed the analysis.</p>
+<p><strong>The check:</strong> ask, “What did not work, and what did you do about it?” Then open the files.</p>
+</section>
+<section id="plausible-filling" class="level3">
+<h3 class="anchored" data-anchor-id="plausible-filling">Plausible filling</h3>
+<p>A paper did not report the average age. The table has a number in that cell anyway, and it is a sensible number.</p>
+<p><strong>The check:</strong> require a quotation for every extracted value, and allow “not reported” as an answer. Choose some “not reported” cells and some filled ones, and look at the paper.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Speed multiplies both good and bad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An agent does not improve your judgement. It applies your instructions many times, quickly. If the instructions contain a mistake, you will have that mistake 200 times by lunchtime. Test on five before you run 200.</p>
+</div>
+</div>
+<p>Reviews of agentic AI in health care describe the same need for human oversight, and raise further questions about safety, responsibility and bias that remain open <span class="citation" data-cites="khosravi2026agentic xie2026ethical">(<a href="#ref-khosravi2026agentic" role="doc-biblioref">6</a>,<a href="#ref-xie2026ethical" role="doc-biblioref">7</a>)</span>.</p>
+</section>
+</section>
+<section id="describing-a-task-for-an-agent" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="describing-a-task-for-an-agent"><span class="header-section-number">6.7</span> Describing a task for an agent</h2>
+<p>A task for an agent needs a little more than a prompt for a chat. Add these to the six parts in <a href="prompts-context.html" class="quarto-xref"><span>Chapter 4</span></a>:</p>
+<ul>
+<li><strong>The finish line.</strong> How will it know that it has finished? “A file with 40 rows, one for each abstract.”</li>
+<li><strong>The boundaries.</strong> What must it not touch? Which folders, which files?</li>
+<li><strong>The stops.</strong> Where should it wait for you?</li>
+<li><strong>The account.</strong> What should it report? Always include what was skipped, what failed and what was assumed.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Google Antigravity
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antigravity is also built around agents, and it can use sub-agents <span class="citation" data-cites="google2026antigravitysubagents">(<a href="#ref-google2026antigravitysubagents" role="doc-biblioref">8</a>)</span>. It shows the agent’s plan and results as documents that you can comment on. Ask it to wait for your approval of the plan before it starts. The checkpoints in this chapter work in the same way.</p>
+</div>
+</div>
+</section>
+<section id="practical-three-steps-with-two-checkpoints" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="practical-three-steps-with-two-checkpoints"><span class="header-section-number">6.8</span> Practical: three steps with two checkpoints</h2>
+<p>You will run a small workflow on the synthetic cohort: look, decide, report. The assistant will do the work, and it will stop twice for you.</p>
+<p><strong>Time:</strong> about 60 minutes. <strong>Cost:</strong> a paid Claude plan, or free with Antigravity.</p>
+<section id="before-you-start" class="level3">
+<h3 class="anchored" data-anchor-id="before-you-start">Before you start</h3>
+<p>You need the <code>clinic-cohort</code> folder with the <code>CLAUDE.md</code> file from <a href="projects-skills.html" class="quarto-xref"><span>Chapter 5</span></a>, and <strong>Manual</strong> permission mode. You do not need R. If Claude asks to use a programming tool that is already on your computer, such as Python or R, you may allow it. If neither is present, Claude can still read the file, and your spreadsheet program can confirm the counts.</p>
+</section>
+<section id="step-1-write-your-checks-first" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-write-your-checks-first">Step 1: Write your checks first</h3>
+<p><strong>Do this.</strong> Before you ask anything, write in your notes:</p>
+<ol type="1">
+<li>How many people should there be?</li>
+<li>What ages would be impossible in a clinic for adults?</li>
+<li>What will make me stop and start again?</li>
+</ol>
+<p><strong>Check yourself.</strong> You are writing this before you see any result. That is the point.</p>
+</section>
+<section id="step-2-start-the-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-start-the-workflow">Step 2: Start the workflow</h3>
+<p><strong>Do this.</strong> Open the folder in Claude Code and send:</p>
+<pre><code>Check the quality of data/cohort_synthetic.csv in three steps. Use data/data_dictionary.csv as the
+standard. Never change anything in data/.
+
+Step 1, LOOK. Report: number of rows and of different people; for each variable, the number missing and
+the number outside the expected range; and every different spelling used for sex, state and smoking.
+Show the evidence for each finding. Then STOP and wait for me.
+
+Step 2, PROPOSE. For each problem, suggest what to do and why, with at least one alternative. Do not
+apply anything. Then STOP and wait for me.
+
+Step 3, REPORT. Write analysis/data-quality.md, in under 400 words, with the problems, my decisions and
+anything you could not check.
+
+Do not begin a step until I write "continue". In every step, tell me what you skipped or assumed.</code></pre>
+<p><strong>You should see</strong> the results of Step 1 only, followed by a pause.</p>
+</section>
+<section id="step-3-first-checkpoint" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-first-checkpoint">Step 3: First checkpoint</h3>
+<p><strong>Do this.</strong> Compare the report with your spreadsheet program. Use <code>=COUNTIF</code> as you did in <a href="ai-llms-assistants.html" class="quarto-xref"><span>Chapter 1</span></a>. Check the number of rows, the ages outside the range and the number of <code>-99</code> values.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>What is really in the file
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../data/cohort_synthetic.csv"</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">"NA"</span>, <span class="st">""</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">rows              =</span> <span class="fu">nrow</span>(d),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">people            =</span> <span class="fu">length</span>(<span class="fu">unique</span>(d<span class="sc">$</span>id)),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing_outcome   =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(d<span class="sc">$</span>outcome)),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">age_outside_18_90 =</span> <span class="fu">sum</span>(d<span class="sc">$</span>age <span class="sc">&lt;</span> <span class="dv">18</span> <span class="sc">|</span> d<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">90</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">sbp_outside       =</span> <span class="fu">sum</span>(d<span class="sc">$</span>sbp <span class="sc">&lt;</span> <span class="dv">60</span> <span class="sc">|</span> d<span class="sc">$</span>sbp <span class="sc">&gt;</span> <span class="dv">250</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">bmi_outside       =</span> <span class="fu">sum</span>(d<span class="sc">$</span>bmi <span class="sc">&lt;</span> <span class="dv">12</span> <span class="sc">|</span> d<span class="sc">$</span>bmi <span class="sc">&gt;</span> <span class="dv">60</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">followup_minus99  =</span> <span class="fu">sum</span>(d<span class="sc">$</span>followup_days <span class="sc">==</span> <span class="sc">-</span><span class="dv">99</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">followup_over2000 =</span> <span class="fu">sum</span>(d<span class="sc">$</span>followup_days <span class="sc">&gt;</span> <span class="dv">2000</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>             rows            people   missing_outcome age_outside_18_90 
+              601               600                 3                 5 
+      sbp_outside       bmi_outside  followup_minus99 followup_over2000 
+                3                 3                 3                 6 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(d[<span class="fu">c</span>(<span class="st">"sex"</span>, <span class="st">"state"</span>, <span class="st">"smoking"</span>)], <span class="cf">function</span>(x) <span class="fu">sort</span>(<span class="fu">unique</span>(x)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>$sex
+[1] " Male"  "f"      "Female" "FEMALE" "male"   "Male"  
+
+$state
+[1] "Johor"        "kelantan"     "Kelantan"     "P. Pinang"    "Pulau Pinang"
+[6] "Sabah"        "Selangor"     "Selangor "    "Terengganu"  
+
+$smoking
+[1] "Current" "Former"  "Never"   "unknown" "Unknown"</code></pre>
+</div>
+</div>
+<p>The file also contains one person twice (<code>P0007</code>), and the same state is spelled in more than one way. Look closely at the lists for extra spaces.</p>
+</div>
+</div>
+</div>
+<p><strong>Check yourself.</strong> Did the assistant find the follow-up times above 2,000 days? They are outside the range in the dictionary, and they are easy to miss because nothing else about them looks wrong.</p>
+<p>If the numbers agree, write “continue”. If they do not, say which one is different and ask why.</p>
+</section>
+<section id="step-4-second-checkpoint" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-second-checkpoint">Step 4: Second checkpoint</h3>
+<p><strong>Do this.</strong> Read the proposals. For each one, write <strong>agree</strong>, <strong>disagree</strong> or <strong>need to know more</strong>. Then reply with your decisions in your own words.</p>
+<p><strong>You should see</strong> that some proposals are easy, such as removing the repeated person. Others need judgement. Should a person aged 97 be removed? Should a follow-up time of 2,108 days?</p>
+<p><strong>Check yourself.</strong> Find one proposal where the assistant recommended something you would not do. If there is none, ask yourself whether you read them properly.</p>
+</section>
+<section id="step-5-read-the-report-against-your-decisions" class="level3">
+<h3 class="anchored" data-anchor-id="step-5-read-the-report-against-your-decisions">Step 5: Read the report against your decisions</h3>
+<p><strong>Do this.</strong> Write “continue”, then open <code>analysis/data-quality.md</code>.</p>
+<p><strong>Check yourself.</strong> Is every one of <strong>your</strong> decisions there, correctly described? Did it mention anything it could not check? Is the original data file unchanged? Compare it with your backup copy.</p>
+</section>
+<section id="step-6-ask-for-fresh-eyes" class="level3">
+<h3 class="anchored" data-anchor-id="step-6-ask-for-fresh-eyes">Step 6: Ask for fresh eyes</h3>
+<p><strong>Do this.</strong> Start a new session and send:</p>
+<pre><code>Use a sub-agent to review analysis/data-quality.md against data/cohort_synthetic.csv. It should look only
+for statements in the report that the data do not support, and for problems in the data that the report
+does not mention. It must say what it did not check.</code></pre>
+<p><strong>You should see</strong> a short review. It may find something, or it may complain about something unimportant.</p>
+<p><strong>Check yourself.</strong> Decide which comments deserve action. A reviewer that always finds something is not always right.</p>
+</section>
+<section id="if-something-goes-wrong" class="level3">
+<h3 class="anchored" data-anchor-id="if-something-goes-wrong">If something goes wrong</h3>
+<ul>
+<li><strong>It does not stop after Step 1.</strong> Press the stop button. Say, “You continued without my answer. Go back to the end of Step 1.” Planning mode also prevents changes.</li>
+<li><strong>It wants to install something.</strong> Ask what it is for, and whether there is another way. You may say no.</li>
+<li><strong>Its counts change when you ask again.</strong> Ask it to calculate with code and show the result, not to estimate by reading.</li>
+<li><strong>The file in <code>data</code> has changed.</strong> Restore it from your backup copy. Then find out which request you approved.</li>
+</ul>
+</section>
+</section>
+<section id="exercises" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">6.9</span> Exercises</h2>
+<ol type="1">
+<li><strong>Workflow or agent?</strong> Decide for each: translating 12 consent forms; finding out why a figure is blank; extracting sample sizes from 50 trials; planning a conference visit.</li>
+<li><strong>Design the checkpoints.</strong> For the task “extract ten items from 30 papers”, write two checkpoints, each with a question, a sample and a rule for stopping.</li>
+<li><strong>Catch a truncation.</strong> Give an assistant a list of 30 items to sort, and do not mention the number. Count the results.</li>
+<li><strong>Write the account.</strong> Take the report from the practical and write two sentences for a methods section that describe what the assistant did and what you checked.</li>
+</ol>
+</section>
+<section id="checklist" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="checklist"><span class="header-section-number">6.10</span> Checklist</h2>
+<p>Before moving on, make sure you can say yes to each of these:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">I can explain the loop of act, look and adjust.</label></li>
+<li><label><input type="checkbox">I can choose between a workflow and an agent for a research task.</label></li>
+<li><label><input type="checkbox">I have run a task with at least two checkpoints.</label></li>
+<li><label><input type="checkbox">I can name four quiet failures and a check for each.</label></li>
+<li><label><input type="checkbox">I always ask what was skipped.</label></li>
+</ul>
+</section>
+<section id="key-points" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="key-points"><span class="header-section-number">6.11</span> Key points</h2>
+<ul>
+<li>An agent is a model in a loop, with tools and a goal.</li>
+<li>Research usually needs a workflow, because the steps must be known and repeatable.</li>
+<li>A checkpoint is planned, specific, based on a sample and tied to a decision.</li>
+<li>More agents cost more and help only sometimes. Start with one.</li>
+<li>Ask for counts, quotations, failures and omissions every time.</li>
+</ul>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+
+
+<div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-openai2026agents" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">OpenAI. A practical guide to building <span>AI</span> agents [Internet]. 2026 [cited 2027 Jan 1]. Available from: <a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/</a></div>
+</div>
+<div id="ref-anthropic2024agents" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Anthropic. Building effective agents [Internet]. 2024 [cited 2027 Jan 1]. Available from: <a href="https://www.anthropic.com/research/building-effective-agents">https://www.anthropic.com/research/building-effective-agents</a></div>
+</div>
+<div id="ref-anthropic2027ccsubagents" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Anthropic. Create custom subagents [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></div>
+</div>
+<div id="ref-liu2026benchmarking" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Liu Y, Carrero ZI, Jiang X, Ferber D, Wölflein G, Zhang L, et al. Benchmarking large language model-based agent systems for clinical decision tasks. npj Digital Medicine. 2026;9(1). doi:<a href="https://doi.org/10.1038/s41746-026-02443-6">10.1038/s41746-026-02443-6</a></div>
+</div>
+<div id="ref-altermatt2025single" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Altermatt FR, Neyem A, Sumonte N, Mendoza M, Villagran I, Lacassie HJ. Performance of single-agent and multi-agent language models in spanish language medical competency exams. BMC Medical Education. 2025;25(1):666. doi:<a href="https://doi.org/10.1186/s12909-025-07250-3">10.1186/s12909-025-07250-3</a></div>
+</div>
+<div id="ref-khosravi2026agentic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Khosravi B, Rouzrokh P, Akinci D’Antonoli T, Moassefi M, Faghani S, Mansuri A, et al. Agentic <span>AI</span> in radiology: Evolution from large language models to future clinical integration. Radiology: Artificial Intelligence. 2026;8(2):e250651. doi:<a href="https://doi.org/10.1148/ryai.250651">10.1148/ryai.250651</a></div>
+</div>
+<div id="ref-xie2026ethical" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Xie Z, Wang H, Dai L, Wang Z, Song H, Qian J. Ethical issues in multi-agent <span>AI</span> systems for healthcare: A narrative review. Frontiers in Public Health. 2026;14:1792627. doi:<a href="https://doi.org/10.3389/fpubh.2026.1792627">10.3389/fpubh.2026.1792627</a></div>
+</div>
+<div id="ref-google2026antigravitysubagents" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Google. Subagents. <a href="https://antigravity.google/docs/subagents" class="uri">https://antigravity.google/docs/subagents</a>; 2026.</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/drkamarul\.github\.io\/ai-assistants-health-medicine\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/projects-skills.html" class="pagination-link" aria-label="Projects, instruction files and skills">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Projects, instruction files and skills</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/literature.html" class="pagination-link" aria-label="Finding and appraising literature">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Finding and appraising literature</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Kamarul Imran Musa. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft 0.2, 1 January 2027. <a href="../changelog.html">Change log</a> · <a href="../declaration.html">Use of AI</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

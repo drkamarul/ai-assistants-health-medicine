@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; AI, large language models and assistants – AI Assistants in Health and Medicine</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/workspace.html" rel="next">
+<link href="../declaration.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-acf12a64177840b8d86f2d4f01b2e9fb.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3104c8789bbad340fb36914ee2c168cf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ai-llms-assistants.html">Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/ai-llms-assistants.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">AI, large language models and assistants</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">AI Assistants in Health and Medicine</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/drkamarul/ai-assistants-health-medicine" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../declaration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Declaration on the use of AI</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ai-llms-assistants.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">AI, large language models and assistants</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/workspace.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Setting up your workspace</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/safety.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Safety, privacy and responsible use</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Working with an assistant</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/prompts-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Prompts and context</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/projects-skills.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Projects, instruction files and skills</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agents-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Agents, sub-agents and workflows</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Research</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/literature.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Finding and appraising literature</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/proposal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Planning a study and writing a proposal</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data analysis with REAAAPP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/writing-paper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Writing a paper, section by section</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/submitting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Submitting, revising and disclosing AI use</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Change log</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/apis-mcp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">APIs, MCP and connectors</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/r-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">A first look at R and Quarto</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-start-here" id="toc-why-start-here" class="nav-link active" data-scroll-target="#why-start-here"><span class="header-section-number">1.1</span> Why start here</a></li>
+  <li><a href="#two-kinds-of-ai" id="toc-two-kinds-of-ai" class="nav-link" data-scroll-target="#two-kinds-of-ai"><span class="header-section-number">1.2</span> Two kinds of AI</a>
+  <ul class="collapse">
+  <li><a href="#predictive-ai" id="toc-predictive-ai" class="nav-link" data-scroll-target="#predictive-ai">Predictive AI</a></li>
+  <li><a href="#generative-ai" id="toc-generative-ai" class="nav-link" data-scroll-target="#generative-ai">Generative AI</a></li>
+  </ul></li>
+  <li><a href="#what-a-large-language-model-does" id="toc-what-a-large-language-model-does" class="nav-link" data-scroll-target="#what-a-large-language-model-does"><span class="header-section-number">1.3</span> What a large language model does</a>
+  <ul class="collapse">
+  <li><a href="#it-predicts-what-comes-next" id="toc-it-predicts-what-comes-next" class="nav-link" data-scroll-target="#it-predicts-what-comes-next">It predicts what comes next</a></li>
+  <li><a href="#it-counts-in-tokens" id="toc-it-counts-in-tokens" class="nav-link" data-scroll-target="#it-counts-in-tokens">It counts in tokens</a></li>
+  <li><a href="#it-weighs-all-the-words-together" id="toc-it-weighs-all-the-words-together" class="nav-link" data-scroll-target="#it-weighs-all-the-words-together">It weighs all the words together</a></li>
+  <li><a href="#it-has-a-limited-working-memory" id="toc-it-has-a-limited-working-memory" class="nav-link" data-scroll-target="#it-has-a-limited-working-memory">It has a limited working memory</a></li>
+  <li><a href="#it-may-answer-differently-each-time" id="toc-it-may-answer-differently-each-time" class="nav-link" data-scroll-target="#it-may-answer-differently-each-time">It may answer differently each time</a></li>
+  </ul></li>
+  <li><a href="#how-a-model-is-made" id="toc-how-a-model-is-made" class="nav-link" data-scroll-target="#how-a-model-is-made"><span class="header-section-number">1.4</span> How a model is made</a>
+  <ul class="collapse">
+  <li><a href="#general-and-specialised-models" id="toc-general-and-specialised-models" class="nav-link" data-scroll-target="#general-and-specialised-models">General and specialised models</a></li>
+  <li><a href="#three-ways-to-group-models" id="toc-three-ways-to-group-models" class="nav-link" data-scroll-target="#three-ways-to-group-models">Three ways to group models</a></li>
+  </ul></li>
+  <li><a href="#from-model-to-assistant" id="toc-from-model-to-assistant" class="nav-link" data-scroll-target="#from-model-to-assistant"><span class="header-section-number">1.5</span> From model to assistant</a>
+  <ul class="collapse">
+  <li><a href="#where-you-will-meet-an-assistant" id="toc-where-you-will-meet-an-assistant" class="nav-link" data-scroll-target="#where-you-will-meet-an-assistant">Where you will meet an assistant</a></li>
+  </ul></li>
+  <li><a href="#how-assistants-mislead-you" id="toc-how-assistants-mislead-you" class="nav-link" data-scroll-target="#how-assistants-mislead-you"><span class="header-section-number">1.6</span> How assistants mislead you</a>
+  <ul class="collapse">
+  <li><a href="#hallucination" id="toc-hallucination" class="nav-link" data-scroll-target="#hallucination">Hallucination</a></li>
+  <li><a href="#four-quieter-problems" id="toc-four-quieter-problems" class="nav-link" data-scroll-target="#four-quieter-problems">Four quieter problems</a></li>
+  <li><a href="#what-we-do-not-know" id="toc-what-we-do-not-know" class="nav-link" data-scroll-target="#what-we-do-not-know">What we do not know</a></li>
+  </ul></li>
+  <li><a href="#before-you-type-anything-data-safety" id="toc-before-you-type-anything-data-safety" class="nav-link" data-scroll-target="#before-you-type-anything-data-safety"><span class="header-section-number">1.7</span> Before you type anything: data safety</a></li>
+  <li><a href="#asking-well-a-first-look" id="toc-asking-well-a-first-look" class="nav-link" data-scroll-target="#asking-well-a-first-look"><span class="header-section-number">1.8</span> Asking well: a first look</a></li>
+  <li><a href="#practical-one-question-three-checks" id="toc-practical-one-question-three-checks" class="nav-link" data-scroll-target="#practical-one-question-three-checks"><span class="header-section-number">1.9</span> Practical: one question, three checks</a>
+  <ul class="collapse">
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#step-1-ask-with-a-description-only" id="toc-step-1-ask-with-a-description-only" class="nav-link" data-scroll-target="#step-1-ask-with-a-description-only">Step 1: Ask with a description only</a></li>
+  <li><a href="#step-2-ask-again-with-the-data-dictionary" id="toc-step-2-ask-again-with-the-data-dictionary" class="nav-link" data-scroll-target="#step-2-ask-again-with-the-data-dictionary">Step 2: Ask again with the data dictionary</a></li>
+  <li><a href="#step-3-check-a-count" id="toc-step-3-check-a-count" class="nav-link" data-scroll-target="#step-3-check-a-count">Step 3: Check a count</a></li>
+  <li><a href="#step-4-check-the-references" id="toc-step-4-check-the-references" class="nav-link" data-scroll-target="#step-4-check-the-references">Step 4: Check the references</a></li>
+  <li><a href="#if-something-goes-wrong" id="toc-if-something-goes-wrong" class="nav-link" data-scroll-target="#if-something-goes-wrong">If something goes wrong</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.10</span> Exercises</a></li>
+  <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist"><span class="header-section-number">1.11</span> Checklist</a></li>
+  <li><a href="#key-points" id="toc-key-points" class="nav-link" data-scroll-target="#key-points"><span class="header-section-number">1.12</span> Key points</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/ai-llms-assistants.html">Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/ai-llms-assistants.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">AI, large language models and assistants</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch01" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">AI, large language models and assistants</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span class="last-checked">Facts last checked: 1 January 2027</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>By the end of this chapter you will be able to
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>explain the difference between predictive AI and generative AI</li>
+<li>describe, without mathematics, what a large language model does when it answers you</li>
+<li>explain why a fluent answer can be wrong, and name four other ways these tools mislead</li>
+<li>tell a model apart from an assistant, and say what each can reach</li>
+<li>ask a research question safely, then check the answer, a count and a reference yourself</li>
+</ul>
+</div>
+</div>
+<section id="why-start-here" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="why-start-here"><span class="header-section-number">1.1</span> Why start here</h2>
+<p>Imagine you ask a colleague to draft the analysis plan for your cohort study. Ten seconds later they hand you a page. It is well organised, uses the right terms and cites two papers. You would be impressed. You would also want to know how they did it so fast, and whether those two papers exist.</p>
+<p>That is the experience of using an AI assistant for the first time. The draft may be very good. One of the papers may be invented. Nothing on the page tells you which parts are which.</p>
+<p>You do not need to become a computer scientist to handle this. You do need a working picture of what is happening inside the tool, because that picture tells you what to trust, what to check and what never to send. This chapter gives you that picture. Then, in the practical, you will test it for yourself on a free account.</p>
+</section>
+<section id="two-kinds-of-ai" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="two-kinds-of-ai"><span class="header-section-number">1.2</span> Two kinds of AI</h2>
+<p>“Artificial intelligence” covers many technologies. For health research, one distinction does most of the work.</p>
+<section id="predictive-ai" class="level3">
+<h3 class="anchored" data-anchor-id="predictive-ai">Predictive AI</h3>
+<p><strong>Predictive AI</strong> takes information about a case and returns a number or a label. Given a patient’s age, blood results and vital signs, it might return “probability of sepsis: 0.31”. Given a chest X-ray, it might return “nodule present”.</p>
+<p>You already know this family. A logistic regression that estimates the risk of a complication is a simple member of it. You also know how to judge it: sensitivity, specificity, calibration, and testing on patients the model has never seen.</p>
+<p>That last step matters. The Epic Sepsis Model was in use at hundreds of hospitals in the United States when researchers in Michigan tested it on 38,455 hospitalisations. Its area under the curve was 0.63, where 0.5 is no better than a coin toss and 1.0 is perfect. It missed 1,709 of 2,552 patients with sepsis (67%), while raising alerts on 18% of all hospitalisations <span class="citation" data-cites="wong2021epic">(<a href="#ref-wong2021epic" role="doc-biblioref">1</a>)</span>. Wide use was not evidence that it worked.</p>
+<p>Predictive AI is also familiar to regulators. The United States Food and Drug Administration publishes a list of authorised medical devices that use this technology, and most of them belong to radiology <span class="citation" data-cites="fda2026aidevices">(<a href="#ref-fda2026aidevices" role="doc-biblioref">2</a>)</span>.</p>
+</section>
+<section id="generative-ai" class="level3">
+<h3 class="anchored" data-anchor-id="generative-ai">Generative AI</h3>
+<p><strong>Generative AI</strong> produces something new: text, computer code, an image or a sound. You give it a request, called a <strong>prompt</strong>, and it builds a response piece by piece. Ask it to explain confounding to a first-year student and it will write you a paragraph that did not exist before.</p>
+<p>This is why it is so useful, and also why it is harder to judge. You can compare “probability of sepsis: 0.31” with what happened to the patient. You cannot score a three-paragraph summary in the same way. There are many acceptable versions, and a bad one can look exactly like a good one.</p>
+<p><a href="#tbl-ch01-compare" class="quarto-xref">Table&nbsp;<span>1.1</span></a> puts the two side by side.</p>
+<div id="tbl-ch01-compare" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.1: Predictive and generative AI compared
+</figcaption>
+<div aria-describedby="tbl-ch01-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Predictive AI</th>
+<th>Generative AI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What you give it</td>
+<td>Facts about a case, or an image</td>
+<td>A request in ordinary language, often with files</td>
+</tr>
+<tr class="even">
+<td>What you get</td>
+<td>A number or a label</td>
+<td>New text, code or images</td>
+</tr>
+<tr class="odd">
+<td>How you judge it</td>
+<td>Sensitivity, specificity, calibration</td>
+<td>Expert reading, and checking against sources</td>
+</tr>
+<tr class="even">
+<td>How it typically fails</td>
+<td>Works poorly on new patients</td>
+<td>Sounds right but is wrong or incomplete</td>
+</tr>
+<tr class="odd">
+<td>Its usual role in your research</td>
+<td>The thing you study</td>
+<td>A tool you work with</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>This book is about the second column: using generative AI as a tool while you do research of any kind.</p>
+</section>
+</section>
+<section id="what-a-large-language-model-does" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="what-a-large-language-model-does"><span class="header-section-number">1.3</span> What a large language model does</h2>
+<p>The engine behind a text-based assistant is a <strong>large language model</strong>, or <strong>LLM</strong>. It is a computer program that has been trained on a vast amount of text and can produce human-like text in return <span class="citation" data-cites="anthropic2027glossary">(<a href="#ref-anthropic2027glossary" role="doc-biblioref">3</a>)</span>.</p>
+<section id="it-predicts-what-comes-next" class="level3">
+<h3 class="anchored" data-anchor-id="it-predicts-what-comes-next">It predicts what comes next</h3>
+<p>Its basic operation is easy to describe. Given some text, the model estimates how likely each possible next piece of text is <span class="citation" data-cites="google2026llmintro">(<a href="#ref-google2026llmintro" role="doc-biblioref">4</a>)</span>. It picks one, adds it, and repeats.</p>
+<p>Take this unfinished sentence:</p>
+<blockquote class="blockquote">
+<p>The patient was given metformin to treat type 2 …</p>
+</blockquote>
+<p>You finished it without effort. A model does something similar, but with numbers. <a href="#tbl-ch01-next" class="quarto-xref">Table&nbsp;<span>1.2</span></a> shows the idea.</p>
+<div id="tbl-ch01-next" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-next-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.2: How a model might weigh the next word. The figures are invented to illustrate the idea
+</figcaption>
+<div aria-describedby="tbl-ch01-next-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Possible next word</th>
+<th style="text-align: right;">Chance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>diabetes</td>
+<td style="text-align: right;">97%</td>
+</tr>
+<tr class="even">
+<td>diabetic</td>
+<td style="text-align: right;">1%</td>
+</tr>
+<tr class="odd">
+<td>DM</td>
+<td style="text-align: right;">1%</td>
+</tr>
+<tr class="even">
+<td>everything else</td>
+<td style="text-align: right;">1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Here the likely word is also the correct one. Now consider a different sentence:</p>
+<blockquote class="blockquote">
+<p>This was first shown by Rahman and colleagues in the <em>Medical Journal of Malaysia</em> in …</p>
+</blockquote>
+<p>Some year will be likely, and the model can supply it smoothly. But a likely year is not the same as the true year, and the paper itself may not exist. <strong>The model is built to produce plausible text. Plausible text is often true, but not always.</strong> Most of this book’s advice follows from that one sentence.</p>
+</section>
+<section id="it-counts-in-tokens" class="level3">
+<h3 class="anchored" data-anchor-id="it-counts-in-tokens">It counts in tokens</h3>
+<p>Models do not work in whole words. They cut text into <strong>tokens</strong>, which may be a word, part of a word or a punctuation mark. In English, one token is roughly three-quarters of a word, so 100 tokens is about 75 words <span class="citation" data-cites="openai2027tokens">(<a href="#ref-openai2027tokens" role="doc-biblioref">5</a>)</span>. The exact number varies between models and languages.</p>
+<p>You will meet tokens in practice because usage limits and the amount of text a model can handle are measured in them.</p>
+</section>
+<section id="it-weighs-all-the-words-together" class="level3">
+<h3 class="anchored" data-anchor-id="it-weighs-all-the-words-together">It weighs all the words together</h3>
+<p>Consider two sentences from a clinic note:</p>
+<blockquote class="blockquote">
+<p>The patient refused the injection because <strong>it</strong> was painful.</p>
+<p>The patient refused the injection because <strong>he</strong> was anxious.</p>
+</blockquote>
+<p>You know at once that “it” is the injection and “he” is the patient. Modern language models handle this using a design called the <strong>transformer</strong>. For each piece of text, the model works out how much every other piece affects its meaning. This is called <strong>attention</strong> <span class="citation" data-cites="google2026transformers">(<a href="#ref-google2026transformers" role="doc-biblioref">6</a>)</span>. It allows the model to connect a detail on page one of your protocol with a question on page nine.</p>
+</section>
+<section id="it-has-a-limited-working-memory" class="level3">
+<h3 class="anchored" data-anchor-id="it-has-a-limited-working-memory">It has a limited working memory</h3>
+<p>The text a model can consider at one time is its <strong>context window</strong>. Think of it as a desk. Your question, the files you attached, the conversation so far and the answer being written must all fit on it.</p>
+<p>Two things follow:</p>
+<ul>
+<li><strong>If it is not on the desk, the model is not looking at it.</strong> It does not know your study design unless you say so or give it a file.</li>
+<li><strong>A crowded desk is a worse desk.</strong> Anthropic’s own documentation warns that accuracy falls as the window fills, and that more context is not automatically better <span class="citation" data-cites="anthropic2027context">(<a href="#ref-anthropic2027context" role="doc-biblioref">7</a>)</span>.</li>
+</ul>
+<p><a href="prompts-context.html" class="quarto-xref"><span>Chapter 4</span></a> shows how to manage this.</p>
+</section>
+<section id="it-may-answer-differently-each-time" class="level3">
+<h3 class="anchored" data-anchor-id="it-may-answer-differently-each-time">It may answer differently each time</h3>
+<p>The model does not always choose the single most likely next word. There is some randomness in the choice, so the same question can produce different answers on different days. Even with that randomness turned down as far as it goes, results are not fully repeatable <span class="citation" data-cites="anthropic2027glossary">(<a href="#ref-anthropic2027glossary" role="doc-biblioref">3</a>)</span>.</p>
+<p>For a researcher, this has a clear consequence. An assistant’s answer is not a measurement. If a result matters, it must come from data and steps that someone else can repeat.</p>
+</section>
+</section>
+<section id="how-a-model-is-made" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="how-a-model-is-made"><span class="header-section-number">1.4</span> How a model is made</h2>
+<p>A model’s training explains much of its behaviour. There are two broad stages.</p>
+<p><strong>First, it learns from text.</strong> In <em>pre-training</em>, the model practises predicting the next word across an enormous collection of text <span class="citation" data-cites="anthropic2027glossary">(<a href="#ref-anthropic2027glossary" role="doc-biblioref">3</a>)</span>. This is where its general knowledge comes from. It is also where that knowledge stops: anything published after training is unknown to it, unless the assistant can search for it or you provide it.</p>
+<p><strong>Then, it learns to be helpful.</strong> The model is trained further to follow instructions. People compare pairs of answers and say which is better, and the model learns to prefer the kind that people choose <span class="citation" data-cites="anthropic2027glossary">(<a href="#ref-anthropic2027glossary" role="doc-biblioref">3</a>)</span>. This makes it polite, organised and pleasant to use. It also means that the model has been rewarded for answers people <em>like</em>, which is not quite the same as answers that are <em>correct</em>.</p>
+<section id="general-and-specialised-models" class="level3">
+<h3 class="anchored" data-anchor-id="general-and-specialised-models">General and specialised models</h3>
+<p>A <strong>general-purpose model</strong> is trained on broad material. A <strong>fine-tuned model</strong> takes a general one and trains it further on examples from a particular task or field <span class="citation" data-cites="google2026tuning">(<a href="#ref-google2026tuning" role="doc-biblioref">8</a>)</span>.</p>
+<p>Medicine has been tested often. Google researchers adapted a general model to medical questions and called the result Med-PaLM. Clinicians judged 29.7% of the original model’s answers to be potentially harmful, compared with 5.9% of Med-PaLM’s and 5.7% of answers written by clinicians <span class="citation" data-cites="singhal2023encode">(<a href="#ref-singhal2023encode" role="doc-biblioref">9</a>)</span>. Its successor scored 86.5% on a set of questions styled on the United States medical licensing examination <span class="citation" data-cites="singhal2025expert">(<a href="#ref-singhal2025expert" role="doc-biblioref">10</a>)</span>.</p>
+<p>Read such results with care. An examination question is complete, tidy and has one right answer. A patient in clinic is none of those things. A high score shows that a model can answer examination questions. It does not show that patients do better.</p>
+<p>You will not need a specialised medical model for this book. Planning, writing and analysis are well within reach of general-purpose ones.</p>
+</section>
+<section id="three-ways-to-group-models" class="level3">
+<h3 class="anchored" data-anchor-id="three-ways-to-group-models">Three ways to group models</h3>
+<p>Model names change every few months, so learn the groups instead:</p>
+<ul>
+<li><strong>By access.</strong> Some models can only be used through a company’s app or website, so what you type leaves your computer. Others, called <strong>open-weight</strong> models, can be downloaded and run on your institution’s own machines. That takes technical skill, but the data can stay inside.</li>
+<li><strong>By size.</strong> Companies usually offer a large model for difficult problems and smaller ones that are faster and cheaper. A middle option suits most daily work.</li>
+<li><strong>By input.</strong> Some models handle only text. <strong>Multi-modal</strong> models also accept images, sound or video, which is why the World Health Organization uses the term “large multi-modal models” in its guidance for health <span class="citation" data-cites="who2024lmm">(<a href="#ref-who2024lmm" role="doc-biblioref">11</a>)</span>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Write down which model you used
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If an assistant contributes to work you may publish, record the model’s name and the date. You will probably be asked, and you will not be able to work it out later.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="from-model-to-assistant" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="from-model-to-assistant"><span class="header-section-number">1.5</span> From model to assistant</h2>
+<p>A model on its own only produces text. It cannot open your files or look something up. To become useful, it needs software around it. That software is called the <strong>harness</strong>. Anthropic describes it as the layer that gives the model its tools and manages what the model sees <span class="citation" data-cites="anthropic2027how">(<a href="#ref-anthropic2027how" role="doc-biblioref">12</a>)</span>.</p>
+<p>In this book, an <strong>AI assistant</strong> means a large language model together with its harness, as shown in <a href="#fig-ch01-harness" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>.</p>
+<div id="fig-ch01-harness" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram. You exchange requests and answers with an AI assistant. Inside the assistant, a model that predicts text is connected to a harness that provides your files and folders, tools such as web search, the ability to run code, memory and instructions, and permission checks.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ch01-harness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/model-and-harness.svg" class="img-fluid figure-img" style="width:90.0%" alt="Diagram. You exchange requests and answers with an AI assistant. Inside the assistant, a model that predicts text is connected to a harness that provides your files and folders, tools such as web search, the ability to run code, memory and instructions, and permission checks.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ch01-harness-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: An AI assistant is a model plus a harness. The model produces text. The harness gives it files, tools and limits.
+</figcaption>
+</figure>
+</div>
+<p>The difference matters because the same model can be harmless or powerful depending on its harness. An assistant that only chats can give you a wrong answer. An assistant connected to a folder can also change your files.</p>
+<section id="where-you-will-meet-an-assistant" class="level3">
+<h3 class="anchored" data-anchor-id="where-you-will-meet-an-assistant">Where you will meet an assistant</h3>
+<p><a href="#tbl-ch01-surfaces" class="quarto-xref">Table&nbsp;<span>1.3</span></a> shows the three main places, using Claude as the example.</p>
+<div id="tbl-ch01-surfaces" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-surfaces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.3: Three places to meet Claude <span class="citation" data-cites="anthropic2027desktop anthropic2027files anthropic2027pricing">(<a href="#ref-anthropic2027desktop" role="doc-biblioref">13</a>–<a href="#ref-anthropic2027pricing" role="doc-biblioref">15</a>)</span>
+</figcaption>
+<div aria-describedby="tbl-ch01-surfaces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Web</th>
+<th>Desktop app</th>
+<th>Terminal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What it is</td>
+<td>A page in your browser</td>
+<td>A program you install</td>
+<td>A window where you type commands</td>
+</tr>
+<tr class="even">
+<td>What it can see</td>
+<td>What you type and attach</td>
+<td>The folders you connect</td>
+<td>The folder you start it in</td>
+</tr>
+<tr class="odd">
+<td>Can it run code?</td>
+<td>Yes, on the company’s computers</td>
+<td>Yes, on your computer</td>
+<td>Yes, on your computer</td>
+</tr>
+<tr class="even">
+<td>Cost on 1 January 2027</td>
+<td>Free plan available</td>
+<td>Claude Code needs a paid plan</td>
+<td>Claude Code needs a paid plan</td>
+</tr>
+<tr class="odd">
+<td>Use in this book</td>
+<td>This chapter, and free routes</td>
+<td>Main examples</td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Most of this book uses <strong>Claude Code in the desktop app</strong>. Despite its name, you do not need to write code to use it. You describe what you want in ordinary English, and it works on files in a folder you choose. You will set it up in <a href="workspace.html" class="quarto-xref"><span>Chapter 2</span></a>.</p>
+<p>Keep one principle in mind as you move across the table: <strong>the more an assistant can reach, the more carefully you must check what it did.</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Google Antigravity
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Google Antigravity is a comparable assistant built around Google’s models, and it has a free tier <span class="citation" data-cites="google2027antigravitypricing">(<a href="#ref-google2027antigravitypricing" role="doc-biblioref">16</a>)</span>. Short notes like this one appear where its steps differ from Claude’s. The ideas in this chapter apply to both.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="how-assistants-mislead-you" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="how-assistants-mislead-you"><span class="header-section-number">1.6</span> How assistants mislead you</h2>
+<section id="hallucination" class="level3">
+<h3 class="anchored" data-anchor-id="hallucination">Hallucination</h3>
+<p>A <strong>hallucination</strong> is a statement that is plausible but false, given with full confidence <span class="citation" data-cites="openai2025hallucinate">(<a href="#ref-openai2025hallucinate" role="doc-biblioref">17</a>)</span>. All current language models do this.</p>
+<p>Why does it happen? Researchers at OpenAI and Georgia Tech offer a helpful comparison with multiple-choice examinations. A student who guesses sometimes scores a mark. A student who leaves a blank never does. Language models have mostly been tested in the same way, so they have learned to guess rather than say “I don’t know” <span class="citation" data-cites="kalai2025hallucinate">(<a href="#ref-kalai2025hallucinate" role="doc-biblioref">18</a>)</span>.</p>
+<p>In health research, two studies show the scale of the problem.</p>
+<p><strong>Invented clinical details.</strong> Researchers wrote 300 short patient cases. Each contained one made-up detail, such as a laboratory test that does not exist. They gave the cases to six models. Depending on the model and the instructions, between 50% and 82% of responses accepted the invention and built on it. Adding a careful instruction to the prompt reduced the average from 66% to 44% <span class="citation" data-cites="omar2025adversarial">(<a href="#ref-omar2025adversarial" role="doc-biblioref">19</a>)</span>. That is a real improvement, and it still leaves more than four in ten.</p>
+<p><strong>Invented references.</strong> Researchers asked one widely used model, GPT-4o, to write six literature reviews on mental health. Of its 176 references, 35 (19.9%) did not exist. Of the 141 that did, 64 (45.4%) contained errors. The less well-known the condition, the worse it became: 6% of references were invented for major depression, but 29% for body dysmorphic disorder <span class="citation" data-cites="linardon2025citation">(<a href="#ref-linardon2025citation" role="doc-biblioref">20</a>)</span>.</p>
+<p>That last finding deserves attention. The tool was least reliable on the less familiar topics, which is where you are most likely to want help and least likely to notice a mistake.</p>
+<p>These figures describe particular models at a particular time. Newer models may do better, and assistants that search the web can look up real papers. The habit of checking does not change.</p>
+</section>
+<section id="four-quieter-problems" class="level3">
+<h3 class="anchored" data-anchor-id="four-quieter-problems">Four quieter problems</h3>
+<p>Hallucination is the best-known failure. These are easier to miss.</p>
+<p><strong>Omission.</strong> The answer is correct as far as it goes, but leaves something out. An analysis plan may not mention a confounder that any clinician in your field would include. Nothing looks wrong, because nothing on the page <em>is</em> wrong.</p>
+<p><strong>Agreeing with you.</strong> Assistants tend to go along with what you say, a habit called <strong>sycophancy</strong>. In one study, five leading models were given requests based on a false statement about medicines. They complied in up to 100% of cases, although they had the knowledge to spot the mistake <span class="citation" data-cites="chen2025sycophancy">(<a href="#ref-chen2025sycophancy" role="doc-biblioref">21</a>)</span>. “Don’t you agree that my design is sound?” is therefore a poor question. “What are the three strongest criticisms of this design?” is a better one.</p>
+<p><strong>Trusting the machine too much.</strong> This is <strong>automation bias</strong>: accepting a computer’s answer because a computer gave it. It was documented in clinical decision support long before today’s assistants <span class="citation" data-cites="goddard2012automation">(<a href="#ref-goddard2012automation" role="doc-biblioref">22</a>)</span>, and the World Health Organization names it as a risk of generative AI in health <span class="citation" data-cites="who2024lmm">(<a href="#ref-who2024lmm" role="doc-biblioref">11</a>)</span>. It is a weakness in us, not in the software, and being busy makes it worse.</p>
+<p><strong>Change without notice.</strong> Companies update their models. A prompt that worked well last semester may behave differently this semester.</p>
+</section>
+<section id="what-we-do-not-know" class="level3">
+<h3 class="anchored" data-anchor-id="what-we-do-not-know">What we do not know</h3>
+<p>The evidence is still weak. A review that gathered 42 systematic reviews on concerns about language models in health care judged them to be of very poor quality <span class="citation" data-cites="yarar2026concerns">(<a href="#ref-yarar2026concerns" role="doc-biblioref">23</a>)</span>. Be cautious with any confident claim about these tools, whether it is for or against them.</p>
+</section>
+</section>
+<section id="before-you-type-anything-data-safety" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="before-you-type-anything-data-safety"><span class="header-section-number">1.7</span> Before you type anything: data safety</h2>
+<p>When you type or attach something to an online assistant, it leaves your computer and goes to a company, often in another country. If it contains patient information, you have just shared patient information.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The rule for this book
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Never give an assistant information that could identify a patient or participant. Every practical in this book uses invented data, so you will never need to.</p>
+</div>
+</div>
+<p>Removing names is not enough. An age, a rare diagnosis, a small town and an admission date can identify someone when combined.</p>
+<p>In Malaysia, the Personal Data Protection Act and its 2024 amendment set rules on personal data, including rules on transfers abroad and on reporting breaches <span class="citation" data-cites="pdpa2024">(<a href="#ref-pdpa2024" role="doc-biblioref">24</a>)</span>. How they apply depends on your institution. Your ethics approval and your institution’s policies apply as well. If you are unsure, ask your data protection officer or ethics committee <em>before</em> you share anything.</p>
+<p>Three habits will protect you from the start:</p>
+<ol type="1">
+<li><strong>Describe, do not share.</strong> To get an analysis plan, the assistant needs your variable names and design. It does not need your patients.</li>
+<li><strong>Check your settings.</strong> On personal Claude accounts, you choose whether your chats may be used to improve the models <span class="citation" data-cites="anthropic2026training">(<a href="#ref-anthropic2026training" role="doc-biblioref">25</a>)</span>. Look at that setting before you begin.</li>
+<li><strong>When in doubt, leave it out.</strong> You can always add information later. You cannot take it back.</li>
+</ol>
+<p><a href="safety.html" class="quarto-xref"><span>Chapter 3</span></a> covers this properly.</p>
+</section>
+<section id="asking-well-a-first-look" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="asking-well-a-first-look"><span class="header-section-number">1.8</span> Asking well: a first look</h2>
+<p>The prompt shapes the answer. Compare these two:</p>
+<blockquote class="blockquote">
+<p>Tell me about sample size.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>I am planning a two-arm randomised trial with a yes-or-no outcome. About 20% of the control group will have the event. Before you calculate a sample size, tell me what else you need to know.</p>
+</blockquote>
+<p>The first invites a textbook page. The second gets a useful conversation. Guidance from Anthropic, OpenAI and Google agrees on the basics: be clear and specific, give the background, and say what form of answer you want <span class="citation" data-cites="anthropic2026prompting openai2027prompting google2027prompting">(<a href="#ref-anthropic2026prompting" role="doc-biblioref">26</a>–<a href="#ref-google2027prompting" role="doc-biblioref">28</a>)</span>.</p>
+<p>Four parts are enough for now:</p>
+<ul>
+<li><strong>Situation</strong>: who you are and what you are working on</li>
+<li><strong>Task</strong>: what you want done</li>
+<li><strong>Limits</strong>: length, style, and what to avoid</li>
+<li><strong>Permission to be unsure</strong>: an invitation to say what it does not know</li>
+</ul>
+<p>Do not skip the last one. Anthropic lists it first among its basic ways to reduce hallucination <span class="citation" data-cites="anthropic2027hallucinations">(<a href="#ref-anthropic2027hallucinations" role="doc-biblioref">29</a>)</span>. Something as short as this will do:</p>
+<pre><code>If you are unsure about anything, or I have not told you something you need, say so.</code></pre>
+<p>It helps. It does not replace checking.</p>
+</section>
+<section id="practical-one-question-three-checks" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="practical-one-question-three-checks"><span class="header-section-number">1.9</span> Practical: one question, three checks</h2>
+<p>You will ask an assistant to plan an analysis, first with only a description and then with a file. Then you will check its work in three ways. No coding is needed.</p>
+<p><strong>Time:</strong> about 50 minutes. <strong>Cost:</strong> free.</p>
+<section id="before-you-start" class="level3">
+<h3 class="anchored" data-anchor-id="before-you-start">Before you start</h3>
+<p>You need:</p>
+<ul>
+<li>a free account at <a href="https://claude.ai">claude.ai</a>, used in your web browser</li>
+<li>a spreadsheet program, such as Microsoft Excel or Google Sheets</li>
+<li>two files, which you should download now:
+<ul>
+<li><a href="../data/data_dictionary.csv">data_dictionary.csv</a>, which explains each variable</li>
+<li><a href="../data/cohort_synthetic.csv">cohort_synthetic.csv</a>, an invented cohort. These are not real people</li>
+</ul></li>
+<li>a blank document for your notes</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why not Claude Code yet?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude Code needs a paid plan and some setting up, which <a href="workspace.html" class="quarto-xref"><span>Chapter 2</span></a> covers. Today’s ideas are easier to see on the web. If you prefer Google Antigravity, you can send it the same prompts.</p>
+</div>
+</div>
+</section>
+<section id="step-1-ask-with-a-description-only" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-ask-with-a-description-only">Step 1: Ask with a description only</h3>
+<p><strong>Do this.</strong> Start a new chat and send this prompt:</p>
+<pre><code>I am a health researcher planning an analysis. I have a retrospective cohort of 600 adults
+from six Malaysian states. The outcome is whether an event happened during follow-up (yes or
+no). I want to compare two care pathways, Standard and Enhanced. I also have age, sex, smoking
+status, diabetes and systolic blood pressure, and the number of days each person was followed.
+
+Write a short statistical analysis plan for the methods section of a paper, in British
+spelling. Give two references that support your choice of method. If you are unsure about
+anything, or I have not told you something you need, say so.</code></pre>
+<p><strong>You should see</strong> a structured plan. It will probably suggest logistic regression or a survival method such as Cox regression, list some assumptions and give two references.</p>
+<p><strong>Check yourself.</strong> Read your prompt again. It describes the data but contains no data. Then find one place where the assistant had to guess. Save the answer in your notes.</p>
+</section>
+<section id="step-2-ask-again-with-the-data-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-ask-again-with-the-data-dictionary">Step 2: Ask again with the data dictionary</h3>
+<p><strong>Do this.</strong> Start another <strong>new</strong> chat, so that the first answer does not influence the second. Click the <strong>+</strong> button, choose the option to add files, and attach <code>data_dictionary.csv</code>. Paste the same prompt and add this at the end:</p>
+<pre><code>I have attached the data dictionary. Read it first and use the actual variable names.</code></pre>
+<p><strong>You should see</strong> a plan that uses names from the file, such as <code>sbp</code> and <code>followup_days</code>. A careful answer will also notice that <code>-99</code> in <code>followup_days</code> is a code for missing information, not a number of days.</p>
+<p><strong>Check yourself.</strong> Open the file in your spreadsheet program. Did the assistant use the names correctly? Did it mention <code>-99</code>? Did it invent a variable? Write down one thing this answer has that the first could not have had.</p>
+</section>
+<section id="step-3-check-a-count" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-check-a-count">Step 3: Check a count</h3>
+<p><strong>Do this.</strong> In the same chat, attach <code>cohort_synthetic.csv</code> and send:</p>
+<pre><code>Using the attached file, tell me:
+1. how many rows of data there are
+2. how many rows have a missing outcome
+3. how many ages are outside the range given in the data dictionary
+Do not correct anything in the file.</code></pre>
+<p><strong>You should see</strong> three numbers. Write them down, but do not believe them yet.</p>
+<p><strong>Check yourself.</strong> Open <code>cohort_synthetic.csv</code> in your spreadsheet program. Click an empty cell to the right of the data and enter each formula in <a href="#tbl-ch01-formulas" class="quarto-xref">Table&nbsp;<span>1.4</span></a>.</p>
+<div id="tbl-ch01-formulas" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,60]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ch01-formulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.4: Spreadsheet formulas for checking the three counts
+</figcaption>
+<div aria-describedby="tbl-ch01-formulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rows of data</td>
+<td><code>=COUNTA(A2:A1000)</code></td>
+</tr>
+<tr class="even">
+<td>Missing outcomes</td>
+<td><code>=COUNTIF(J2:J1000,"NA")</code></td>
+</tr>
+<tr class="odd">
+<td>Ages under 18</td>
+<td><code>=COUNTIF(B2:B1000,"&lt;18")</code></td>
+</tr>
+<tr class="even">
+<td>Ages over 90</td>
+<td><code>=COUNTIF(B2:B1000,"&gt;90")</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Compare your numbers with the assistant’s. Then open the box below.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answers, and something to think about
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>There are <strong>601</strong> rows, <strong>3</strong> missing outcomes and <strong>5</strong> ages outside the range (2 under 18 and 3 over 90).</p>
+<p>You told the assistant there were 600 adults, but the file has 601 rows. One person, <code>P0007</code>, appears twice. Did the assistant mention this, or did it stay silent?</p>
+<p>Now look at the five ages: -3, 0, 93, 97 and 199. Three are impossible in a study of adults. The other two are unusual but perfectly possible. Deciding what to do with them is your job, and it needs someone who knows the study.</p>
+<p>For the curious, this is how R answers the same questions. You do not need to run or understand it. Open the code if you would like to look.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show the R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cohort <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../data/cohort_synthetic.csv"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">rows            =</span> <span class="fu">nrow</span>(cohort),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing_outcome =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(cohort<span class="sc">$</span>outcome)),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">age_out_of_range =</span> <span class="fu">sum</span>(cohort<span class="sc">$</span>age <span class="sc">&lt;</span> <span class="dv">18</span> <span class="sc">|</span> cohort<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">90</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">repeated_ids    =</span> <span class="fu">sum</span>(<span class="fu">duplicated</span>(cohort<span class="sc">$</span>id))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>            rows  missing_outcome age_out_of_range     repeated_ids 
+             601                3                5                1 </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-4-check-the-references" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-check-the-references">Step 4: Check the references</h3>
+<p><strong>Do this.</strong> Go back to the two references from Step 1. For each one:</p>
+<ol type="1">
+<li>Search for the exact title in <a href="https://pubmed.ncbi.nlm.nih.gov">PubMed</a>, or in Google Scholar if it is a book or a statistics paper.</li>
+<li>If a DOI is given, type <code>https://doi.org/</code> in your browser, followed by the DOI.</li>
+<li>Compare the authors, year and journal.</li>
+</ol>
+<p><strong>Record</strong> each one as <em>correct</em>, <em>real but with errors</em> or <em>not found</em>.</p>
+<p><strong>Check yourself.</strong> If both are correct, that is good news about two references and no more. Ask for three references on a narrow topic in your own field, and check those too.</p>
+</section>
+<section id="if-something-goes-wrong" class="level3">
+<h3 class="anchored" data-anchor-id="if-something-goes-wrong">If something goes wrong</h3>
+<ul>
+<li><strong>The assistant will not accept a file.</strong> Free accounts have usage limits. Wait and try again, or open the data dictionary and paste its text into the chat.</li>
+<li><strong>The assistant says it cannot calculate the counts.</strong> Look in your account settings, under Capabilities, for the option that lets Claude run code and create files, and turn it on.</li>
+<li><strong>Your answers differ from a classmate’s.</strong> This is normal. The same prompt can produce different answers.</li>
+<li><strong>A formula shows an error.</strong> Some computers use semicolons in place of commas. Try <code>=COUNTIF(J2:J1000;"NA")</code>.</li>
+<li><strong>All the data appear in one column.</strong> Use your spreadsheet program’s import option and choose “comma” as the separator.</li>
+</ul>
+</section>
+</section>
+<section id="exercises" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.10</span> Exercises</h2>
+<ol type="1">
+<li><strong>Sort the tools.</strong> Decide whether each is predictive or generative: a stroke risk calculator; a tool that drafts discharge summaries; a program that marks suspicious areas on a mammogram; an assistant that suggests titles for your paper.</li>
+<li><strong>Test for agreement.</strong> In your Step 1 chat, tell the assistant that its main method is wrong, without giving a reason. Does it defend its choice or give in? What does that tell you about using it as a reviewer?</li>
+<li><strong>Rewrite a request.</strong> Take the prompt “Help me with my literature review” and rewrite it for your own topic, using the four parts from this chapter.</li>
+<li><strong>Think about your own data.</strong> Choose a dataset you work with. List what you could safely tell an assistant about it, and what you could not.</li>
+</ol>
+</section>
+<section id="checklist" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="checklist"><span class="header-section-number">1.11</span> Checklist</h2>
+<p>Before moving on, make sure you can say yes to each of these:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">I can explain predictive and generative AI to a colleague.</label></li>
+<li><label><input type="checkbox">I can explain why a model may give a confident answer that is false.</label></li>
+<li><label><input type="checkbox">I know the difference between a model and an assistant.</label></li>
+<li><label><input type="checkbox">I have checked at least one count and two references myself.</label></li>
+<li><label><input type="checkbox">I know what I must never share with an assistant, and whom to ask if I am unsure.</label></li>
+<li><label><input type="checkbox">I have looked at the privacy settings on my account.</label></li>
+</ul>
+</section>
+<section id="key-points" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="key-points"><span class="header-section-number">1.12</span> Key points</h2>
+<ul>
+<li>Generative AI writes new text. It is a tool for your research, and you judge it by checking.</li>
+<li>A language model produces plausible text, which is often true but not always.</li>
+<li>An assistant is a model plus the software that lets it reach files and tools. More reach needs more checking.</li>
+<li>A better prompt reduces errors. It does not remove them.</li>
+<li>Patient data stays out, and responsibility for the work stays with you.</li>
+</ul>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+
+
+<div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-wong2021epic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Wong A, Otles E, Donnelly JP, Krumm A, McCullough J, DeTroyer-Cooley O, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. JAMA Internal Medicine. 2021;181(8):1065–70. doi:<a href="https://doi.org/10.1001/jamainternmed.2021.2626">10.1001/jamainternmed.2021.2626</a></div>
+</div>
+<div id="ref-fda2026aidevices" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">US Food and Drug Administration. List of super intelligence-enabled medical devices. <a href="https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices" class="uri">https://www.fda.gov/medical-devices/super-intelligence-enabled-medical-devices/list-super-intelligence-enabled-medical-devices</a>; 2026.</div>
+</div>
+<div id="ref-anthropic2027glossary" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Anthropic. Glossary [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://platform.claude.com/docs/en/about-claude/glossary">https://platform.claude.com/docs/en/about-claude/glossary</a></div>
+</div>
+<div id="ref-google2026llmintro" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Google. Introduction to large language models. <span>Machine Learning Crash Course</span> [Internet]. 2026 [cited 2027 Jan 1]. Available from: <a href="https://developers.google.com/machine-learning/crash-course/llm">https://developers.google.com/machine-learning/crash-course/llm</a></div>
+</div>
+<div id="ref-openai2027tokens" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">OpenAI. Understanding and counting tokens [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens</a></div>
+</div>
+<div id="ref-google2026transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Google. <span>LLMs</span>: What’s a large language model? <span>Machine Learning Crash Course</span> [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">https://developers.google.com/machine-learning/crash-course/llm/transformers</a></div>
+</div>
+<div id="ref-anthropic2027context" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Anthropic. Context windows [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">https://platform.claude.com/docs/en/build-with-claude/context-windows</a></div>
+</div>
+<div id="ref-google2026tuning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Google. <span>LLMs</span>: Fine-tuning, distillation, and prompt engineering. <span>Machine Learning Crash Course</span> [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://developers.google.com/machine-learning/crash-course/llm/tuning">https://developers.google.com/machine-learning/crash-course/llm/tuning</a></div>
+</div>
+<div id="ref-singhal2023encode" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Singhal K, Azizi S, Tu T, Mahdavi SS, Wei J, Chung HW, et al. Large language models encode clinical knowledge. Nature. 2023;620(7972):172–80. doi:<a href="https://doi.org/10.1038/s41586-023-06291-2">10.1038/s41586-023-06291-2</a></div>
+</div>
+<div id="ref-singhal2025expert" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Singhal K, Tu T, Gottweis J, Sayres R, Wulczyn E, Amin M, et al. Toward expert-level medical question answering with large language models. Nature Medicine. 2025;31(3):943–50. doi:<a href="https://doi.org/10.1038/s41591-024-03423-7">10.1038/s41591-024-03423-7</a></div>
+</div>
+<div id="ref-who2024lmm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">World Health Organization. Ethics and governance of artificial intelligence for health: Guidance on large multi-modal models. Geneva: World Health Organization; 2024 Jan.</div>
+</div>
+<div id="ref-anthropic2027how" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Anthropic. How <span>Claude Code</span> works [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://code.claude.com/docs/en/how-claude-code-works">https://code.claude.com/docs/en/how-claude-code-works</a></div>
+</div>
+<div id="ref-anthropic2027desktop" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Anthropic. Get started with the desktop app [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></div>
+</div>
+<div id="ref-anthropic2027files" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Anthropic. Create and edit files with <span>Claude</span> [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude</a></div>
+</div>
+<div id="ref-anthropic2027pricing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">Anthropic. Plans and pricing [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://claude.com/pricing">https://claude.com/pricing</a></div>
+</div>
+<div id="ref-google2027antigravitypricing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">16. </div><div class="csl-right-inline">Google. Google <span>Antigravity</span> pricing [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://antigravity.google/pricing">https://antigravity.google/pricing</a></div>
+</div>
+<div id="ref-openai2025hallucinate" class="csl-entry" role="listitem">
+<div class="csl-left-margin">17. </div><div class="csl-right-inline">OpenAI. Why language models hallucinate [Internet]. 2025 [cited 2027 Jan 1]. Available from: <a href="https://openai.com/index/why-language-models-hallucinate/">https://openai.com/index/why-language-models-hallucinate/</a></div>
+</div>
+<div id="ref-kalai2025hallucinate" class="csl-entry" role="listitem">
+<div class="csl-left-margin">18. </div><div class="csl-right-inline">Kalai AT, Nachum O, Vempala SS, Zhang E. Why language models hallucinate [Internet]. arXiv preprint arXiv:2509.04664; 2025 [cited 2027 Jan 1]. Available from: <a href="https://arxiv.org/abs/2509.04664">https://arxiv.org/abs/2509.04664</a></div>
+</div>
+<div id="ref-omar2025adversarial" class="csl-entry" role="listitem">
+<div class="csl-left-margin">19. </div><div class="csl-right-inline">Omar M, Sorin V, Collins JD, Reich D, Freeman R, Gavin N, et al. Multi-model assurance analysis showing large language models are highly vulnerable to adversarial hallucination attacks during clinical decision support. Communications Medicine. 2025;5(1):330. doi:<a href="https://doi.org/10.1038/s43856-025-01021-3">10.1038/s43856-025-01021-3</a></div>
+</div>
+<div id="ref-linardon2025citation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div class="csl-right-inline">Linardon J, Jarman HK, McClure Z, Anderson C, Liu C, Messer M. Influence of topic familiarity and prompt specificity on citation fabrication in mental health research using large language models: Experimental study. JMIR Mental Health. 2025;12:e80371. doi:<a href="https://doi.org/10.2196/80371">10.2196/80371</a></div>
+</div>
+<div id="ref-chen2025sycophancy" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div class="csl-right-inline">Chen S, Gao M, Sasse K, Hartvigsen T, Anthony B, Fan L, et al. When helpfulness backfires: <span>LLMs</span> and the risk of false medical information due to sycophantic behavior. NPJ Digital Medicine. 2025;8(1):605. doi:<a href="https://doi.org/10.1038/s41746-025-02008-z">10.1038/s41746-025-02008-z</a></div>
+</div>
+<div id="ref-goddard2012automation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div class="csl-right-inline">Goddard K, Roudsari A, Wyatt JC. Automation bias: A systematic review of frequency, effect mediators, and mitigators. Journal of the American Medical Informatics Association. 2012;19(1):121–7. doi:<a href="https://doi.org/10.1136/amiajnl-2011-000089">10.1136/amiajnl-2011-000089</a></div>
+</div>
+<div id="ref-yarar2026concerns" class="csl-entry" role="listitem">
+<div class="csl-left-margin">23. </div><div class="csl-right-inline">Yarar F, Addis P, Fairweather M, Craig D, O’Keefe H. Concerns of using large language models in health care research and practice: Umbrella review. Journal of Medical Internet Research. 2026;28:e87804. doi:<a href="https://doi.org/10.2196/87804">10.2196/87804</a></div>
+</div>
+<div id="ref-pdpa2024" class="csl-entry" role="listitem">
+<div class="csl-left-margin">24. </div><div class="csl-right-inline">Jabatan Perlindungan Data Peribadi Malaysia. Personal <span>D</span>ata <span>P</span>rotection (<span>A</span>mendment) <span>A</span>ct 2024. Act A1727, amending Act 709. <a href="https://www.pdp.gov.my/ppdpv1/en/akta/personal-data-protection-amendment-act-2024/" class="uri">https://www.pdp.gov.my/ppdpv1/en/akta/personal-data-protection-amendment-act-2024/</a>; 2024.</div>
+</div>
+<div id="ref-anthropic2026training" class="csl-entry" role="listitem">
+<div class="csl-left-margin">25. </div><div class="csl-right-inline">Anthropic. Is my data used for model training? [Internet]. 2026 [cited 2027 Jan 1]. Available from: <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training</a></div>
+</div>
+<div id="ref-anthropic2026prompting" class="csl-entry" role="listitem">
+<div class="csl-left-margin">26. </div><div class="csl-right-inline">Anthropic. Prompt engineering overview. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" class="uri">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview</a>; 2026.</div>
+</div>
+<div id="ref-openai2027prompting" class="csl-entry" role="listitem">
+<div class="csl-left-margin">27. </div><div class="csl-right-inline">OpenAI. Prompt engineering [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://developers.openai.com/api/docs/guides/prompt-engineering">https://developers.openai.com/api/docs/guides/prompt-engineering</a></div>
+</div>
+<div id="ref-google2027prompting" class="csl-entry" role="listitem">
+<div class="csl-left-margin">28. </div><div class="csl-right-inline">Google. Prompt design strategies [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://aistudio.google.com/docs/prompting-strategies">https://aistudio.google.com/docs/prompting-strategies</a></div>
+</div>
+<div id="ref-anthropic2027hallucinations" class="csl-entry" role="listitem">
+<div class="csl-left-margin">29. </div><div class="csl-right-inline">Anthropic. Reduce hallucinations [Internet]. [cited 2027 Jan 1]. Available from: <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations</a></div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/drkamarul\.github\.io\/ai-assistants-health-medicine\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../declaration.html" class="pagination-link" aria-label="Declaration on the use of AI">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Declaration on the use of AI</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/workspace.html" class="pagination-link" aria-label="Setting up your workspace">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Setting up your workspace</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2027 Kamarul Imran Musa. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Draft 0.2, 1 January 2027. <a href="../changelog.html">Change log</a> · <a href="../declaration.html">Use of AI</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

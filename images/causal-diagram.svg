@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Arial, Helvetica, sans-serif" font-size="15">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="720" height="300" fill="#fff"/>
+<g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M300 72L150 148"/><path d="M420 72L570 148"/>
+<path d="M190 172L268 172"/><path d="M452 172L528 172"/>
+<path d="M130 196C200 275 520 275 590 198"/></g>
+<g stroke-width="1.5">
+<rect x="250" y="22" width="220" height="50" rx="6" fill="#fdf1dc" stroke="#b7791f"/>
+<rect x="40" y="148" width="150" height="48" rx="6" fill="#e3eefb" stroke="#2b6cb0"/>
+<rect x="270" y="148" width="182" height="48" rx="6" fill="#eee" stroke="#666"/>
+<rect x="530" y="148" width="150" height="48" rx="6" fill="#e3eefb" stroke="#2b6cb0"/></g>
+<g text-anchor="middle" fill="#222">
+<text x="360" y="43">Age, smoking, diabetes,</text><text x="360" y="62">blood pressure at the start</text>
+<text x="115" y="177">Care pathway</text><text x="361" y="168">Blood pressure</text><text x="361" y="187">during follow-up</text>
+<text x="605" y="177">Event</text></g>
+<g font-size="13" fill="#555"><text x="482" y="45">confounders: adjust</text><text x="361" y="214" text-anchor="middle">on the path: do not adjust</text></g>
+</svg>
